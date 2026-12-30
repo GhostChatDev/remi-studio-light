@@ -1,0 +1,32 @@
+{
+	"say": "The words of the screens of the kit. A game writes over what it likes in its own words.json, with the same names. {n} and {what} are filled in.",
+	"ui": {
+		"back": "Back", "close": "Close", "yes": "Yes", "no": "No", "log": "Log", "skip": "Skip", "next": "Next", "empty": "Nothing here yet.",
+		"bag": "Bag", "jobs": "Jobs", "map": "Map", "level": "Level", "settings": "Settings", "craft": "Workbench", "shop": "Shop", "talk_log": "What was said",
+		"coins": "{n} coins", "have": "in the bag: {n}", "worn": "Worn", "wear": "Put on", "take_off": "Take off", "eat": "Eat", "make": "Make", "buy": "Buy", "sell": "Sell",
+		"wear_now": "{what} is ready. Put it on now?", "left_today": "{n} left today", "costs": "{n} coins", "needs": "Needs", "gives": "Gives {n} health", "nothing_worn": "nothing",
+		"all": "All", "material": "Materials", "food": "Food", "gear": "Gear", "key": "Keys", "thing": "Things",
+		"better": "better", "worse": "worse", "same": "same", "none": "no change",
+		"you": "You", "done": "Done", "open_jobs": "Open", "done_jobs": "Done", "main": "Main story", "side": "Side job", "new": "new",
+		"free_points": "{n} points to give away", "no_points": "Next point at level {n}", "to_next": "{n} of {of} to level {next}", "at_top": "The highest level",
+		"percent": "{n} % found", "secrets": "Secrets {n} of {of}", "travel": "Travel", "stones": "Save stones", "travel_no": "Rest at a stone to travel.", "you_are": "You are here: {what}",
+		"stone": "The stone is warm. The game is saved.", "rest_until": "Rest until {time}", "go_on": "Go on", "job_here": "a job", "aim_here": "what to do now", "you_here": "you",
+		"day": "Day {n}, {time}", "played": "{h}:{m} hours"
+	},
+	"stat": {"health": "Health", "attack": "Attack", "defence": "Defence", "companion": "Companion",
+		"health.says": "How much she can take.", "attack.says": "Every blow of the blade is stronger.", "defence.says": "Every blow she takes is weaker.", "companion.says": "Her sparks are stronger."},
+	"time": {"morning": "morning", "day": "day", "evening": "evening", "night": "night"},
+	"aim": {"hunt": "Beat {what}", "find": "Find {what}", "bring": "Bring {what} to {to}", "talk": "Speak to {what}", "reach": "Go to {what}", "clear": "Beat everyone in {what}", "craft": "Make {what}"},
+	"toast": {"item": "{what} x{n}", "item_one": "{what}", "coins": "+{n} coins", "spent": "{n} coins", "level": "Level {n}: a point to give away", "quest_new": "New job: {what}", "quest_step": "{what}: {says}", "quest_done": "Done: {what}",
+		"pattern": "New pattern: {what}", "skill": "Learnt: {what}", "secret": "A secret found", "craft": "Made: {what}", "saved": "Saved", "not_saved": "Could not save. Is there room left?", "stone": "A stone wakes: {what}", "room": "{what}",
+		"shop_new": "The shop will keep {what} from now on", "eat": "{what}: +{n} health", "rest": "Rested until {time}"},
+	"no": {"coins": "Not enough coins.", "stock": "None left today.", "want": "The shop does not want that.", "material": "Something is missing.", "pattern": "You don't know how it is made.", "food": "Nothing to eat in the bag.", "whole": "You are not hurt.",
+		"door": "Shut. It needs: {what}", "chest": "Locked. It needs: {what}", "way": "Something is missing here."},
+	"act": {"talk": "Talk", "open": "Open", "take": "Take", "door": "Go", "stone": "Rest", "shut": "Look", "eat": "Eat", "bag": "Bag", "map": "Map"},
+	"lock": {"title": "The lock", "how": "Press while the light is over the gap.", "open": "Open!", "miss": "Missed. The gap grows a little."},
+	"title": {"go_on": "Go on", "new": "New game", "load": "Load", "slot": "Slot {n}", "empty": "Empty", "leave": "Leave", "over": "Begin anew in slot {n}? The game in it is lost.", "pick_new": "Where should the new game be kept?", "pick_load": "Which game?"},
+	"save": {"empty": "This slot is empty.", "broken": "This file is damaged and can't be read. It is left as it is.", "newer": "This game was saved by a newer version.", "second": "The file was damaged. The save before it is used."},
+	"set": {"sound": "Sound", "music": "Music", "calm": "Less motion", "big": "Letters", "speed": "Speed of the talk", "blips": "Voices", "on": "on", "off": "off", "big.1": "usual", "big.2": "large", "big.3": "very large", "speed.1": "slow", "speed.2": "usual", "speed.3": "fast", "speed.4": "at once",
+		"leave": "To the title", "resume": "Go on playing"},
+	"mood": {"calm": "", "glad": "", "sad": "", "angry": "", "worried": "", "surprised": ""}
+}

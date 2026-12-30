@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d3nxrjguxeyof"
+path="res://.godot/imported/reeds.webp-4686cccb6a93a83c8180f8a6c9197690.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/reeds.webp"
+dest_files=["res://.godot/imported/reeds.webp-4686cccb6a93a83c8180f8a6c9197690.image"]
+
+[params]
+

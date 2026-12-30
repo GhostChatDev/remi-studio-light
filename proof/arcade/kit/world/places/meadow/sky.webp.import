@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://13l2rnirrvum"
+path="res://.godot/imported/sky.webp-002240fdc93e26e337fb46bb79ab5e6a.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/sky.webp"
+dest_files=["res://.godot/imported/sky.webp-002240fdc93e26e337fb46bb79ab5e6a.image"]
+
+[params]
+

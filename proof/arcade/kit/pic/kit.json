@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["draw", "sprite", "action", "look", "test"],
+	"slow": ["test_pic_joints", "test_pic_bake", "test_pic_drawn"],
+	"says": "Moves a hero that was painted as one picture in pieces: live and smooth as a painted hero, or baked into a sheet as a pixel hero, with all moves of kit draw."
+}

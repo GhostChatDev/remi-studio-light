@@ -1,0 +1,65 @@
+# Tallow Ferry, three pictures wide. What each word means: kit/world/wld_level.gd
+wide: 5760
+start: 360
+
+ground: 0 30 path, 700 0, 1500 0, 1760 40 grass, 1980 30
+ground: 1980 30 wood, 3280 30
+ground: 3280 30 grass, 3480 60 path, 4200 60, 4460 130, 4900 130
+ground: 4900 130 wood, 5420 130 path, 5760 150
+ledge: 1240 330 1640 wood
+ledge: 2560 300 2980 wood
+ledge: 4540 390 4880 wood
+water: 1930 3340 -70
+water: 4860 5470 -40
+
+thing: fence 160 back
+thing: ferry_house 820 back
+thing: barrel 1230 back
+thing: small_barrel 1300 back
+thing: sign 1420 back
+thing: bush 1690 back
+thing: irises 1800 back
+thing: nets 1880 back
+thing: lamp 2020 back up=34
+thing: boat 2330 back up=-88
+thing: lily 2700 front up=-78
+thing: reeds 2130 back up=-150
+thing: reeds 3180 back up=-140 flip
+thing: ferry 2890 back up=-92 flip
+thing: crate 2470 back up=34
+thing: barrel 3110 back up=34
+thing: lamp 3380 back
+thing: old_house 3820 back flip
+thing: crate 3480 back
+thing: crate 4240 back size=0.9
+thing: barrel 4310 back
+thing: willow 4560 far
+thing: fence 4700 back
+thing: net_house 5230 far size=0.9 up=-40
+thing: lamp 5470 back flip
+thing: nets 5580 back flip
+thing: irises 3600 back
+thing: reeds 40 front size=1.1
+thing: reeds 3400 front size=0.8
+thing: bush 5700 front
+
+thing: pollard 130 back flip
+thing: poplar 1590 far
+string: 1600 640 3890 600 lampions far sag=40
+string: 3985 555 4800 500 washing sag=40
+life: cat 2700 300
+life: cat_lies 4720 390
+life: duck 2560
+life: duck 2700
+life: frog 1950
+life: heron 3240
+life: fish 2450
+life: dragonfly 2150 60 2
+life: hen 3900 60 2
+life: moth 3440 280 3
+
+birds: 2700 4
+birds: 4380 5
+at: foe 1500
+at: foe 3700
+at: foe 4400

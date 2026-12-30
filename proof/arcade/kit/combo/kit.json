@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["action", "feel", "test"],
+	"says": "Painted combo fights from data: strings with other endings, launcher, air combos and juggles that always end, a companion whose sparks mark, a spin that gathers and pops, crowds that take turns, a counter with rewards, a lab and a check.",
+	"slow": ["test_cmb_styles"]
+}

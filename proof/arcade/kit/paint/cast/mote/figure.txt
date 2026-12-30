@@ -1,0 +1,10 @@
+// Mote, a small lantern moth. She lives in the lamp of a ferry and has never met another one.
+name: Mote
+body: moth
+skin: #f0e3c6, second #cda878
+wings: #efe2c0, second #2f8c8a, edge #e08a3a
+shell: #4a3848
+glow: #ffd170, edge #c0923e
+sash: #2f8c8a
+eyes: #3a2436
+picture: 512

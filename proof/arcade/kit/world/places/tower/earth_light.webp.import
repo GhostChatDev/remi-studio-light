@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bfwsln6cn8em7"
+path="res://.godot/imported/earth_light.webp-3977d2f24698ce43e74f0db67702a7ba.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/earth_light.webp"
+dest_files=["res://.godot/imported/earth_light.webp-3977d2f24698ce43e74f0db67702a7ba.image"]
+
+[params]
+

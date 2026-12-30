@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://g3cckq31t7g0"
+path="res://.godot/imported/ground_light.webp-758c49e3c05ee13c91e724fc649c6bcf.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/ground_light.webp"
+dest_files=["res://.godot/imported/ground_light.webp-758c49e3c05ee13c91e724fc649c6bcf.image"]
+
+[params]
+

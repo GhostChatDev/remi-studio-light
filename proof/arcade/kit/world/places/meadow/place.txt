@@ -1,0 +1,51 @@
+# Lantern Meadow: the marsh before Reedwake, in the last sun of the day.
+# Copy this folder, change a word, then:  python3 tools/pictures/place.py paint <your folder>/place.txt
+# All words there are:                    python3 tools/pictures/place.py words
+
+name: Lantern Meadow
+says: A wet meadow between the ferry road and the old watch tower.
+seed: 7
+hour: golden
+light: left
+sun: 0.30
+sky: towers@0.72 veil
+evening_sky: towers@0.80 bars veil
+veil: 1.5
+hangs: yes
+wind: 0.45
+weather: pollen
+
+# behind the play, from far to near
+layer hills: tone=blue leaf=blue
+layer shore: leaf=green trees=9 things=tower house
+layer isles: count=4 things=hut
+layer reeds: reed=gold beds=15
+layer near: kind=reeds reed=gold
+
+# under the feet
+ground: grass path wood
+earth: brown
+grass: green
+flowers: marigold daisy
+
+# what level.txt may set down
+thing willow: kind=willow high=700 wide=680 lean=0.08
+thing alder: kind=alder high=660 wide=460
+thing birch: kind=birch high=640
+thing poplar: kind=poplar high=700 wide=190
+thing caps: kind=mushrooms high=76 wide=150
+thing hut: kind=reed_hut high=180 wide=175
+thing thorn: kind=bush high=170 wide=290 bloom=e9b6c6
+thing bush: kind=bush high=130 wide=240 leaf=willow
+thing reeds: kind=reeds high=360 wide=280
+thing plumes: kind=reeds high=300 wide=220 tails=plume
+thing irises: kind=flowers kind_of=iris high=96 wide=190 count=8
+thing foxgloves: kind=flowers kind_of=foxglove high=130 wide=150 count=6
+thing fern: kind=fern high=130
+thing rock: kind=rock high=150 wide=250 stone=warm moss=0.6
+thing stone: kind=rock high=84 wide=130 stone=warm moss=0.4
+thing fence: kind=fence high=112 wide=330
+thing sign: kind=sign high=230
+thing lamp: kind=lamp high=330
+thing boat: kind=boat wide=430
+thing lily: kind=lily wide=320 count=9

@@ -1,0 +1,18 @@
+{
+ "name": "door",
+ "says": "a door in its frame; it opens",
+ "use": "door",
+ "colours": {"stone": "#8f95a3", "wood": "#94572f", "iron metal": "#4e5866", "gold metal": "#e8b040"},
+ "bones": {"wing": {"at": [-0.33, 0, 0]}},
+ "moves": {
+  "open": {"seconds": 0.8, "keys": {"wing": [{"at": 0}, {"at": 0.8, "turn": [0, 0, 84]}, {"at": 1, "turn": [0, 0, 80]}]}}
+ },
+ "parts": [
+  {"name": "frame", "shape": "plate", "colour": "stone", "deep": 0.24, "outline": [[-0.5, 0], [-0.5, 1.1], [-0.42, 1.3], [-0.24, 1.45], [0, 1.5], [0.24, 1.45], [0.42, 1.3], [0.5, 1.1], [0.5, 0]], "round": 0.02},
+  {"shape": "plate", "cut": true, "deep": 0.5, "outline": [[-0.34, -0.1], [-0.34, 1.05], [-0.28, 1.2], [-0.16, 1.3], [0, 1.34], [0.16, 1.3], [0.28, 1.2], [0.34, 1.05], [0.34, -0.1]]},
+  {"name": "wing", "shape": "plate", "colour": "wood", "deep": 0.07, "bone": "wing", "outline": [[-0.33, 0.01], [-0.33, 1.05], [-0.27, 1.19], [-0.15, 1.29], [0, 1.33], [0.15, 1.29], [0.27, 1.19], [0.33, 1.05], [0.33, 0.01]]},
+  {"name": "bands", "shape": "box", "colour": "iron metal", "size": [0.6, 0.09, 0.06], "at": [-0.02, 0, 0.28], "bone": "wing", "repeat": {"count": 2, "step": [0, 0, 0.66]}},
+  {"name": "ring", "shape": "ring", "colour": "gold metal", "size": [0.11, 0.11, 0.025], "thick": 0.025, "turn": [90, 0, 0], "at": [0.22, -0.05, 0.6], "bone": "wing"},
+  {"name": "joints", "shape": "box", "colour": "wood", "size": [0.02, 0.08, 1.0], "at": [-0.11, 0, 0.55], "bone": "wing", "repeat": {"count": 2, "step": [0.22, 0, 0]}}
+ ]
+}

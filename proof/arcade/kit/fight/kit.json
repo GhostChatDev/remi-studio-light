@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["test"],
+	"says": "The rules of a fighting game in whole numbers, with fighters as data, a computer opponent and checks of the balance.",
+	"slow": ["test_fight_balance", "test_fight_combos", "test_fight_combos_3d", "test_fight_combos_3d_more", "test_fight_cpu_2d", "test_fight_cpu_3d", "test_fight_habits", "test_fight_habits_3d", "test_fight_habits_3d_all", "test_fight_habits_3d_all_more", "test_fight_looks", "test_fight_rollback"]
+}

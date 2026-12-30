@@ -1,0 +1,24 @@
+{
+ "name": "chest",
+ "says": "a chest; its lid opens and there is gold in it",
+ "use": "carry",
+ "view": -14,
+ "tilt": 16,
+ "colours": {"wood": "#a45f34", "band metal": "#5f6b7c", "gold metal": "#f0b83c", "glow gold": "#ffd968"},
+ "bones": {"lid": {"at": [0, 0.19, 0.27]}},
+ "moves": {
+  "open": {"seconds": 0.6, "keys": {"lid": [{"at": 0}, {"at": 0.7, "turn": [-112, 0, 0]}, {"at": 1, "turn": [-104, 0, 0]}]}}
+ },
+ "parts": [
+  {"name": "box", "shape": "box", "colour": "wood", "size": [0.6, 0.38, 0.27], "at": [0, 0, 0.135], "round": 0.015},
+  {"name": "hollow", "shape": "box", "cut": true, "size": [0.52, 0.3, 0.24], "at": [0, 0, 0.17]},
+  {"name": "lid", "shape": "tube", "colour": "wood", "size": [0.38, 0.34, 0.6], "turn": [0, 90, 0], "at": [0, 0, 0.27], "bone": "lid"},
+  {"shape": "box", "cut": true, "bone": "lid", "size": [0.8, 0.6, 0.3], "at": [0, 0, 0.12]},
+  {"name": "bands", "shape": "box", "colour": "band metal", "size": [0.06, 0.4, 0.28], "at": [0.2, 0, 0.14], "mirror": "x", "round": 0.008},
+  {"shape": "box", "cut": true, "size": [0.5, 0.3, 0.26], "at": [0, 0, 0.18]},
+  {"name": "gold", "shape": "ball", "colour": "glow gold", "size": [0.5, 0.28, 0.16], "at": [0, 0, 0.19]},
+  {"name": "lid bands", "shape": "tube", "colour": "band metal", "size": [0.41, 0.365, 0.06], "turn": [0, 90, 0], "at": [0.2, 0, 0.27], "mirror": "x", "bone": "lid"},
+  {"shape": "box", "cut": true, "bone": "lid", "size": [0.8, 0.6, 0.3], "at": [0, 0, 0.12]},
+  {"name": "lock", "shape": "box", "colour": "gold metal", "size": [0.09, 0.04, 0.1], "at": [0, -0.2, 0.25], "round": 0.01, "bone": "lid"}
+ ]
+}

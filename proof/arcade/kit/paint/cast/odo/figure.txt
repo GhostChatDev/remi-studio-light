@@ -1,0 +1,17 @@
+// Odo, the old fisherman: he has seen the river run backwards once, and tells it to everybody.
+name: Odo
+body: man, lean
+age: 72
+skin: #c4926e, cheeks #c8705a
+eyes: #5a7a8a
+hair: bald, #cfc8ba, light #efe9dc
+brows: #7a7268
+beard: #cfc8ba, light #f2ecdf, long 0.06
+hat: cap, #3c5a78
+coat: #c8983c, lining #7a5a2c, edge #a8782c, sleeve 1.95, low 0.36, gap 9, open 0.03, flare 0.05
+shirt: #e0d4b8, sleeve 1.2
+scarf: #a8483c, stripe #d8b060, long 0
+trousers: #54605c, loose 0.016
+boots: #3e4a44, high 0.86, top #5a6a60, sole #2a2a2a
+belt: #6a4830, buckle #c0a060
+picture: 768

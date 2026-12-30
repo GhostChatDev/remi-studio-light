@@ -1,0 +1,6 @@
+{
+	"say": "The look of all screens. Copy this file into the data folder of a game and change it there. A colour may have two more letters for how solid it is. panel, card, button, focus and font may name a painted picture (res://...), edge says how many px of it are its frame.",
+	"back": "#120e18b8", "panel": "#251f2bf7", "card": "#342c3a", "card_edge": "#51445a", "button": "#3d3444", "button_down": "#574a60",
+	"ink": "#f7ecd6", "soft": "#cbbba3", "gold": "#f3bf62", "good": "#93dba6", "bad": "#f59a80", "dark": "#17131c", "round": 10,
+	"panel_picture": "", "card_picture": "", "button_picture": "", "focus_picture": "", "edge": 24, "font": ""
+}

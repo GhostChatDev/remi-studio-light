@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://l21jnkdinwgq"
+path="res://.godot/imported/grass_light.webp-00cf1be9499e0562b92f50bbc044c4f4.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/grass_light.webp"
+dest_files=["res://.godot/imported/grass_light.webp-00cf1be9499e0562b92f50bbc044c4f4.image"]
+
+[params]
+

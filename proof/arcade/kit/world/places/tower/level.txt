@@ -1,0 +1,59 @@
+# The Drowned Belfry, three pictures wide. What each word means: kit/world/wld_level.gd
+wide: 5760
+start: 360
+
+ground: 0 40 blue, 420 0, 1000 20, 1300 80, 1500 80 stone, 2060 80 blue, 2200 40, 2420 -100, 3000 -110 blue, 3180 20
+ground: 3180 20 stone, 3700 20
+ground: 3900 60 stone, 4300 60 blue, 4600 130, 4900 260 stone, 5300 260 blue, 5760 230
+ledge: 1640 340 1980 stone
+ledge: 3460 300 3694 stone
+ledge: 4080 330 4420 stone
+water: 2240 3180 -50
+water: 3690 3910 -60
+
+thing: oak 520 back
+thing: fern 250 back
+thing: bells 760 back
+thing: pine 1060 far
+thing: caps 960 back
+thing: rock 1190 back
+thing: belfry 1800 back
+thing: lamp 1420 back
+thing: bells 2130 back
+thing: willow 2230 far
+thing: lily 2650 front up=-58
+thing: stump 2520 back up=-150
+thing: block 3010 back up=-116
+thing: arch 3420 back
+thing: oak 3980 far flip
+thing: rock 4180 back flip
+thing: bush 4390 back
+thing: bells 4540 back
+thing: lamp 4740 back flip
+thing: arch 5090 back flip
+thing: irises 2330 back up=-70
+thing: pine 4860 far
+thing: caps 4270 back flip
+thing: dead 2960 far
+thing: willow 5480 back flip
+thing: fern 5290 back
+thing: bells 5400 back
+thing: roots 5670 back size=0.8
+thing: fern 90 front size=1.4
+thing: bush 2160 front
+thing: fern 4640 front size=1.3
+thing: fern 5700 front size=1.4 flip
+
+life: frog 2210
+life: frog 3190
+life: heron 2920
+life: moth 1450 300 4
+life: moth 4760 300 3
+life: cat 3520 310
+life: snail 4210
+life: dragonfly 2700 90 2
+
+birds: 4120 3
+at: foe 1500
+at: foe 3400
+at: foe 4500

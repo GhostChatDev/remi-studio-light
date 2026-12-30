@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://j07qytvfb1t1"
+path="res://.godot/imported/isles.webp-d42b0c02839254cc5d0080a1f3c1f594.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/isles.webp"
+dest_files=["res://.godot/imported/isles.webp-d42b0c02839254cc5d0080a1f3c1f594.image"]
+
+[params]
+

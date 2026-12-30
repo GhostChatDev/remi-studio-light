@@ -1,0 +1,40 @@
+# Cut paper. Copy this file to res://arts/mine.txt, change a colour or a number, and write  ArtLook.put(world, "mine").
+# Colours are six signs (red green blue). What each word means, its least and most: kit/art/art_book.gd.
+name: Cut paper
+says: Coloured card in layers with a cut edge, thickness and shadow. Everything moves like card on sticks, twelve drawings a second.
+craft: paper
+
+paper: f3ead8
+line: 3a2f3c
+light: fff8ea
+dark: 1d1a2e
+heart: f58a33
+blow: 33323c
+dust: d8bf93
+lamp: ffc45e
+letters: 2b2636
+letters_edge: fff8ea
+
+tones: 5
+wander: 7
+colour: 1.15
+grain: 0.9
+edge: 0.9
+shadow: 15
+line_figures: 1.05
+rim: 1
+halo: 6
+haze: 1
+mist: 0.6
+drawings: 12
+place_drawings: 12
+veil: 0.35
+
+hour night: sky=1b2350 middle=2f3f78 low=5c74a8 glow=ffeeb8 key=a6bdea key_power=0.86 shade=56689f shade_power=0.86 haze=4a6090 cloud=8397c8 cloud_shade=43528a people=dfe6ff people_shade=8f98cc
+hour before dawn: sky=3c4678 middle=75729e low=d3a0a0 key=c4c2dc key_power=0.85 shade=7478a4 haze=9490ac cloud=d8aeb4 cloud_shade=74709a
+hour morning: sky=79a8cc middle=b8d4d8 low=ffe0b4 key=fff0cc key_power=1.02 shade=9aa6bc haze=d8dcd0
+hour forenoon: sky=3f93c4 middle=80c0d8 low=d8ecdc key=fff8e4 key_power=1.04 shade=8ea2b8 haze=b6d6d8 cloud=ffffff cloud_shade=bccfdc
+hour afternoon: sky=4a94bc middle=90c0cc low=f0e4bc key=fff0d0 key_power=1.04 shade=98a2b4 haze=c4d2c8 cloud=fff8ea cloud_shade=c4c8d0
+hour golden evening: sky=50689c middle=e09a84 low=ffc66c key=ffd898 key_power=1.04 shade=9a80a4 haze=eab084 cloud=ffe0a4 cloud_shade=b87c94
+hour dusk: sky=2c3468 middle=844f84 low=f08468 key=f0a48c key_power=0.95 shade=6c5c94 haze=94688c cloud=f4a084 cloud_shade=6c4c80
+hour nightfall: sky=1f2858 middle=384a82 low=7284b4 key=a8bcea key_power=0.86 shade=5a6aa2 haze=546896 cloud=8c9ccc cloud_shade=4a588e people=dce4fc people_shade=8c96cc

@@ -1,0 +1,517 @@
+// What she does with the oar besides fighting. A row  name.1, name.2 ...  is an act: PntSkin.play("name"). steps: how long it goes to that pose, hold: how long it stays (-1: until something else happens).
+// Hands are counted from the middle of the chest, about 0.77 body heights up when she stands.
+
+// her walk: the oar is heavy, it lies on the shoulder and she leans a little against it
+pose walk
+like carry
+yaw 46
+lean -1
+bend 1
+tip 4
+look 20
+nod 1
+hand_r 0.115 -0.045 0.165
+aim 158
+deep 8
+hand_l 0.10 -0.33 -0.10
+fist_l 0.45
+
+// round on the heel: the back foot has the whole weight, she already leans to where she wants to go
+pose heel
+like carry
+hips -0.02 0.405 0
+yaw 70
+twist -16
+lean 22
+bend 12
+look 8
+nod -10
+hand_r -0.12 -0.16 0.20
+hand_l 0.27 -0.02 -0.10
+elbow_l 0 -1 -0.4
+fist_l 0.2
+aim 196
+foot_r -0.33 0 0.08 26 74
+foot_l 0.10 0.05 -0.05 -8 6
+face effort
+
+// --- more in the air ---
+
+// the second jump: drawn together round the oar, and once round
+pose twist
+like jump
+hips 0 0.56 0
+yaw 40
+lean 6
+bow 6
+bend 16
+crunch 14
+look 24
+nod 6
+both 1
+hand_r 0.10 -0.06 0.20
+grip -0.16
+aim 78
+deep 20
+elbow_r -0.8 -0.6 0.4
+elbow_l 0.2 -0.8 -0.6
+foot_r 0.02 0.27 0.05 50 30
+foot_l 0.12 0.32 -0.05 40 10
+face effort
+
+pose open
+like jump
+hips 0 0.57 0
+lean -6
+bend -16
+nod -10
+hand_r -0.16 0.10 0.22
+hand_l 0.24 0.18 -0.14
+fist_l 0.1
+aim 168
+foot_r -0.20 0.06 0.05 70 34
+foot_l 0.12 0.20 -0.05 40 12
+face glad
+
+// one hand and the sole of the foot brake at the wall before her; she looks down for the next hold. The palm and the near sole are laid on the wall by PntTouch
+pose wall_slide
+like jump
+hips -0.062 0.46 0
+yaw 30
+lean -12
+bend 12
+twist 6
+look 40
+nod 14
+hand_l 0.19 0.13 -0.075
+fist_l 0.02
+elbow_l -0.7 -0.7 -0.4
+hand_r -0.15 -0.08 0.20
+aim 146
+foot_r 0.19 0.27 0.07 -90 8
+foot_l 0.10 0.06 -0.05 58 4
+face effort
+
+// --- over an edge. The five poses are drawn as if she still hung: her feet at 0, the edge 0.217 ahead and 1 up. PntTouch moves them with her and lays hand and feet on the edge ---
+
+pose hang
+like jump
+hips 0.02 0.44 0
+yaw 30
+lean 4
+bend -8
+look 24
+nod -30
+hand_l 0.20 0.30 -0.04
+fist_l 0.75
+elbow_l 0.3 -0.9 -0.4
+hand_r -0.10 -0.16 0.20
+aim 146
+foot_r 0.05 0.03 0.06 62 22
+foot_l 0.16 0.20 -0.05 -34 8
+face effort
+
+// she sinks into the long arm and looks up
+pose gather
+like hang
+hips 0.030 0.418 0
+lean 5
+bend -8
+look 20
+nod -38
+hand_r -0.12 -0.20 0.20
+aim 140
+
+// the arm pulls, the chest comes over the edge, the oar hangs behind
+pose pull
+like hang
+hips 0.00 0.86 0
+yaw 34
+lean 26
+bend 20
+crunch 6
+look 16
+nod -22
+elbow_l -0.6 0.9 -0.7
+hand_r -0.13 -0.10 0.21
+aim 162
+
+// her weight goes over the far foot, the arm presses down
+pose knee
+like pull
+hips 0.17 1.13 0
+yaw 40
+lean 44
+bend 24
+look 18
+nod -26
+elbow_l -0.7 0.5 -0.8
+hand_r -0.10 -0.12 0.22
+aim 176
+
+pose over
+like knee
+hips 0.36 1.31 0
+yaw 46
+lean 26
+bend 24
+look 26
+nod -14
+hand_l 0.20 -0.24 -0.07
+elbow_l -0.5 -0.6 -0.7
+fist_l 0.3
+hand_r -0.04 -0.12 0.20
+aim 168
+
+// --- what she does when nobody fights ---
+
+pose sit.1
+like stand
+steps 16
+hips -0.06 0.33 0
+yaw 58
+lean 10
+bend 18
+look 40
+nod 10
+both 0
+hand_r 0.12 0.02 0.22
+aim 88
+deep 4
+hand_l 0.10 -0.27 -0.06
+fist_l 0.1
+foot_r -0.02 0 0.10 20 60
+foot_l 0.20 0 -0.05 0 14
+
+pose sit.2
+like sit.1
+steps 18
+hold 200
+hips -0.10 0.115 0
+yaw 62
+lean -7
+bend 14
+look 44
+nod 4
+hand_r 0.20 0.06 0.20
+aim 86
+hand_l 0.15 -0.10 -0.02
+elbow_l -0.2 -0.6 -1
+fist_l 0.4
+foot_r 0.27 0 0.13 0 58
+foot_l 0.20 0 -0.05 0 16
+
+// the head sinks to the arm on the knee
+pose sit.3
+like sit.2
+steps 50
+hold -1
+hips -0.10 0.110 0
+lean -3
+bend 24
+crunch 8
+look 34
+nod 22
+tilt 10
+hand_r 0.21 0.04 0.18
+face sleep
+
+pose pick.1
+like stand
+steps 15
+hold 5
+hips -0.04 0.31 0
+yaw 50
+lean 26
+bend 32
+crunch 6
+look 34
+nod 20
+both 0
+hand_r -0.06 -0.12 0.22
+aim 168
+deep 10
+hand_l 0.17 -0.31 0.04
+elbow_l 0.1 -0.5 -1
+fist_l 0.1
+foot_r -0.19 0 0.08 44 56
+foot_l 0.15 0 -0.055 0 16
+
+pose pick.2
+like stand
+with find
+steps 16
+hold 34
+hips 0 0.488 0
+bend 7
+look 44
+nod 15
+tilt -6
+both 0
+hand_r -0.02 -0.17 0.20
+aim 150
+deep 10
+hand_l 0.17 0.00 0.10
+elbow_l 0.4 -0.9 -0.2
+fist_l 0.55
+face glad
+
+pose drink.1
+like pick.1
+with flask
+steps 16
+hold 8
+fist_l 0.45
+
+pose drink.2
+like stand
+with flask
+steps 16
+hold 34
+hips -0.02 0.485 0
+lean -5
+bend -8
+look 14
+nod -26
+both 0
+hand_r -0.02 -0.18 0.20
+aim 150
+deep 10
+hand_l 0.150 0.105 0.03
+elbow_l 0.7 -0.5 -0.6
+fist_l 0.7
+face sleep
+
+// the back of the hand over the mouth, and good
+pose drink.3
+like stand
+with flask
+steps 16
+hold 22
+hips 0 0.49 0
+bend 4
+look 36
+nod 6
+both 0
+hand_r -0.02 -0.17 0.20
+aim 150
+deep 10
+hand_l 0.19 -0.12 0.05
+elbow_l 0.5 -0.9 -0.4
+fist_l 0.7
+face glad
+
+pose win.1
+like stand
+steps 10
+hold 2
+hips 0 0.40 0
+yaw 60
+twist 26
+bend 18
+look 34
+hand_r -0.14 -0.20 0.18
+aim 196
+deep 20
+face effort
+
+pose win.2
+like stand
+steps 9
+hold 16
+hips 0 0.56 0
+yaw 44
+lean -4
+bend -14
+look 30
+nod -20
+both 0
+hand_r -0.09 0.33 0.12
+elbow_r -0.8 -0.3 0.8
+aim 98
+deep 6
+hand_l 0.20 0.20 -0.12
+elbow_l 0.4 -0.8 -0.4
+foot_r -0.12 0 0.07 40 58
+foot_l 0.10 0 -0.05 30 14
+face shout
+
+pose win.3
+like carry
+steps 20
+hold -1
+hips -0.02 0.488 0
+yaw 56
+side 5
+tip -5
+lean -3
+bend -4
+look 44
+tilt 7
+nod -4
+hand_r 0.10 -0.03 0.165
+aim 156
+hand_l 0.165 -0.25 -0.075
+elbow_l 0.8 0.2 -1
+fist_l 0.6
+foot_r -0.12 0 0.075 0 70
+foot_l 0.13 0 -0.055 0 20
+face glad
+
+// after ten quiet seconds, one after the other
+pose stretch.1
+like stand
+steps 30
+hold 26
+hips 0 0.505 0
+yaw 58
+lean -4
+bend -20
+look 46
+nod -16
+hand_r -0.10 0.33 0.10
+grip 0.26
+elbow_r -0.6 -0.2 0.8
+elbow_l 0.7 -0.2 -0.6
+aim 6
+deep 8
+foot_r -0.12 0 0.075 26 66
+foot_l 0.12 0 -0.055 18 20
+face sleep
+
+pose stretch.2
+like stretch.1
+steps 24
+hold 12
+hips 0.02 0.495 0
+bend -8
+side 4
+tip 9
+tilt 12
+hand_r -0.08 0.30 0.10
+grip 0.22
+aim 14
+foot_r -0.12 0 0.075 0 66
+foot_l 0.12 0 -0.055 0 20
+
+pose stretch.3
+like stretch.2
+steps 26
+hold 10
+hips -0.02 0.495 0
+side -4
+tip -9
+tilt -12
+aim -8
+
+// Mote flies behind her, a little higher than her head
+pose mote.1
+like carry
+steps 22
+hold 26
+yaw 74
+look 96
+nod -20
+tilt 8
+hand_r 0.09 -0.07 0.17
+hand_l 0.02 0.05 -0.20
+elbow_l 0.3 -1 -0.4
+fist_l 0.1
+face talking
+
+pose mote.2
+like mote.1
+steps 14
+hold 24
+bend 6
+look 88
+nod -8
+tilt -8
+hand_l 0.16 -0.04 -0.12
+fist_l 0.05
+face talking
+
+pose mote.3
+like mote.1
+steps 14
+hold 22
+look 92
+nod -14
+tilt 12
+hand_l 0.12 -0.22 -0.06
+face glad
+
+// how is the blade?
+pose oar.1
+like stand
+steps 24
+hold 26
+hips 0 0.485 0
+yaw 60
+bend 12
+look 22
+nod 10
+hand_r -0.05 -0.14 0.19
+grip 0.24
+aim 22
+deep 16
+face calm
+
+pose oar.2
+like oar.1
+steps 20
+hold 10
+bend 15
+nod 14
+look 18
+grip 0.31
+elbow_l 0.2 -0.8 -0.6
+aim 20
+
+pose oar.3
+like oar.1
+steps 30
+hold 20
+bend 9
+nod 8
+tilt 8
+grip 0.18
+aim 25
+face glad
+
+// out of breath: the blade on the ground, a hand on the knee
+pose breath.1
+like stand
+steps 16
+hold 64
+hips -0.05 0.42 0
+yaw 54
+lean 16
+bend 24
+look 32
+nod 12
+both 0
+hand_r 0.21 -0.06 0.20
+grip 0.10
+aim -62
+deep 6
+elbow_r -0.4 -0.7 0.6
+hand_l 0.16 -0.28 -0.02
+elbow_l -0.3 -0.2 -1
+fist_l 0.2
+foot_r -0.16 0 0.085 0 68
+foot_l 0.15 0 -0.055 0 18
+face hurt
+
+pose breath.2
+like stand
+steps 24
+hold 16
+hips 0 0.50 0
+bend -6
+look 34
+nod -14
+both 0
+hand_l 0.10 -0.30 -0.10
+fist_l 0.3
+face sleep

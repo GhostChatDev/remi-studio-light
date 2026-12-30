@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://didigknbur45"
+path="res://.godot/imported/isles_light.webp-6b46bad21c1e0fa82ab1d81dcce00363.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/isles_light.webp"
+dest_files=["res://.godot/imported/isles_light.webp-6b46bad21c1e0fa82ab1d81dcce00363.image"]
+
+[params]
+

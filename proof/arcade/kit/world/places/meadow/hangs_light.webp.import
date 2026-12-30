@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://7cbuetspb5mr"
+path="res://.godot/imported/hangs_light.webp-4d10df90fb50188c16c1db315222ea2a.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/hangs_light.webp"
+dest_files=["res://.godot/imported/hangs_light.webp-4d10df90fb50188c16c1db315222ea2a.image"]
+
+[params]
+

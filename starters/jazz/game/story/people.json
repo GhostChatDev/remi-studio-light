@@ -1,0 +1,4 @@
+{"people": {
+	"you": {"look": {"skin": "#b8b8b8", "hair": "#4a4a4a", "coat": "#6a6a6a", "style": "short"}, "voice": 1.0},
+	"vesper": {"look": {"skin": "#d0885c", "hair": "#bcbcc8", "coat": "#6e3468", "style": "cap", "beard": true, "old": true}, "voice": 0.7}
+}}

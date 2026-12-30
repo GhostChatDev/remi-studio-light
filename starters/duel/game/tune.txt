@@ -1,0 +1,51 @@
+# The tune of the duel: A with a flat second (A B- D E F), 16 bars, for SndBand (how to write one: kit/sound/snd_song.gd and kit/sound/tools/snd_score.gd). Make your own:
+#   godot --headless -s kit/sound/tools/make_sounds.gd -- res://game/tune.txt          then godot --headless --import
+# Great drums from the first step, a flute that waits and falls. Bars 1-8 circle round A, bars 9-16 climb to the high A and come down.
+# Calm: plucked strings, flute, drums far away. The fight brings the bass, more drums, then the horns (from, full: the heat of the fight, 0 to 1).
+title Two On The Bridge
+bpm 144
+echo 0.75 0.3
+
+voice tune flute vol=1.25 attack=0.02
+voice koto pluck vol=1.0 decay=3 sustain=0.15 ring=0.5
+voice horn brass vol=0.7 lp=3000
+voice low pipes attack=0.12 ring=0.3 release=0.25
+voice drive bass drive=1.7
+voice chime bell decay=1.2 ring=2.0
+
+layer song  p1    db=1
+layer koto  p2    db=1
+layer pad   o1    db=-4
+layer great n     db=1
+layer bass  w     db=-4 from=0.20 full=0.32
+layer drums d h   db=-1 from=0.30 full=0.48
+layer horns b     db=-2 from=0.60 full=0.80
+chords o1
+phrase @koto o4 l4 a b- >d e f a b- >d e f
+sting won @chime o4 l8 a >d e a4 >d4< a2
+shot finale F
+
+A p1 @tune v15 o5 l8 | r4 a4. b- a4 | f4 e2. | r4 d e f4 e4 | d4 <b- a2 r>| r4 a4. b- >d4< | b- a f4 e2 | d e f a b-4 a4 | a2. r4 |
+A p2 @koto v11 o4 l16 | a8 e a b-8 a e8 a e a b-8 a e | a8 e a b-8 a f8 a f a b-8 a f | f8 d f a8 f d8 f d f a8 f d | d8 <b-> d f8 d <b-8> d <b-> d f8 d <b-> | a8 e a b-8 a e8 a e a b-8 a e | f8 d f a8 f d8 e <b> e g8 e <b> | d8 <b-> d f8 d <b-8> e <b> e g8 e <b> | a8 e a b-8 a e8 a e a b-8 a e |
+A n l8 | t r r t m r r r | t r r t m r m r | t r r t m r r r | t r t r m r m m | t r r t m r r r | t r r t m r m r | t r r t m r r r | t r t r m m m m |
+A o1 @low v12 o2 l1 | {<a>ea} | {<a>fa} | {<d>a>d} | {<b->fb-} | {<a>ea} | {<d>a>e} | {<b->f>e} | {<a>ea} |
+A w @drive v14 o2 l8 | <a a16 a16 a a >a< a a >e<> | <a a16 a16 a a >a< a a >f<> | d d16 d16 d d >d< d d a | <b- b-16 b-16 b- b- >b-< b- b- >f<> | <a a16 a16 a a >a< a a >e<> | d d16 d16 d d e e16 e16 e e | <b- b-16 b-16 b- b->e e16 e16 e e | <a a16 a16 a a >a< a >e< g+> |
+A d l8 | [k r k16 k16 s k r k s]3 k r k16 k16 s k s16 s16 s s | [k r k16 k16 s k r k s]3 k k s k t16 t16 m16 m16 s s16 s16 |
+A h l16 | y4 [h8 h h]3 | [[h8 h h]4]6 | [h8 h h]3 o4 |
+A b @horn v11 o4 l4 | a1 | f2 e2 | d2 f2 | d2 <b-2> | a1 | f2 g+2 | f2 g+2 | a1 |
+
+B p1 @tune v15 o5 l8 | a4. b- >d4 e4 | f e d4< b-4 >d4 | e4. d< b-4 a4 | b- >d< b- a f2 | a4. b- >d4 e4 | f4 e4 a2 | f e d< b- a4 g+4 | a2. r4 |
+B p2 @koto v11 o4 l16 | d8 <a> d f8 d <a8> d <a> d f8 d <a> | <b-8> f b- >d8< b- f8 b- f b- >d8< b- f | a8 e a b-8 a e8 a e a b-8 a e | f8 d f a8 f d8 f d f a8 f d | d8 <a> d f8 d <a8> d <a> d f8 d <a> | f8 c f a8 f c8 f c f a8 f c | <b-8> f b- >d8< b- f8 e <b> e g+8 e <b> | a8 e a b-8 a e8 a e a b-8 a e |
+B n l8 | t r r t m r t r | t r r t m r m m | t r r t m r t r | t r t r m r m m | t r r t m r t r | t r r t m r m m | t t r t m m r m | t r r r m m m m |
+B o1 @low v12 o2 l1 | {<d>a>d} | {<b->fb-} | {<a>ea} | {<d>af} | {<d>a>d} | {<f>ca} | {<b->f>e} | {<a>ea} |
+B w @drive v14 o2 l8 | d d16 d16 d d >d< d d a | <b- b-16 b-16 b- b- >b-< b- b- >f<> | <a a16 a16 a a >a< a a >e<> | d d16 d16 d d >d< d d a | d d16 d16 d d >d< d d a | <f f16 f16 f f >f< f f >c<> | <b- b-16 b-16 b- b->e e16 e16 e e | <a a16 a16 a a >a< a >e< g+> |
+B d l8 | [k r k16 k16 s k r k s]3 k r k16 k16 s k s16 s16 s s | [k r k16 k16 s k r k s]2 k k s k k k s s16 s16 | [s16]8 t16 t16 m16 m16 s s |
+B h l16 | y4 [h8 h h]3 | [[h8 h h]4]3 | y4 [h8 h h]3 | [[h8 h h]4]2 | y4 r2 o4 |
+B b @horn v11 o4 l4 | f2 a2 | f2 d2 | e2 c+2 | d1 | f2 a2 | a2 >c2< | b-2 g+2 | a1 |
+
+F b @chime v15 o4 l1 | {a>e} | r1 |
+F o1 @low v15 o2 l1 | {<a>ea} | r1 |
+F d l1 | k | r1 |
+F h v15 l1 | y | r1 |
+
+play A B

@@ -1,0 +1,27 @@
+{
+ "name": "car",
+ "says": "a small round car; its wheels turn",
+ "use": "stand",
+ "view": -14,
+ "tilt": 8,
+ "colours": {"paint": "#e0583e", "cream": "#f4e6c8", "glass": "#7fc4d8", "tyre": "#3a3f4c", "rim metal": "#d4dae0", "glow lamp": "#ffe58a"},
+ "bones": {"body": {"at": [0, 0, 0.2]}, "back": {"at": [-0.42, 0, 0.16]}, "front": {"at": [0.44, 0, 0.16]}},
+ "moves": {
+  "drive": {"seconds": 0.5, "loop": true, "keys": {"back": [{"at": 0}, {"at": 0.5, "turn": [0, 180, 0]}, {"at": 1, "turn": [0, 360, 0]}], "front": [{"at": 0}, {"at": 0.5, "turn": [0, 180, 0]}, {"at": 1, "turn": [0, 360, 0]}], "body": [{"at": 0}, {"at": 0.5, "move": [0, 0, 0.012]}, {"at": 1}]}}
+ },
+ "parts": [
+  {"name": "body", "shape": "plate", "colour": "paint", "bone": "body", "deep": 0.62, "round": 0.07, "outline": [[-0.74, 0.14], [-0.76, 0.36], [-0.66, 0.46], [0.36, 0.46], [0.68, 0.4], [0.76, 0.28], [0.74, 0.14]]},
+  {"name": "cabin", "shape": "plate", "colour": "cream", "bone": "body", "deep": 0.54, "round": 0.06, "outline": [[-0.52, 0.42], [-0.4, 0.74], [0.06, 0.76], [0.34, 0.42]]},
+  {"name": "windows", "shape": "plate", "colour": "glass", "bone": "body", "deep": 0.56, "outline": [[-0.42, 0.47], [-0.34, 0.68], [-0.14, 0.69], [-0.14, 0.47]]},
+  {"shape": "plate", "colour": "glass", "bone": "body", "deep": 0.56, "outline": [[-0.09, 0.47], [-0.09, 0.69], [0.03, 0.69], [0.2, 0.47]]},
+  {"name": "arches", "shape": "tube", "cut": true, "bone": "body", "size": [0.38, 0.38, 1], "turn": [90, 0, 0], "at": [-0.42, 0, 0.16], "repeat": {"count": 2, "step": [0.86, 0, 0]}},
+  {"name": "tyre", "shape": "tube", "colour": "tyre", "bone": "back", "size": [0.32, 0.32, 0.13], "turn": [90, 0, 0], "at": [-0.42, -0.25, 0.16], "mirror": "y", "round": 0.03},
+  {"name": "rim", "shape": "tube", "colour": "rim metal", "bone": "back", "size": [0.17, 0.17, 0.15], "turn": [90, 0, 0], "at": [-0.42, -0.255, 0.16], "mirror": "y"},
+  {"shape": "box", "colour": "tyre", "bone": "back", "size": [0.13, 0.16, 0.03], "at": [-0.42, -0.258, 0.16], "mirror": "y"},
+  {"shape": "tube", "colour": "tyre", "bone": "front", "size": [0.32, 0.32, 0.13], "turn": [90, 0, 0], "at": [0.44, -0.25, 0.16], "mirror": "y", "round": 0.03},
+  {"shape": "tube", "colour": "rim metal", "bone": "front", "size": [0.17, 0.17, 0.15], "turn": [90, 0, 0], "at": [0.44, -0.255, 0.16], "mirror": "y"},
+  {"shape": "box", "colour": "tyre", "bone": "front", "size": [0.13, 0.16, 0.03], "at": [0.44, -0.258, 0.16], "mirror": "y"},
+  {"name": "lamp", "shape": "ball", "colour": "glow lamp", "bone": "body", "size": [0.08, 0.12, 0.12], "at": [0.73, -0.2, 0.33], "mirror": "y"},
+  {"name": "bumper", "shape": "box", "colour": "rim metal", "bone": "body", "size": [0.06, 0.6, 0.06], "at": [0.75, 0, 0.17], "round": 0.02}
+ ]
+}

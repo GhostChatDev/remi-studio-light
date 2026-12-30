@@ -1,0 +1,9 @@
+{
+	"says": "A boss fight on the beat: a jazz musician in three parts, parried in time. A tall old horn player: game/boss_body.gd.",
+	"from": "side-action",
+	"without": ["GUIDE.md", "game/tune.res", "tests/test_arts.gd", "tests/test_armory.gd", "tests/test_combos.gd", "tests/test_magic.gd", "tests/test_signs.gd"],
+	"kits": ["action", "draw", "feel", "look", "rpg", "sound", "sprite", "stage", "tale", "test", "touch"],
+	"slow": ["test_look_film"],
+	"long": ["test_cheats", "test_play", "test_rules"],
+	"template": ["pic"]
+}

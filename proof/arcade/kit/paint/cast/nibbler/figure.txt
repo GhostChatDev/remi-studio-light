@@ -1,0 +1,9 @@
+// The nibbler: small, round, always hungry. It sits in the reeds with only its eyes out.
+name: Nibbler
+body: nibbler
+skin: #7d9a50, second #4d6f48
+shell: #7a5a3c, second #4a3a30
+belly: #a03438, second #d8cc92
+hair: #b8ab4c
+eyes: #f0a93a
+picture: 512

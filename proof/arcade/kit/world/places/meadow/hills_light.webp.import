@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://l3lgh22rfd11"
+path="res://.godot/imported/hills_light.webp-6caebcfe6f4c4931e04d46e252094795.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/hills_light.webp"
+dest_files=["res://.godot/imported/hills_light.webp-6caebcfe6f4c4931e04d46e252094795.image"]
+
+[params]
+

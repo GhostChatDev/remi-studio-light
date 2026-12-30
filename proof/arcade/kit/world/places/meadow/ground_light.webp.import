@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cuqo82xpd0ilc"
+path="res://.godot/imported/ground_light.webp-fa560e76d0971f97b3da06eb14db62dd.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/ground_light.webp"
+dest_files=["res://.godot/imported/ground_light.webp-fa560e76d0971f97b3da06eb14db62dd.image"]
+
+[params]
+

@@ -1,0 +1,6 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["test"],
+	"says": "Bodies of people made by code, with about 70 motion clips."
+}

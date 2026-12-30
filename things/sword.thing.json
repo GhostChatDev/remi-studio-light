@@ -1,0 +1,14 @@
+{
+ "name": "sword",
+ "says": "a sword that stands in the ground",
+ "use": "carry",
+ "colours": {"blade metal": "#b9c8d8", "edge metal": "#e6f0f6", "gold metal": "#d99a34", "grip": "#8e3040", "glow stone": "#58e0d0"},
+ "parts": [
+  {"name": "blade", "shape": "plate", "colour": "blade metal", "deep": 0.03, "outline": [[-0.055, 0.62], [-0.045, 0.12], [0, 0], [0.045, 0.12], [0.055, 0.62]]},
+  {"name": "edge", "shape": "plate", "colour": "edge metal", "deep": 0.042, "outline": [[-0.014, 0.62], [-0.01, 0.14], [0, 0.06], [0.01, 0.14], [0.014, 0.62]]},
+  {"name": "guard", "shape": "pipe", "colour": "gold metal", "thick": 0.055, "path": [[-0.17, 0, 0.68], [-0.09, 0, 0.63], [0.09, 0, 0.63], [0.17, 0, 0.68]]},
+  {"name": "grip", "shape": "tube", "colour": "grip", "size": [0.05, 0.05, 0.2], "at": [0, 0, 0.74]},
+  {"name": "knob", "shape": "ball", "colour": "gold metal", "size": [0.09, 0.09, 0.09], "at": [0, 0, 0.87]},
+  {"name": "stone", "shape": "ball", "colour": "glow stone", "size": [0.06, 0.08, 0.06], "at": [0, -0.01, 0.63]}
+ ]
+}

@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["action", "paint", "world", "test"],
+	"says": "Seven crafts for a painted 2D game, chosen by one word and changed while playing: ink, paper, lantern, block, water, gouache, chalk. Each is a text file with colours and numbers; copy one and you have an eighth.",
+	"slow": []
+}

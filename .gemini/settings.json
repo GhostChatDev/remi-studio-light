@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "remi": { "command": "node", "args": ["mcp.mjs"], "timeout": 900000 }
+  }
+}

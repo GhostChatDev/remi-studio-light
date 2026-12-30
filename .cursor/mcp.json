@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "remi": { "type": "stdio", "command": "node", "args": ["${workspaceFolder}/mcp.mjs"] }
+  }
+}

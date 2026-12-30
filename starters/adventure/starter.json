@@ -1,0 +1,6 @@
+{
+	"says": "A 3D adventure: a hero who runs, jumps, dashes and cuts over islands, foes with hammers, coins, a chest, a light to reach. Drawn like anime.",
+	"kits": ["action", "sound", "test", "touch"],
+	"slow": [],
+	"long": ["test_play"]
+}

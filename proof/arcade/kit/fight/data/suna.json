@@ -1,0 +1,40 @@
+{
+"id": "suna", "name": "Suna Ash", "style": "Kite dance", "kind": "classic_2d",
+"line": "A kite maker who fills the road with wind and waits for the jump.",
+"hp": 940, "walk_f": 26, "walk_b": 20, "dash": 90, "backdash": 80, "jump_f": 42, "jump_b": 36,
+"moves": {
+"light_punch": {"name": "Pluck", "cmd": "LP", "clip": "jab_l", "frames": [4, 2, 9], "level": "high", "damage": 28, "adv": [3, 1], "box": [0, 860, 900, 1500], "push": [170, 150], "cancel": ["special", "super", "heavy_punch"]},
+"light_kick": {"name": "Heel Tap", "cmd": "LK", "clip": "low_kick", "frames": [5, 2, 11], "level": "mid", "damage": 32, "adv": [2, -1], "box": [0, 900, 200, 1100], "push": [200, 170], "cancel": ["special", "super"]},
+"heavy_punch": {"name": "Spar Strike", "cmd": "RP", "clip": "elbow", "frames": [9, 3, 18], "level": "mid", "weight": 3, "damage": 82, "adv": [3, -3], "box": [0, 900, 700, 1650], "push": [320, 300], "cancel": ["special", "super"]},
+"heavy_kick": {"name": "Long Tail", "cmd": "RK", "clip": "high_kick", "frames": [11, 4, 19], "level": "mid", "weight": 3, "damage": 88, "adv": [2, -4], "ch": "knockdown", "box": [0, 1140, 800, 1700], "push": [420, 380]},
+"spindle": {"name": "Spindle Palm", "cmd": "6+RP", "kind": "command", "clip": "palm", "frames": [20, 3, 18], "level": "overhead", "weight": 2, "damage": 70, "adv": [2, -4], "box": [0, 850], "go": [[4, 19, 16]]},
+"crosswind": {"name": "Cross Step Kick", "cmd": "6+RK", "kind": "command", "clip": "mid_kick", "frames": [14, 3, 17], "level": "mid", "weight": 2, "damage": 74, "adv": [4, 0], "box": [0, 1050], "go": [[3, 14, 34]]},
+"crouch_light_punch": {"name": "Low Pluck", "cmd": "2+LP", "clip": "crouch_punch", "frames": [4, 2, 9], "level": "mid", "damage": 26, "adv": [3, 1], "box": [0, 840, 300, 1050], "low": true, "push": [170, 150], "cancel": ["special", "super", "crouch_heavy_punch"]},
+"crouch_light_kick": {"name": "String Snip", "cmd": "2+LK", "clip": "crouch_kick", "frames": [5, 2, 10], "level": "low", "damage": 25, "adv": [2, -1], "box": [0, 860], "low": true, "push": [180, 160], "cancel": ["crouch_light_punch", "special", "super"]},
+"crouch_heavy_punch": {"name": "Updraft", "cmd": "2+RP", "clip": "crouch_upper", "frames": [8, 4, 22], "level": "mid", "weight": 3, "damage": 78, "adv": [1, -8], "box": [0, 680, 500, 1950], "go": [[3, 7, 24]], "low": true, "push": [280, 260], "cancel": ["special", "super"]},
+"crouch_heavy_kick": {"name": "Tail Sweep", "cmd": "2+RK", "clip": "sweep", "frames": [9, 3, 23], "level": "low", "weight": 2, "damage": 80, "adv": [0, -12], "effect": "knockdown", "box": [0, 1150], "low": true, "cancel": ["shot_light", "shot_heavy", "super"]},
+"jump_light_punch": {"name": "Swift", "cmd": "LP", "from": "air", "clip": "air_punch", "frames": [5, 10, 6], "level": "overhead", "damage": 38, "adv": [4, 2], "box": [-100, 700]},
+"jump_light_kick": {"name": "Lark", "cmd": "LK", "from": "air", "clip": "air_kick", "frames": [5, 12, 6], "level": "overhead", "damage": 42, "adv": [3, 1], "box": [-250, 750]},
+"jump_heavy_punch": {"name": "Hawk", "cmd": "RP", "from": "air", "clip": "air_punch", "frames": [7, 6, 8], "level": "overhead", "weight": 3, "damage": 80, "adv": [8, 4], "box": [0, 800]},
+"jump_heavy_kick": {"name": "Heron", "cmd": "RK", "from": "air", "clip": "air_kick", "frames": [8, 6, 8], "level": "overhead", "weight": 3, "damage": 86, "adv": [7, 3], "box": [0, 1050]},
+"shot_light": {"name": "Paper Gust", "cmd": "236+LP", "kind": "special", "clip": "projectile", "frames": [14, 2, 30], "level": "mid", "weight": 2, "damage": 50, "adv": [-1, -5], "box": [450, 700], "shot": {"speed": 48, "life": 110}, "push": [350, 320]},
+"shot_heavy": {"name": "Paper Gale", "cmd": "236+RP", "kind": "special", "clip": "projectile", "frames": [13, 2, 32], "level": "mid", "weight": 2, "damage": 65, "adv": [-2, -6], "box": [450, 700], "shot": {"speed": 82, "life": 90}, "push": [380, 340]},
+"rise_light": {"name": "Thermal", "cmd": "623+LP", "kind": "special", "clip": "uppercut", "frames": [5, 8, 26], "level": "mid", "weight": 2, "damage": 95, "adv": [0, -20], "effect": "knockdown", "box": [0, 700, 400, 1900], "rise": [5, 34, 700], "go": [[3, 9, 22]], "safe": [1, 5]},
+"rise_heavy": {"name": "High Thermal", "cmd": "623+RP", "kind": "special", "clip": "uppercut", "frames": [6, 12, 34], "level": "mid", "weight": 3, "damage": 130, "adv": [0, -30], "effect": "knockdown", "box": [0, 750, 400, 1900], "rise": [6, 46, 1100], "go": [[3, 12, 28]], "safe": [1, 7]},
+"whirl_light": {"name": "Pinwheel", "cmd": "214+LK", "kind": "special", "clip": "spin_kick", "frames": [12, 6, 18], "level": "mid", "weight": 2, "damage": 85, "adv": [1, -7], "effect": "none", "box": [0, 950], "go": [[4, 22, 40]], "push": [400, 330]},
+"whirl_heavy": {"name": "Great Pinwheel", "cmd": "214+RK", "kind": "special", "clip": "spin_kick", "frames": [16, 8, 20], "level": "mid", "weight": 3, "damage": 105, "adv": [0, -9], "effect": "launch", "vy": 105, "box": [0, 1000], "go": [[4, 26, 55]], "hop": [6, 26]},
+"throw": {"name": "Cut the String", "cmd": "LP+LK", "kind": "throw", "level": "throw", "clip": "throw", "frames": [5, 2, 22], "damage": 120, "box": [0, 540], "break": "LP+LK", "window": 9, "hold": 60, "swap": true},
+"lantern": {"name": "Light the Lantern", "cmd": "RP+RK", "kind": "lantern", "clip": "palm", "frames": [14, 3, 22], "level": "mid", "weight": 2, "damage": 40, "adv": [4, 1], "box": [0, 900]},
+"snuff": {"name": "Snuff Out", "cmd": "RP+RK", "kind": "snuff", "clip": "palm", "frames": [10, 3, 26], "level": "mid", "weight": 3, "damage": 70, "adv": [4, -10], "vy": 120, "box": [0, 950], "go": [[3, 9, 30]]},
+"super": {"name": "Sky Full of Kites", "cmd": "236236+RP", "kind": "super", "clip": "super_pose", "frames": [8, 8, 45], "level": "mid", "weight": 4, "damage": 300, "adv": [0, -28], "effect": "knockdown", "box": [0, 1300, 0, 1900], "go": [[3, 14, 70]], "cost": 1000, "gain": 0, "safe": [1, 9], "points": 0}
+},
+"combos": [
+{"start": ["heavy_punch", "crouch_heavy_punch"], "cost": 1000, "then": ["super"]},
+{"start": ["crouch_light_kick"], "then": ["crouch_light_punch", "crouch_heavy_punch", "rise_heavy"]},
+{"start": ["crouch_light_punch"], "then": ["crouch_heavy_punch", "rise_heavy"]},
+{"start": ["light_punch"], "then": ["heavy_punch", "rise_heavy"]},
+{"start": ["heavy_punch", "crouch_heavy_punch"], "then": ["rise_heavy"]},
+{"start": ["light_kick"], "then": ["whirl_light"]},
+{"start": ["crosswind"], "then": ["light_punch", "rise_heavy"]}
+]
+}

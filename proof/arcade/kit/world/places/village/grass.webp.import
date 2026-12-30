@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://f5cajeibi8g3"
+path="res://.godot/imported/grass.webp-4912749a89ee7ec9dafcd5111747a47b.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/grass.webp"
+dest_files=["res://.godot/imported/grass.webp-4912749a89ee7ec9dafcd5111747a47b.image"]
+
+[params]
+

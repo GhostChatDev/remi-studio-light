@@ -1,0 +1,17 @@
+// Kesra, the ferrywoman of Reedwake. Change a line, then:  python3 tools/pictures/pnt_make.py <this file> --out <folder>
+name: Kesra
+body: woman, strong
+age: 30
+folk: caucasian asian
+face: high cheeks 0.7, strong chin 0.4, wide mouth 0.3, full lips 0.5, narrow nose 0.3
+skin: #c48a62, lips #a4564a
+eyes: #3f7d74
+hair: braid, #4a2a22, light #a45c34, tie #e0a43c, long 0.32
+shirt: #e6d9ba, sleeve 1.28, roll, loose 0.012, split 0.02
+trousers: #3e4766, loose 0.014
+boots: #5e3a26, top #8a5a34, high 0.62
+coat: #a83428, lining #d88c3c, edge #e8b650, low 0.195, open 0.05, gap 24, flare 0.072, strands 12, links 4, waves 9, deep 1.15
+sash: #2c7c80, high 0.05, long 0.26
+bracers: #6e4326, edge #d9a84e
+weapon: oar, #b88650, metal #e4d3a2, wrap #6a3424, tie #2c7c80, mark #2c7c80, long 0.82
+picture: 1024

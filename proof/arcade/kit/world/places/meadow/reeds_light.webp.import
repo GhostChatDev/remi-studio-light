@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bmu62b1mg38ap"
+path="res://.godot/imported/reeds_light.webp-4a977e4c3ca2952069f99d14d1379130.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/reeds_light.webp"
+dest_files=["res://.godot/imported/reeds_light.webp-4a977e4c3ca2952069f99d14d1379130.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bcfgtetbjaxfk"
+path="res://.godot/imported/ends_light.webp-d0c5a0d97acdf3a92a33384e8fcb780b.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/ends_light.webp"
+dest_files=["res://.godot/imported/ends_light.webp-d0c5a0d97acdf3a92a33384e8fcb780b.image"]
+
+[params]
+

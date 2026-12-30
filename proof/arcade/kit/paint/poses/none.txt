@@ -1,0 +1,255 @@
+// People with empty hands: they stand, breathe, look, and talk with their hands.
+
+pose stand
+hips 0 0.505 0
+yaw 58
+bend 2
+look 46
+both 0
+hand_r -0.03 -0.36 0.165
+hand_l 0.10 -0.34 -0.11
+elbow_r -0.8 -0.3 0.6
+elbow_l -0.6 -0.4 -0.8
+fist_r 0.35
+fist_l 0.35
+foot_r -0.07 0 0.075 0 70
+foot_l 0.075 0 -0.045 0 34
+
+pose stand_b
+like stand
+hips 0.012 0.501 0
+side 2.5
+tip -2
+bend 3
+hand_r -0.025 -0.35 0.17
+tilt 3
+
+pose carry
+like stand
+
+pose talk_a
+like stand
+hips 0.01 0.503 0
+bend 5
+look 34
+nod 4
+hand_r 0.15 -0.13 0.17
+elbow_r -0.5 -0.9 0.4
+fist_r 0.12
+face talking
+
+pose talk_b
+like talk_a
+look 28
+nod -5
+tilt -4
+hand_r 0.20 -0.05 0.16
+hand_l 0.21 -0.15 -0.06
+fist_l 0.12
+elbow_l -0.4 -0.9 -0.4
+fist_r 0.05
+face talking
+
+// --- small habits, PntSkin.play("wave") ---
+
+pose wave.1
+like stand
+steps 14
+hold 1
+hips 0.01 0.508 0
+yaw 74
+bend -4
+look 34
+nod -8
+hand_r -0.09 0.22 0.23
+elbow_r -0.8 -0.6 0.5
+fist_r 0.0
+tilt 5
+face glad
+
+pose wave.2
+like wave.1
+steps 8
+hold 1
+hand_r -0.16 0.23 0.24
+tip -3
+
+pose wave.3
+like wave.1
+steps 8
+hold 1
+hand_r -0.05 0.22 0.22
+tip 3
+
+pose wave.4
+like wave.2
+steps 8
+hold 1
+
+pose wave.5
+like wave.3
+steps 8
+hold 6
+
+pose point.1
+like stand
+steps 8
+hold 3
+yaw 66
+twist 12
+hand_r -0.02 -0.04 0.22
+look 30
+fist_r 0.7
+
+pose point.2
+like stand
+steps 7
+hold 46
+hips 0.02 0.503 0
+yaw 40
+twist -10
+lean 5
+bend 3
+look 12
+nod -5
+hand_r 0.34 0.06 0.08
+elbow_r -0.2 -1 0.3
+fist_r 0.35
+face talking
+
+pose laugh.1
+like stand
+steps 12
+hold 4
+lean -4
+bend -10
+nod -18
+hand_r 0.10 -0.17 0.13
+elbow_r -0.6 -0.5 0.8
+face glad
+
+pose laugh.2
+like laugh.1
+steps 10
+hold 2
+hips -0.02 0.485 0
+lean 5
+bend 22
+crunch 10
+nod 14
+hand_l 0.12 -0.20 0.06
+face glad
+
+pose laugh.3
+like laugh.2
+steps 6
+hold 1
+bend 14
+crunch 4
+nod 6
+face glad
+
+pose laugh.4
+like laugh.2
+steps 6
+hold 1
+face glad
+
+pose laugh.5
+like laugh.3
+steps 6
+hold 1
+face glad
+
+pose laugh.6
+like laugh.1
+steps 12
+hold 14
+bend 0
+nod -4
+face glad
+
+// both arms before the belly, round something
+pose basket.1
+like stand
+with basket
+steps 16
+hold -1
+hips 0 0.495 0
+lean -5
+bend 0
+nod 4
+hand_r 0.19 -0.21 0.10
+hand_l 0.23 -0.21 -0.08
+elbow_r -0.6 -0.6 0.6
+elbow_l -0.4 -0.6 -0.8
+fist_r 0.5
+fist_l 0.5
+
+// --- a fight near by. PntSkin plays both by itself ---
+
+pose afraid.1
+like stand
+steps 9
+hold -1
+hips -0.065 0.468 0
+yaw 58
+lean -7
+bend 15
+crunch 8
+look 26
+nod 5
+tilt 4
+hand_r 0.135 -0.03 0.075
+hand_l 0.155 0.015 -0.015
+elbow_r -0.3 -0.95 0.5
+elbow_l -0.2 -0.95 -0.5
+fist_r 0.08
+fist_l 0.05
+foot_r -0.20 0 0.08 26 62
+foot_l 0.07 0 -0.045 0 26
+face worried
+
+pose duck.1
+like afraid.1
+steps 4
+hold 12
+hips -0.08 0.36 0
+lean 4
+bend 34
+crunch 16
+nod 26
+tilt 0
+hand_r 0.13 0.17 0.12
+hand_l 0.14 0.19 -0.08
+elbow_r 0.5 -0.8 0.6
+elbow_l 0.5 -0.8 -0.6
+fist_r 0.1
+fist_l 0.1
+foot_r -0.22 0 0.08 40 60
+foot_l 0.10 0 -0.045 0 26
+face hurt
+
+pose duck.2
+like afraid.1
+steps 12
+hold 0
+face worried
+
+// --- walking: where the arms are at both ends of their swing, the near one ahead in arms_a. Own poses.txt: Odo swings less, Wick more ---
+
+pose arms_a
+like stand
+hand_r 0.185 -0.285 0.17
+hand_l -0.135 -0.325 -0.17
+elbow_r -0.9 -0.4 0.3
+elbow_l -0.9 -0.2 -0.3
+fist_r 0.35
+fist_l 0.35
+
+pose arms_b
+like arms_a
+hand_r -0.135 -0.325 0.18
+hand_l 0.185 -0.285 -0.155
+elbow_r -0.9 -0.2 0.3
+elbow_l -0.9 -0.4 -0.3

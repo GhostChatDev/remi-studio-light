@@ -1,0 +1,46 @@
+# Tallow Ferry: a village on stilts at noon, where the ferries leave for Reedwake.
+# All words there are:   python3 tools/pictures/place.py words
+
+name: Tallow Ferry
+says: Stilt houses, nets and boats at the widest arm of the marsh.
+seed: 23
+hour: 11
+light: left
+sun: 0.24
+sky: towers@0.60 veil
+evening_sky: towers@0.45 veil
+veil: 1.5
+hangs: yes
+wind: 0.4
+weather: clear
+
+layer hills: tone=green leaf=blue
+layer shore: leaf=green trees=7 things=house house house
+layer isles: count=4 things=hut boat
+layer reeds: reed=green beds=9
+layer near: kind=reeds reed=green
+
+ground: path wood grass
+earth: clay
+grass: green
+flowers: daisy iris
+
+thing ferry_house: kind=house high=760 wide=800 roof=straw stilts=0.12
+thing net_house: kind=house high=640 wide=640 roof=moss stilts=0.2
+thing old_house: kind=house high=560 wide=700 roof=slate wood=gray stilts=0.3
+thing boat: kind=boat wide=470 stripe=3f7f86
+thing ferry: kind=boat wide=560 stripe=b4543a mast=yes
+thing nets: kind=nets high=230 wide=300
+thing lamp: kind=lamp high=340
+thing sign: kind=sign high=230
+thing barrel: kind=barrel high=108
+thing small_barrel: kind=barrel high=84 wood=gray
+thing crate: kind=crate high=96
+thing fence: kind=fence high=110 wide=320 posts=4
+thing pollard: kind=pollard high=460 wide=430
+thing poplar: kind=poplar high=680 wide=190
+thing willow: kind=willow high=660 wide=620
+thing reeds: kind=reeds high=330 wide=260
+thing irises: kind=flowers kind_of=iris high=92 wide=170 count=7
+thing bush: kind=bush high=140 wide=250 bloom=f0e6c0
+thing lily: kind=lily wide=320 count=9

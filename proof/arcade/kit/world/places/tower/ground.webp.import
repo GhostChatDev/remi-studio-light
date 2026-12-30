@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dt6x7jnhg2hpt"
+path="res://.godot/imported/ground.webp-4195e7a77b7869072a19e87c87073e6f.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/ground.webp"
+dest_files=["res://.godot/imported/ground.webp-4195e7a77b7869072a19e87c87073e6f.image"]
+
+[params]
+

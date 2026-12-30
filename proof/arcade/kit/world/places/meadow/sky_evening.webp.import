@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://om6snpprv7v3"
+path="res://.godot/imported/sky_evening.webp-62519a36eded703f5546f6f7d1e7706d.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/sky_evening.webp"
+dest_files=["res://.godot/imported/sky_evening.webp-62519a36eded703f5546f6f7d1e7706d.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+// Henna, who bakes: round, warm, flour on her hands, and she knows who owes whom.
+name: Henna
+body: woman, stout
+age: 48
+skin: #b87850, cheeks #c8604a
+eyes: #6a4a2c
+hair: bun, #4a2c28, light #7a4a3a, tie #d8a040
+shirt: #e4d8bc, sleeve 1.2, roll, loose 0.014
+skirt: #54785a, lining #3c5440, edge #d8b868, low 0.075, flare 0.10
+sash: #c8583c, high 0.05, long 0.14
+trousers: #6a5a4c, end 0.7
+boots: #6a4430, high 0.4, sole #3a2822
+strap: #8a5a38, side 1
+picture: 768

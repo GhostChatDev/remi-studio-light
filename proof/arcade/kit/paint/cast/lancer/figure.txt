@@ -1,0 +1,18 @@
+// The lancer: a thin one under a wide hat of reeds, a long spear, nobody knows its face.
+name: Lancer
+body: man, thin
+age: 40
+skin: #8f8a78
+hair: none
+hat: reed, #c9b478, second #8f7a48, band #a8402e, high 0.17, wide 0.175
+mask: #d6c69c, second #a89468, mark #8c3c34
+cape: reed, #c2ae7c, second #8c7646, lining #4a2c26, low 0.47
+shirt: #743a2e, sleeve 2, loose 0.012
+trousers: #54302a, loose 0.014
+wraps: #c8b48c
+belt: #5a4030
+gloves: #4a3c34
+boots: #4a3a30, high 0.3, sole #2c2422
+weapon: spear, #8c6c44, metal #b8c4c0, tie #8c3c34, long 0.86
+tall: 0.95
+picture: 768

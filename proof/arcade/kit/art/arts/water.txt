@@ -1,0 +1,39 @@
+# Watercolour. Copy this file to res://arts/mine.txt, change a colour or a number, and write  ArtLook.put(world, "mine").
+# Colours are six signs (red green blue). What each word means, its least and most: kit/art/art_book.gd.
+name: Watercolour
+says: Wet in wet, dark rims where the paint dried, blooms, white paper that shines through, almost no line.
+craft: water
+
+paper: fbf6ea
+line: 3b3a5a
+light: fffdf6
+heart: f28a3c
+blow: 3d4a8c
+dust: c8ab84
+lamp: ffb347
+letters: 33385e
+letters_edge: fbf6ea
+
+line_wide: 0
+line_figures: 0.9
+line_swell: 0.8
+wander: 5
+wash: 0.95
+colour: 1.1
+edge: 0.8
+grain: 0.9
+rim: 0.95
+halo: 7
+frame: 18
+mist: 0.9
+drawings: 0
+veil: 0.4
+
+hour night: sky=2a3868 middle=566c9c low=b8c6e4 glow=fff4d0 key=b4c4ec key_power=0.88 shade=6a749c shade_power=0.9 haze=b4c0e0 cloud=c4d0ec cloud_shade=7080b8 people=e8ecfc people_shade=98a4d8
+hour before dawn: sky=54649c middle=a09cc0 low=f0bcb0 key=d8d0e0 key_power=0.92 shade=888cbc haze=c0b4cc people=f0e8f0 people_shade=a8a8d0
+hour morning: sky=68a4d0 middle=b4d8e0 low=ffdcb4 key=fff2d8 key_power=1.0 shade=8c9cc8 haze=d4d8dc
+hour forenoon: sky=3c94d4 middle=90cce8 low=dcecdc key=fffbf0 key_power=1.0 shade=7c94c8 haze=a8cce0
+hour afternoon: sky=4898d0 middle=a0cce0 low=f0e4c0 key=fff6e4 key_power=1.0 shade=8898c8 haze=b8ccdc
+hour golden evening: sky=6078b0 middle=f0b090 low=ffcc78 key=ffe4b4 key_power=1.0 shade=a888b8 haze=f0b894
+hour dusk: sky=3c4888 middle=a068a0 low=f88c78 key=f8c0a8 key_power=0.96 shade=8070b0 haze=c088ac people=f8dcd0 people_shade=a890bc
+hour nightfall: sky=2e4074 middle=5e74a4 low=bccae6 key=b8c8ec key_power=0.88 shade=6e7aa4 haze=b4c0e0 people=e4e8fc people_shade=98a4d8

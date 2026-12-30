@@ -1,0 +1,161 @@
+// A foe with a long spear, both hands on it, the point ahead. What stands here takes the place of the same pose in hero.txt.
+
+pose stand
+hips -0.03 0.46 0
+yaw 52
+lean 3
+bend 10
+look 12
+nod 4
+hand_r 0.06 -0.13 0.18
+grip 0.26
+aim -4
+deep 6
+elbow_r -0.9 -0.2 0.6
+foot_r -0.17 0 0.08 0 66
+foot_l 0.14 0 -0.06 0 10
+
+pose stand_b
+like stand
+hips -0.025 0.45 0
+bend 12
+hand_r 0.05 -0.145 0.18
+aim -2
+
+pose carry
+like stand
+
+pose blow.wind
+like stand
+hips -0.12 0.375 0
+yaw 96
+twist 38
+lean -8
+bend 16
+look 14
+nod 13
+hand_r -0.27 -0.03 0.12
+aim 3
+deep 8
+slide 0.30
+grip -0.12
+elbow_r -1 0.2 0.3
+elbow_l 0.4 -0.6 0.8
+foot_r -0.24 0 0.085 0 88
+foot_l 0.10 0.09 -0.06 -16 8
+face effort
+
+pose blow.hit
+like stand
+hips 0.12 0.41 0
+yaw 30
+twist -26
+lean 26
+bend 8
+look 6
+nod -14
+hand_r 0.32 0.0 0.05
+grip -0.20
+aim -3
+deep 3
+foot_r -0.32 0 0.08 56 36
+foot_l 0.26 0 -0.06 0 6
+long 0.12
+face effort
+
+pose blow.end
+like blow.hit
+hips 0.11 0.40 0
+bend 14
+hand_r 0.28 -0.05 0.04
+aim -8
+long 0
+
+// --- what he is like ---
+
+// he comes strolling, the spear over his shoulder
+pose enter.1
+like stand
+steps 2
+hold 70
+hips -0.02 0.485 0
+yaw 48
+lean -5
+bend 4
+tip 6
+look 30
+nod -6
+tilt 6
+both 0
+hand_r 0.09 -0.06 0.17
+aim 156
+deep 8
+hand_l 0.10 -0.33 -0.10
+elbow_l -0.6 -0.4 -0.8
+fist_l 0.4
+face glad
+
+pose enter.2
+like stand
+steps 24
+hold 2
+bend 14
+aim -8
+face angry
+
+// a friend fell
+pose doubt.1
+like stand
+steps 9
+hold 26
+hips -0.09 0.46 0
+yaw 62
+lean -10
+bend 2
+look 34
+nod 4
+tilt 8
+hand_r -0.04 -0.12 0.19
+aim 24
+foot_r -0.23 0 0.08 0 70
+face worried
+
+pose doubt.2
+like doubt.1
+steps 12
+hold 18
+look 78
+nod -4
+tilt -8
+aim 14
+face surprised
+
+pose stagger
+like stand
+hips -0.13 0.45 0
+yaw 60
+lean -22
+bend -14
+twist 20
+look 44
+nod -10
+tilt 16
+both 0
+hand_r -0.10 0.12 0.24
+aim 102
+hand_l 0.10 0.20 -0.22
+fist_l 0.1
+foot_r -0.30 0 0.08 30 60
+foot_l 0.10 0.12 -0.06 -20 14
+face surprised
+
+pose weary
+like stand
+hips -0.045 0.395 0
+bend 27
+lean 9
+nod 0
+tilt 7
+hand_r 0.05 -0.17 0.18
+aim -12
+face hurt

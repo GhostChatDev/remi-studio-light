@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://stlfwe3cqdgc"
+path="res://.godot/imported/grass.webp-fe076d51ceb932fd2a79f0e0e0848787.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/grass.webp"
+dest_files=["res://.godot/imported/grass.webp-fe076d51ceb932fd2a79f0e0e0848787.image"]
+
+[params]
+

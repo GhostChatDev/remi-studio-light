@@ -1,0 +1,61 @@
+# Lantern Meadow, three pictures wide. What each word means: kit/world/wld_level.gd. x to the right, heights up from the base line, in px; the hero is 240.
+wide: 5760
+start: 420
+
+ground: 0 60 grass, 330 20, 900 0, 1240 90, 1620 120 path, 1900 110, 2120 20 grass, 2330 -110, 2700 -120, 2880 10
+ground: 2880 10 wood, 3480 10 grass, 3900 0, 4240 0 path, 4560 60, 4800 210 grass, 5200 230, 5480 180, 5760 190
+ledge: 1950 330 2400 wood
+ledge: 3960 250 4300 wood
+water: 2150 3500 -40
+
+thing: willow 640 back
+thing: alder 1560 far size=0.9
+thing: thorn 1010 back
+thing: rock 1370 back flip
+thing: foxgloves 1190 back
+thing: sign 1760 back
+thing: fence 180 back
+thing: irises 2170 back
+thing: reeds 2290 back
+thing: plumes 2480 back down=8
+thing: lily 2560 front up=-52
+thing: boat 2700 back up=-62
+thing: reeds 2850 back up=-120 flip
+thing: lamp 3440 back up=14
+thing: birch 3700 back
+thing: birch 3900 far size=0.86 flip
+thing: bush 3820 back
+thing: fern 3600 back
+thing: stone 4180 back
+thing: fence 4420 back
+thing: willow 5010 back flip
+thing: thorn 5330 back flip
+thing: alder 5600 far
+thing: rock 4700 back size=0.8
+thing: foxgloves 5240 back
+thing: reeds 60 front size=1.15
+thing: fern 1330 front size=1.2
+thing: plumes 3560 front flip
+thing: reeds 5690 front
+
+thing: poplar 2010 far
+thing: hut 3300 back up=10
+thing: caps 4080 back
+life: frog 2110
+life: frog 3560
+life: duck 2500
+life: heron 2780
+life: fish 2600
+life: dragonfly 2600 80 3
+life: butterfly 1100 220 2
+life: butterfly 4100 200 2
+life: moth 3440 300 3
+life: mouse 4420
+life: snail 1360
+life: kite 4700 760
+
+birds: 1480 5
+birds: 4060 4
+at: foe 1500
+at: foe 1900
+at: foe 4300

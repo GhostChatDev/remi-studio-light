@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The picture is web/remi/page/icon_mask.png; make.mjs lays it here. The inset keeps the pencil inside a round icon. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/remi" android:inset="14%" />

@@ -1,0 +1,179 @@
+// Wick never stands still for long: one hip out, a hand at his neck. He talks quickly, from the wrist, and points at where he would rather be.
+
+pose stand
+like stand
+hips -0.018 0.497 0
+yaw 50
+side 5
+tip -5
+bend 6
+look 40
+tilt 6
+hand_r -0.09 -0.26 0.19
+hand_l 0.15 -0.115 0.02
+elbow_r -0.8 -0.2 0.8
+elbow_l 1 0.1 -0.5
+fist_r 0.35
+fist_l 0.55
+foot_r -0.07 0 0.075 0 70
+foot_l 0.11 0 -0.05 0 16
+
+pose stand_b
+like stand
+hips 0.02 0.499 0
+side -4
+tip 4
+tilt -4
+look 30
+
+pose habit
+like stand
+bend 9
+nod 11
+tilt 11
+look 34
+hand_r -0.055 0.135 0.11
+elbow_r -0.5 0.35 1
+fist_r 0.5
+
+pose talk_a
+like stand
+bend 3
+look 30
+nod -4
+hand_r 0.12 0.00 0.21
+elbow_r -0.6 -0.9 0.4
+fist_r 0.1
+face talking
+
+pose talk_b
+like talk_a
+hips 0.015 0.50 0
+look 22
+tilt -6
+hand_r 0.05 -0.09 0.24
+hand_l 0.31 0.03 -0.06
+elbow_l 0.2 -0.9 -0.4
+fist_r 0.15
+fist_l 0.3
+face talking
+
+pose carry
+like stand
+
+// he runs with his whole body: arms out like wings, knees high, never quite straight
+pose run_child
+like stand
+bend 4
+nod -10
+hand_r -0.06 0.00 0.30
+hand_l 0.02 0.00 -0.30
+elbow_r -0.3 -0.7 0.7
+elbow_l -0.3 -0.7 -0.7
+fist_r 0.05
+fist_l 0.05
+face glad
+
+// his arms go with everything he does
+pose arms_a
+like arms_a
+hand_r 0.255 -0.215 0.18
+hand_l -0.20 -0.29 -0.18
+
+pose arms_b
+like arms_b
+hand_r -0.20 -0.29 0.19
+hand_l 0.255 -0.215 -0.16
+
+// he laughs with all of himself: head back, both hands on his belly, his shoulders jump, his heels come off the floor
+pose laugh.1
+like stand
+steps 9
+hold 2
+hips 0.01 0.515 0
+side 0
+tip 0
+tilt 0
+lean -8
+bend -14
+look 34
+nod -34
+hand_r 0.115 -0.21 0.10
+hand_l 0.125 -0.17 0.01
+elbow_r -0.9 -0.4 0.7
+elbow_l 0.7 -0.4 -0.8
+fist_r 0.15
+fist_l 0.15
+foot_r -0.07 0.012 0.075 24 70
+foot_l 0.10 0 -0.05 0 20
+face glad
+
+pose laugh.2
+like laugh.1
+steps 4
+hold 0
+hips 0.005 0.50 0
+bend -4
+crunch 12
+nod -26
+
+pose laugh.3
+like laugh.1
+steps 3
+hold 0
+bend -18
+nod -40
+
+pose laugh.4
+like laugh.2
+steps 4
+hold 0
+
+pose laugh.5
+like laugh.3
+steps 3
+hold 0
+
+pose laugh.6
+like laugh.2
+steps 9
+hold 0
+hips -0.03 0.44 0
+lean 8
+bend 30
+crunch 20
+nod 22
+foot_r -0.09 0 0.075 0 70
+
+pose laugh.7
+like laugh.6
+steps 4
+hold 0
+bend 22
+crunch 8
+nod 12
+
+pose laugh.8
+like laugh.6
+steps 4
+hold 0
+
+pose laugh.9
+like laugh.7
+steps 4
+hold 0
+
+pose laugh.10
+like laugh.3
+steps 10
+hold 3
+
+pose laugh.11
+like laugh.2
+steps 4
+hold 0
+
+pose laugh.12
+like laugh.3
+steps 4
+hold 6

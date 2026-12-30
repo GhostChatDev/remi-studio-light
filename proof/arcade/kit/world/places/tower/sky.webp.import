@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dy37gsej5ssvv"
+path="res://.godot/imported/sky.webp-fd8cc42cecc8c67619de9db15c946882.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/sky.webp"
+dest_files=["res://.godot/imported/sky.webp-fd8cc42cecc8c67619de9db15c946882.image"]
+
+[params]
+

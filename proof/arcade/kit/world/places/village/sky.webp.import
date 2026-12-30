@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cq15pa45ai8e8"
+path="res://.godot/imported/sky.webp-b9ee504a066f6d72acb9fe8c1b208b5b.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/sky.webp"
+dest_files=["res://.godot/imported/sky.webp-b9ee504a066f6d72acb9fe8c1b208b5b.image"]
+
+[params]
+

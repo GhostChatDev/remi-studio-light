@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["fight", "test"],
+	"says": "Two players over the net with rollback, a lobby and voice.",
+	"slow": ["test_net_rollback", "test_net_udp"]
+}

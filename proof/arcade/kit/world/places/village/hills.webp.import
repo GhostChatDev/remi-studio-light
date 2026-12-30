@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://rjn3cj7k7nv4"
+path="res://.godot/imported/hills.webp-f12bd811d3cababf9932632f599db79b.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/hills.webp"
+dest_files=["res://.godot/imported/hills.webp-f12bd811d3cababf9932632f599db79b.image"]
+
+[params]
+

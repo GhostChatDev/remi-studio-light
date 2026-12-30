@@ -1,0 +1,25 @@
+"""Our own small sounds, from nothing but numbers. 22 kHz, one channel."""
+import numpy as np, wave, os
+R = 22050; rng = np.random.default_rng(1)
+t = lambda s: np.arange(int(R * s)) / R
+nz = lambda s: rng.uniform(-1, 1, int(R * s))
+def soft(x, n): return np.convolve(x, np.ones(n) / n, 'same')
+def sweep(a, b, s, p=1.0): u = t(s) / s; return np.sin(2 * np.pi * np.cumsum(a + (b - a) * u ** p) / R)
+def env(s, a=.003, k=8.0): x = t(s); return np.minimum(x / a, 1) * np.exp(-k * x / s)
+def mix(*p): n = max(len(x) + int(R * d) for x, d in p); o = np.zeros(n); [o.__setitem__(slice(int(R * d), int(R * d) + len(x)), o[int(R * d):int(R * d) + len(x)] + x) for x, d in p]; return o
+def out(n, x, loud=.8): x = np.tanh(x * 1.4); x = x / np.abs(x).max() * loud; x[-200:] *= np.linspace(1, 0, 200); w = wave.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../sound', n + '.wav'), 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(R); w.writeframes((x * 32000).astype('<i2').tobytes()); w.close()
+tone = lambda f, s, k=5, h=.3: (np.sin(2 * np.pi * f * t(s)) + h * np.sin(4 * np.pi * f * t(s)) + h * .5 * np.sin(6 * np.pi * f * t(s))) * env(s, .006, k)
+out('shot', mix((sweep(1500, 180, .22, .4) * env(.22, .001, 9), 0), (soft(nz(.18), 3) * env(.18, .001, 12) * .9, 0), (sweep(150, 50, .2, .5) * env(.2, .001, 6) * 1.1, 0)))
+out('foe', mix((sweep(820, 110, .26, .4) * env(.26, .001, 8), 0), (soft(nz(.2), 7) * env(.2, .001, 9) * 1.5, 0)))
+out('boom', mix((soft(nz(1.3), 26) * env(1.3, .002, 5) * 5, 0), (sweep(110, 28, .9, .4) * env(.9, .002, 4) * 1.6, 0), (soft(nz(.3), 3) * env(.3, .001, 10), 0)), .95)
+out('hit', mix((soft(nz(.1), 5) * env(.1, .001, 9) * 1.6, 0), (sweep(300, 90, .12) * env(.12, .001, 6), 0)))
+out('load', mix((soft(nz(.04), 2) * env(.04, .001, 8), 0), (tone(1900, .06, 8) * .5, 0), (soft(nz(.05), 3) * env(.05, .001, 7), .11), (tone(1250, .09, 7) * .6, .11)))
+out('flash', mix((sweep(700, 3200, .5, .5) * env(.5, .002, 5) * .6, 0), (soft(nz(.5), 2) * env(.5, .001, 7), 0), (tone(2600, .8, 5) * .4, .05)))
+out('med', mix(*[(tone(f, .35, 5) * .7, i * .07) for i, f in enumerate((523, 659, 784, 1047))]))
+out('core', mix(*[(tone(f, .6, 4) * .7, i * .09) for i, f in enumerate((392, 523, 698, 1047, 1397))]))
+out('win', mix(*[(tone(f, s, 3) * .7, d) for f, s, d in ((392, .3, 0), (523, .3, .15), (659, .3, .30), (784, .5, .45), (659, .3, .75), (784, 1.2, .9), (523, 1.2, .9), (1047, 1.2, .9))]))
+out('lost', mix(*[(tone(f, .7, 3) * .7, d) for f, d in ((392, 0), (370, .25), (330, .5), (247, .8), (165, .8))]))
+out('huh', mix((sweep(300, 520, .16) * env(.16, .01, 3), 0), (sweep(420, 640, .14) * env(.14, .01, 3) * .8, .13)), .5)
+out('sure', mix((tone(740, .12, 4, .6), 0), (tone(1110, .28, 4, .6), .11)), .6)
+out('step', soft(nz(.09), 14) * env(.09, .004, 6), .5)
+out('strike', mix((sweep(900, 200, .14) * env(.14, .02, 5) * .4, 0), (soft(nz(.16), 6) * env(.16, .002, 8) * 1.8, .05), (sweep(170, 60, .16) * env(.16, .001, 5), .05)))

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c66mgic2324i0"
+path="res://.godot/imported/hills_light.webp-8c38b46f1571f55618e071f713b767fe.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/hills_light.webp"
+dest_files=["res://.godot/imported/hills_light.webp-8c38b46f1571f55618e071f713b767fe.image"]
+
+[params]
+

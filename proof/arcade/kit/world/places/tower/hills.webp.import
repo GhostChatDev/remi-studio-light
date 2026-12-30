@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://lejm5y30sykr"
+path="res://.godot/imported/hills.webp-e8ffd73bf6723d063fc6c34686eea5fa.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/hills.webp"
+dest_files=["res://.godot/imported/hills.webp-e8ffd73bf6723d063fc6c34686eea5fa.image"]
+
+[params]
+

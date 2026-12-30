@@ -1,0 +1,6 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["test"],
+	"says": "The rules of a monster RPG: catching, types, turns, a world of tiles."
+}

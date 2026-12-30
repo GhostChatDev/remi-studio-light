@@ -1,0 +1,17 @@
+// The hulk: iron of old boats on broad shoulders, a barrel for a helmet, a mooring post for a hammer. The plates fly off when its guard breaks.
+name: Hulk
+body: man, heavy
+age: 45
+head: 0.80
+hands: 1.4
+skin: #9a7a66
+hair: none
+hat: pot, #5b6d92, second #96604a, band #c79a4a
+shirt: #6a4a3c, sleeve 1.3, roll, loose 0.012
+trousers: #4a3f4c, loose 0.022
+boots: #3f322c, high 0.5, top #7a5a3c, sole #2a2020
+belt: #5a3a28, high 0.05, buckle #c79a4a
+bracers: #54402f
+plates: #62769c, second #a0664a, rim #c79a4a
+weapon: maul, #7a5a3c, metal #7c8494, wrap #3c2c28, long 0.70
+picture: 768

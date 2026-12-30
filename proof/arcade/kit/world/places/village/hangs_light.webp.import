@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b6ai2tvfju4js"
+path="res://.godot/imported/hangs_light.webp-45d4188a0363c130b0759cd7b334d4e0.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/hangs_light.webp"
+dest_files=["res://.godot/imported/hangs_light.webp-45d4188a0363c130b0759cd7b334d4e0.image"]
+
+[params]
+

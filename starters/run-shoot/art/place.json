@@ -1,0 +1,159 @@
+{
+	"picture": [
+		480,
+		270
+	],
+	"size": [
+		2880,
+		576
+	],
+	"ramps": {
+		"air": [
+			"#070a1a",
+			"#0e1530",
+			"#17244a",
+			"#233a66",
+			"#335580",
+			"#4d789b",
+			"#76a0b4",
+			"#a4c6cc",
+			"#d2e6e0",
+			"#f4fcf4"
+		],
+		"sun": [
+			"#26305e",
+			"#4a5c94",
+			"#8094c4",
+			"#b4c8e4",
+			"#dcecf8",
+			"#ffffff"
+		],
+		"cloth": [
+			"#3a1a30",
+			"#7a3040",
+			"#d06a3c",
+			"#ffb454",
+			"#fff0b0"
+		]
+	},
+	"light": {
+		"pivot": [
+			352,
+			-1501.28
+		],
+		"long": 1600.0,
+		"turn": 2.0,
+		"depth": 0.02,
+		"rings": [
+			40,
+			92,
+			180,
+			320
+		],
+		"cell": [
+			2,
+			2
+		],
+		"rays": [
+			[
+				-34,
+				6
+			],
+			[
+				-12,
+				4
+			],
+			[
+				16,
+				7
+			]
+		],
+		"ray": [
+			50,
+			300
+		]
+	},
+	"layers": [
+		{
+			"name": "sky",
+			"depth": 0.03,
+			"wide": 700,
+			"drift": 0.00001,
+			"low": -1
+		},
+		{
+			"name": "moon",
+			"depth": 0.02,
+			"light": [
+				-24,
+				-24,
+				48,
+				48
+			]
+		},
+		{
+			"name": "town",
+			"depth": 0.14,
+			"wide": 720,
+			"drift": 0.00001,
+			"top": 5
+		},
+		{
+			"name": "roofs",
+			"depth": 0.34,
+			"wide": 900,
+			"drift": 0.00001,
+			"top": 6
+		},
+		{
+			"name": "near",
+			"depth": 0.62,
+			"wide": 1200,
+			"drift": 0.00001,
+			"top": 6,
+			"takes": [
+				"glow"
+			]
+		},
+		{
+			"name": "things",
+			"depth": 1.0,
+			"top": 7,
+			"hang": [
+				{
+					"at": [
+						1284.0,
+						460.0
+					],
+					"kind": "lamp",
+					"long": 40
+				}
+			]
+		},
+		{
+			"name": "motes",
+			"dust": 24,
+			"to": 528
+		},
+		{
+			"name": "heroes",
+			"actors": true
+		},
+		{
+			"name": "wet",
+			"water": [
+				528,
+				14
+			],
+			"squeeze": 2.6,
+			"glitter": "sun"
+		},
+		{
+			"name": "rail",
+			"depth": 1.35,
+			"wide": 1300,
+			"drift": 0.00001,
+			"takes": []
+		}
+	]
+}

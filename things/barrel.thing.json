@@ -1,0 +1,14 @@
+{
+ "name": "barrel",
+ "says": "a barrel that breaks",
+ "use": "break",
+ "view": 0,
+ "tilt": 12,
+ "colours": {"wood": "#b0703c", "hoop metal": "#6f7a88", "lid": "#8a5430"},
+ "parts": [
+  {"name": "body", "shape": "turned", "colour": "wood", "profile": [[0.19, 0], [0.235, 0.1], [0.255, 0.26], [0.235, 0.42], [0.19, 0.52]]},
+  {"name": "top", "shape": "tube", "colour": "lid", "size": [0.33, 0.33, 0.02], "at": [0, 0, 0.52]},
+  {"name": "low hoop", "shape": "turned", "colour": "hoop metal", "profile": [[0.225, 0.07], [0.238, 0.07], [0.25, 0.13], [0.235, 0.13]]},
+  {"name": "high hoop", "shape": "turned", "colour": "hoop metal", "profile": [[0.235, 0.39], [0.25, 0.39], [0.238, 0.45], [0.225, 0.45]]}
+ ]
+}

@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["action", "test"],
+	"says": "Painted figures from a short text file: a body that truly turns and is painted anew in every picture, drawn poses for every blow, brush smears, cloth and hair in the wind, faces, portraits, a cast.",
+	"slow": []
+}

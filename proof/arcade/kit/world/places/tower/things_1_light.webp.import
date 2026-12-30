@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cv6bbeh55yt22"
+path="res://.godot/imported/things_1_light.webp-15e484e1c99c1abbf6ea22d8da5ed5c3.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/things_1_light.webp"
+dest_files=["res://.godot/imported/things_1_light.webp-15e484e1c99c1abbf6ea22d8da5ed5c3.image"]
+
+[params]
+

@@ -1,0 +1,5 @@
+{
+  "servers": {
+    "remi": { "type": "stdio", "command": "node", "args": ["mcp.mjs"], "cwd": "${workspaceFolder}" }
+  }
+}

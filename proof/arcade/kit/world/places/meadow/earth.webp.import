@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cf3fjs00u6bqg"
+path="res://.godot/imported/earth.webp-0752bd3616dbbfe037225268ac031956.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/earth.webp"
+dest_files=["res://.godot/imported/earth.webp-0752bd3616dbbfe037225268ac031956.image"]
+
+[params]
+

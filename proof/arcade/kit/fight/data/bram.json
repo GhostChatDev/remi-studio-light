@@ -1,0 +1,36 @@
+{
+"id": "bram", "name": "Bram Oxley", "style": "Quarry wrestling", "kind": "classic_2d",
+"line": "A stone cutter who needs only one good grip.",
+"hp": 1120, "walk_f": 20, "walk_b": 15, "dash": 78, "backdash": 62, "jump_f": 34, "jump_b": 30,
+"moves": {
+"light_punch": {"name": "Chisel", "cmd": "LP", "clip": "jab_l", "frames": [5, 2, 9], "level": "high", "damage": 34, "adv": [3, 1], "box": [0, 880, 900, 1550], "push": [160, 140], "cancel": ["special", "super"]},
+"light_kick": {"name": "Shin Bar", "cmd": "LK", "clip": "low_kick", "frames": [6, 2, 12], "level": "mid", "damage": 38, "adv": [3, -1], "box": [0, 930, 200, 1100], "push": [200, 180], "cancel": ["special", "super"]},
+"heavy_punch": {"name": "Mallet", "cmd": "RP", "clip": "hook", "frames": [11, 3, 20], "level": "mid", "weight": 3, "damage": 98, "adv": [4, -4], "ch": "crumple", "box": [0, 950, 700, 1650], "push": [340, 320], "cancel": ["special", "super"]},
+"heavy_kick": {"name": "Slab Boot", "cmd": "RK", "clip": "mid_kick", "frames": [12, 3, 22], "level": "mid", "weight": 3, "damage": 100, "adv": [3, -5], "box": [0, 1150], "push": [480, 420]},
+"hammer": {"name": "Sledge", "cmd": "6+RP", "kind": "command", "clip": "overhead", "frames": [24, 3, 22], "level": "overhead", "weight": 3, "damage": 96, "adv": [3, -8], "box": [0, 950], "go": [[5, 22, 18]], "armor": [8, 22, 1]},
+"stomp": {"name": "Ankle Breaker", "cmd": "3+RK", "kind": "command", "clip": "low_kick", "frames": [15, 3, 20], "level": "low", "weight": 2, "damage": 66, "adv": [2, -7], "box": [0, 1000]},
+"crouch_light_punch": {"name": "Low Chisel", "cmd": "2+LP", "clip": "crouch_punch", "frames": [5, 2, 10], "level": "mid", "damage": 32, "adv": [3, 0], "box": [0, 860, 300, 1050], "low": true, "push": [170, 150], "cancel": ["special", "super"]},
+"crouch_light_kick": {"name": "Pebble Kick", "cmd": "2+LK", "clip": "crouch_kick", "frames": [6, 2, 11], "level": "low", "damage": 30, "adv": [1, -2], "box": [0, 880], "low": true, "push": [180, 160], "cancel": ["crouch_light_punch"]},
+"crouch_heavy_punch": {"name": "Lift Stone", "cmd": "2+RP", "clip": "crouch_upper", "frames": [10, 4, 24], "level": "mid", "weight": 3, "damage": 92, "adv": [0, -10], "box": [0, 700, 500, 1950], "go": [[3, 9, 18]], "low": true, "push": [280, 260], "cancel": ["special", "super"]},
+"crouch_heavy_kick": {"name": "Rubble Sweep", "cmd": "2+RK", "clip": "sweep", "frames": [11, 4, 25], "level": "low", "weight": 2, "damage": 90, "adv": [0, -14], "effect": "knockdown", "box": [0, 1200], "low": true},
+"jump_light_punch": {"name": "Falling Chip", "cmd": "LP", "from": "air", "clip": "air_punch", "frames": [6, 10, 6], "level": "overhead", "damage": 42, "adv": [4, 2], "box": [-100, 700]},
+"jump_light_kick": {"name": "Falling Boot", "cmd": "LK", "from": "air", "clip": "air_kick", "frames": [6, 12, 6], "level": "overhead", "damage": 46, "adv": [4, 2], "box": [-100, 750]},
+"jump_heavy_punch": {"name": "Falling Slab", "cmd": "RP", "from": "air", "clip": "air_punch", "frames": [9, 8, 8], "level": "overhead", "weight": 3, "damage": 95, "adv": [8, 4], "box": [-100, 850]},
+"jump_heavy_kick": {"name": "Falling Wall", "cmd": "RK", "from": "air", "clip": "air_kick", "frames": [9, 6, 8], "level": "overhead", "weight": 3, "damage": 98, "adv": [8, 4], "box": [0, 1000]},
+"ram_light": {"name": "Cart Rush", "cmd": "[4]6+LP", "kind": "special", "clip": "shoulder", "frames": [12, 6, 20], "level": "mid", "weight": 2, "damage": 90, "adv": [1, -5], "box": [0, 750], "go": [[4, 16, 75]], "push": [450, 420]},
+"ram_heavy": {"name": "Runaway Cart", "cmd": "[4]6+RP", "kind": "special", "clip": "shoulder", "frames": [18, 8, 24], "level": "mid", "weight": 3, "damage": 125, "adv": [0, -9], "effect": "knockdown", "box": [0, 750], "go": [[6, 25, 95]], "armor": [6, 24, 1], "push": [550, 500]},
+"burst_light": {"name": "Blast Charge", "cmd": "[2]8+LK", "kind": "special", "clip": "knee", "frames": [6, 8, 28], "level": "mid", "weight": 2, "damage": 105, "adv": [0, -22], "effect": "knockdown", "box": [0, 700, 400, 1900], "rise": [6, 38, 700], "safe": [1, 6]},
+"burst_heavy": {"name": "Full Charge", "cmd": "[2]8+RK", "kind": "special", "clip": "knee", "frames": [8, 10, 34], "level": "mid", "weight": 3, "damage": 135, "adv": [0, -28], "effect": "launch", "vy": 110, "box": [0, 750, 400, 1900], "rise": [8, 46, 1000], "go": [[3, 14, 26]], "safe": [1, 8]},
+"grip_light": {"name": "Quarry Drop", "cmd": "63214+LP", "kind": "throw", "level": "throw", "clip": "throw", "frames": [6, 2, 40], "weight": 3, "damage": 170, "box": [0, 640], "window": 0, "hold": 76},
+"grip_heavy": {"name": "Mountain Drop", "cmd": "63214+RP", "kind": "throw", "level": "throw", "clip": "throw", "frames": [7, 2, 48], "weight": 3, "damage": 215, "box": [0, 600], "window": 0, "hold": 84},
+"throw": {"name": "Toss Aside", "cmd": "LP+LK", "kind": "throw", "level": "throw", "clip": "throw", "frames": [5, 2, 22], "damage": 130, "box": [0, 560], "break": "LP+LK", "window": 9, "hold": 60},
+"lantern": {"name": "Light the Lantern", "cmd": "RP+RK", "kind": "lantern", "clip": "palm", "frames": [15, 3, 22], "level": "mid", "weight": 2, "damage": 44, "adv": [4, 1], "box": [0, 900]},
+"snuff": {"name": "Snuff Out", "cmd": "RP+RK", "kind": "snuff", "clip": "palm", "frames": [11, 3, 26], "level": "mid", "weight": 3, "damage": 76, "adv": [4, -10], "vy": 120, "box": [0, 950], "go": [[3, 9, 28]]},
+"super": {"name": "The Whole Mountain", "cmd": "236236+RP", "kind": "super", "clip": "super_pose", "frames": [9, 6, 48], "level": "mid", "weight": 4, "damage": 330, "adv": [0, -30], "effect": "knockdown", "box": [0, 1050, 0, 1900], "go": [[3, 14, 60]], "cost": 1000, "gain": 0, "safe": [1, 9], "points": 0}
+},
+"combos": [
+{"start": ["heavy_punch", "crouch_heavy_punch"], "cost": 1000, "then": ["super"]},
+{"start": ["heavy_punch", "crouch_heavy_punch", "light_punch", "light_kick", "crouch_light_punch"], "then": ["burst_heavy"]},
+{"start": ["crouch_light_kick"], "then": ["crouch_light_punch", "burst_heavy"]}
+]
+}

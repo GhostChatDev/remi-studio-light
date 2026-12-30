@@ -1,0 +1,45 @@
+# The Drowned Belfry: old towers that sank into the wood. Moon, mist and fireflies.
+# All words there are:   python3 tools/pictures/place.py words
+
+name: The Drowned Belfry
+says: A wood that grew over a sunken town.
+seed: 12
+hour: night
+light: left
+sun: 0.62
+sky: veil feathers bars
+wind: 0.22
+weather: fireflies
+veil: 1.7
+mist: moonlit
+hangs: yes
+
+layer hills: tone=blue leaf=blue seed=2
+layer shore: leaf=blue trees=12 things=tower tower
+layer woods: leaf=blue bark=blue foot=860
+layer near: kind=fern leaf=blue reed=blue
+
+ground: blue stone path
+earth: blue
+stone: blue
+grass: blue
+flowers: bell daisy
+
+thing belfry: kind=tower high=980 wide=330 broken=0.5 lean=0.07 windows=3 moss=0.6
+thing stump: kind=tower high=430 wide=300 broken=0.9 lean=-0.10 windows=1 moss=0.8
+thing pillar: kind=pillar high=520 wide=84
+thing arch: kind=arch high=440 wide=420 moss=0.7
+thing oak: kind=oak high=610 wide=640 leaf=blue bark=blue
+thing willow: kind=willow high=640 wide=560 leaf=blue bark=blue
+thing dead: kind=dead_tree high=560 bark=blue
+thing pine: kind=pine high=620 wide=380 leaf=blue bark=blue
+thing caps: kind=mushrooms high=84 wide=170
+thing irises: kind=flowers kind_of=iris high=96 wide=170 count=8
+thing roots: kind=roots high=210 wide=440 bark=blue
+thing fern: kind=fern high=140 leaf=blue
+thing bells: kind=flowers kind_of=bell high=96 wide=200 count=10 grass=blue
+thing bush: kind=bush high=130 wide=250 leaf=blue
+thing rock: kind=rock high=140 wide=240 stone=blue moss=0.8 leaf=blue
+thing block: kind=rock high=90 wide=150 stone=blue moss=0.5 leaf=blue
+thing lamp: kind=lamp high=320 wood=tar
+thing lily: kind=lily wide=320 count=8

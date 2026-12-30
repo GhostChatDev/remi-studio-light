@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cfg218dpaixxv"
+path="res://.godot/imported/things_0.webp-000a4ce73bfd42073e7dc19d8f5e33b5.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/things_0.webp"
+dest_files=["res://.godot/imported/things_0.webp-000a4ce73bfd42073e7dc19d8f5e33b5.image"]
+
+[params]
+

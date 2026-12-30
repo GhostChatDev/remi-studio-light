@@ -1,0 +1,157 @@
+// A heavy one with a maul: wide stance, the maul on the shoulder, everything late and with weight.
+
+pose stand
+hips -0.01 0.45 0
+yaw 50
+lean 4
+bend 12
+look 18
+nod 6
+hand_r 0.05 -0.10 0.24
+grip -0.17
+aim 138
+deep 24
+elbow_r -0.5 -0.9 0.4
+foot_r -0.16 0 0.11 0 70
+foot_l 0.15 0 -0.09 0 14
+
+pose stand_b
+like stand
+hips -0.008 0.437 0
+bend 15
+hand_r 0.05 -0.115 0.24
+aim 141
+
+pose carry
+like stand
+
+pose blow.wind
+like stand
+hips -0.08 0.47 0
+yaw 62
+twist 24
+lean -14
+bend -12
+look 16
+nod -14
+hand_r -0.06 0.27 0.14
+aim 150
+deep 8
+elbow_r 0.1 0.3 1
+elbow_l 0.4 0.3 -1
+foot_r -0.20 0 0.11 0 74
+foot_l 0.13 0.07 -0.08 -12 14
+face effort
+
+pose blow.hit
+like stand
+hips 0.09 0.33 0
+yaw 32
+twist -10
+lean 28
+bend 28
+look 12
+nod -10
+hand_r 0.31 -0.17 0.08
+aim -14
+deep 4
+foot_r -0.28 0 0.11 44 50
+foot_l 0.25 0 -0.08 0 10
+long 0.14
+face shout
+
+pose blow.end
+like blow.hit
+hips 0.08 0.315 0
+bend 36
+nod 8
+hand_r 0.28 -0.22 0.07
+aim -13
+long 0
+
+// --- what he is like ---
+
+// he drags it behind him, then heaves it up on his shoulder
+pose enter.1
+like stand
+steps 2
+hold 90
+hips 0.01 0.44 0
+yaw 44
+lean 12
+bend 14
+look 16
+nod -4
+both 0
+hand_r -0.13 -0.20 0.24
+aim 202
+deep 8
+hand_l 0.12 -0.28 -0.14
+elbow_l -0.6 -0.5 -0.8
+fist_l 0.8
+face angry
+
+pose enter.2
+like stand
+steps 26
+hold 8
+lean -6
+bend -4
+nod -8
+face effort
+
+pose doubt.1
+like stand
+steps 16
+hold 30
+hips -0.07 0.445 0
+yaw 66
+lean -9
+bend 5
+look 72
+nod 16
+tilt 12
+hand_r 0.02 -0.16 0.22
+aim 38
+deep 10
+foot_r -0.22 0 0.11 0 74
+face worried
+
+pose doubt.2
+like stand
+steps 14
+hold 14
+bend 20
+look 12
+nod 10
+face angry
+
+pose stagger
+like stand
+hips -0.12 0.44 0
+yaw 60
+lean -20
+bend -12
+twist 18
+look 40
+nod -8
+tilt 14
+both 0
+hand_r -0.12 0.04 0.26
+aim 150
+hand_l 0.12 0.20 -0.24
+fist_l 0.1
+foot_r -0.30 0 0.11 26 70
+foot_l 0.13 0.10 -0.09 -20 14
+face surprised
+
+pose weary
+like stand
+hips -0.03 0.385 0
+bend 28
+lean 8
+nod -4
+tilt 6
+hand_r 0.04 -0.16 0.24
+aim 150
+face hurt

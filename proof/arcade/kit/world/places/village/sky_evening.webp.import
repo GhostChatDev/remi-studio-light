@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://vmajssavji76"
+path="res://.godot/imported/sky_evening.webp-c5c88f186c2adef2c0b037d3f3dd5b99.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/sky_evening.webp"
+dest_files=["res://.godot/imported/sky_evening.webp-c5c88f186c2adef2c0b037d3f3dd5b99.image"]
+
+[params]
+

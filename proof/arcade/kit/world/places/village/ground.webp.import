@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dkooyotq0l675"
+path="res://.godot/imported/ground.webp-788dbb3f7ed4e6836f53aba02b0ae049.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/ground.webp"
+dest_files=["res://.godot/imported/ground.webp-788dbb3f7ed4e6836f53aba02b0ae049.image"]
+
+[params]
+

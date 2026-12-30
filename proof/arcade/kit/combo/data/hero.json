@@ -1,0 +1,206 @@
+{
+	"format": 1,
+	"say": [
+		"The combo list of a hero. Change numbers here, then look: open kit/combo/lab.tscn, or run  godot --headless --fixed-fps 60 -s kit/combo/tools/check.gd",
+		"Lengths are body heights of the hero, times are steps (60 a second), speeds are body heights a second. So the same list fits a hero of any size.",
+		"ground and air: what is pressed, and the move that comes. hit = the button; up, down, forward = the stick; wait = a short pause before the press.",
+		"A line of one word with a way (up hit) works at any time, also in the middle of a row.",
+		"What each word means stands under \"words\" at the end of this file. A word that you leave out has its usual number.",
+		"For your own game: copy this file and foes.json into it, change them there, and add  \"foes\": \"foes.json\"  beside \"base\"."
+	],
+	"base": "painted",
+	"timing": {"pause": 12, "row_waits": 26, "float": 15, "float_pull": 0.15, "float_most": 120, "apart": 0.2, "helps_turn": 1.3, "roll_out": 12, "long_row": 10, "long_row_freeze": 2},
+	"ground": {
+		"hit": "reed_1",
+		"hit, hit": "reed_2",
+		"hit, hit, hit": "reed_3",
+		"hit, hit, hit, hit": "ferry",
+		"hit, hit, forward hit": "pole",
+		"hit, hit, forward hit, hit": "wheel",
+		"hit, hit, down hit": "undertow",
+		"hit, hit, wait hit": "wheel",
+		"hit, hit, wait hit, hit": "ferry",
+		"hit, hit, hit, wait hit": "bell",
+		"up hit": "rise",
+		"down hit": "undertow"
+	},
+	"air": {
+		"hit": "wing_1",
+		"hit, hit": "wing_2",
+		"hit, hit, hit": "wing_1",
+		"hit, hit, hit, hit": "wing_3",
+		"hit, hit, hit, hit, hit": "anchor",
+		"hit, hit, wait hit": "whirl",
+		"hit, hit, wait hit, hit": "anchor",
+		"up hit": "lark",
+		"down hit": "stone"
+	},
+	"moves": {
+		"reed_1": {"say": "First cut, quick", "clip": "sword_1", "weight": "mid", "damage": 8, "startup": 4, "active": 3, "recovery": 8, "reach": [-0.05, 1.3], "high": [0.05, 1.0], "steps_in": 0.22, "knock": 1.2, "stun": 20, "pop": 0.4, "go_on": 8, "go_on_miss": 11, "jump": 8, "roll": 7},
+		"reed_2": {"say": "Back again", "clip": "sword_2", "weight": "mid", "damage": 8, "startup": 4, "active": 3, "recovery": 8, "reach": [-0.05, 1.3], "high": [0.05, 1.0], "steps_in": 0.22, "knock": 1.2, "stun": 30, "pop": 0.4, "go_on": 8, "go_on_miss": 11, "jump": 8, "roll": 7},
+		"reed_3": {"say": "Third, wider and heavier", "clip": "sword_3", "weight": "heavy", "damage": 10, "startup": 5, "active": 3, "recovery": 10, "reach": [-0.15, 1.4], "high": [0.0, 1.15], "steps_in": 0.35, "knock": 1.5, "stun": 34, "pop": 0.4, "go_on": 9, "go_on_miss": 13, "jump": 10, "roll": 8},
+		"ferry": {"say": "The end of the row: throws them far, into the others or against a wall", "clip": "sword_final", "weight": "finisher", "damage": 18, "startup": 8, "active": 4, "recovery": 18, "reach": [-0.2, 1.55], "high": [0.0, 1.35], "steps_in": 0.5, "knock": 7.0, "lifts": 0.55, "pop": 0.5, "stun": 40, "bowls": true, "jump": 17, "roll": 14},
+		"pole": {"say": "A thrust that closes the distance", "clip": "sword_2", "weight": "heavy", "damage": 10, "startup": 5, "active": 5, "recovery": 12, "reach": [0.0, 1.65], "high": [0.3, 0.85], "steps_in": 1.3, "knock": 2.2, "stun": 34, "pop": 0.35, "go_on": 10, "go_on_miss": 15, "jump": 11, "roll": 10},
+		"undertow": {"say": "Low, all around: trips them up a little, on both sides", "clip": "sweep", "weight": "heavy", "damage": 9, "startup": 6, "active": 5, "recovery": 13, "reach": [-1.15, 1.25], "high": [0.0, 0.4], "knock": 0.8, "lifts": 0.5, "pop": 0.4, "stun": 30, "go_on": 12, "jump": 11, "roll": 11},
+		"wheel": {"say": "A round cut with four hits, holds a crowd", "clip": "sword_3", "weight": "mid", "damage": 4, "hits": 4, "startup": 6, "active": 16, "recovery": 12, "reach": [-1.0, 1.4], "high": [0.0, 1.1], "knock": 0.4, "stun": 26, "pop": 0.22, "cost": 0.5, "go_on": 22, "jump": 22, "roll": 20},
+		"bell": {"say": "Slow and great: cracks a guard, shakes the ground", "clip": "sword_final", "weight": "finisher", "damage": 24, "startup": 14, "active": 4, "recovery": 20, "reach": [-0.1, 1.5], "high": [0.0, 1.6], "steps_in": 0.4, "knock": 3.0, "lifts": 0.9, "pop": 0.5, "stun": 40, "cracks": 3, "quake": 1.2, "jump": 21, "roll": 20},
+		"rise": {"say": "The launcher. Hold jump and she goes up behind it", "clip": "sword_up", "weight": "heavy", "damage": 8, "startup": 8, "active": 5, "recovery": 12, "reach": [-0.1, 1.2], "high": [0.0, 1.65], "steps_in": 0.3, "knock": 0.3, "lifts": 1.5, "pop": 0.6, "stun": 40, "follow": 1.45, "jump": 9, "roll": 13},
+		"wing_1": {"say": "First cut in the air", "clip": "sword_air", "weight": "mid", "damage": 7, "startup": 3, "active": 4, "recovery": 9, "reach": [-0.2, 1.3], "high": [-0.35, 1.2], "knock": 0.35, "stun": 26, "pop": 0.4, "go_on": 8, "go_on_miss": 11, "jump": 8, "roll": 8},
+		"wing_2": {"say": "Second cut in the air", "clip": "sword_air_2", "weight": "mid", "damage": 7, "startup": 3, "active": 4, "recovery": 9, "reach": [-0.2, 1.3], "high": [-0.35, 1.2], "knock": 0.35, "stun": 26, "pop": 0.4, "go_on": 8, "go_on_miss": 11, "jump": 8, "roll": 8},
+		"wing_3": {"say": "Third, heavier", "clip": "sword_air_3", "weight": "heavy", "damage": 9, "startup": 5, "active": 4, "recovery": 11, "reach": [-0.3, 1.4], "high": [-0.4, 1.3], "knock": 0.4, "stun": 30, "pop": 0.45, "go_on": 10, "go_on_miss": 14, "jump": 10, "roll": 10},
+		"whirl": {"say": "Turns in the air, three hits", "clip": "sword_air_2", "weight": "mid", "damage": 4, "hits": 3, "startup": 5, "active": 12, "recovery": 9, "reach": [-1.0, 1.2], "high": [-0.4, 1.2], "knock": 0.2, "stun": 26, "pop": 0.2, "cost": 0.5, "go_on": 17, "jump": 17},
+		"lark": {"say": "Lifts it, and her, once more", "clip": "sword_up", "weight": "mid", "damage": 7, "startup": 5, "active": 5, "recovery": 10, "reach": [-0.2, 1.2], "high": [-0.2, 1.6], "knock": 0.3, "lifts": 0.7, "pop": 0.7, "stun": 30, "hop": 0.45, "once": true, "go_on": 11, "jump": 11},
+		"anchor": {"say": "The end in the air: hammers it down, the ground shakes", "clip": "sword_air_3", "weight": "finisher", "damage": 14, "startup": 8, "active": 4, "recovery": 16, "reach": [-0.2, 1.4], "high": [-0.5, 1.4], "knock": 1.5, "down": 16.0, "stun": 40, "quake": 1.3, "jump": 17},
+		"stone": {"say": "The dive: straight down, a small quake where she lands", "clip": "sword_down", "weight": "finisher", "damage": 12, "startup": 7, "active": 60, "recovery": 13, "reach": [-0.4, 0.5], "high": [-0.2, 0.7], "knock": 2.0, "dive": 16.5, "down": 17.0, "stun": 40, "quake": 1.2, "go_on": 63, "jump": 63}
+	},
+	"quake": {"damage": 5, "lifts": 0.45, "knock": 1.6, "stun": 30, "cost": 1.0},
+	"bowl": {"damage": 8, "lifts": 0.45, "knock": 4.0, "stun": 34, "cost": 1.0, "from": 4.5, "wall_damage": 6},
+	"sparks": {
+		"every": 20,
+		"most_marks": 5,
+		"marks_last": 300,
+		"kinds": {
+			"ember": {"say": "Flies straight, seeks a little, sticks", "colour": "#ffc452", "damage": 4, "speed": 7.0, "seeks": 0.09, "lives": 50, "burst": 6},
+			"skip": {"say": "Jumps on to the next foe, three times", "colour": "#7fe3ff", "damage": 2, "speed": 7.0, "seeks": 0.12, "lives": 50, "burst": 4, "jumps": 3, "jumps_far": 2.2},
+			"seed": {"say": "Grows while it sticks: after four seconds it bursts four times as strong, and over whoever stands near", "colour": "#b8f07a", "damage": 1, "speed": 5.0, "seeks": 0.07, "lives": 60, "burst": 4, "grows": 3.0, "grows_in": 240, "burst_far": 0.8}
+		}
+	},
+	"spin": {
+		"meter": 100, "needs": 30, "drains": 40.0, "refills": 20.0,
+		"every": 6, "damage": 2, "far": 1.15, "walks": 0.3, "stun": 12,
+		"pulls_from": 2.5, "pulls": 3.5, "burst_every": 8, "bursts_near": 1.4,
+		"storm": 4, "storm_most": 24, "storm_far": 1.9, "storm_damage": 1, "storm_every": 9,
+		"end": {"damage": 8, "weight": "heavy", "knock": 5.0, "lifts": 0.6, "stun": 36, "after": 40}
+	},
+	"counter": {
+		"lasts": 120,
+		"rewards": [{"at": 25, "id": "ripple", "xp": 0.10, "meter": 10}, {"at": 50, "id": "wave", "xp": 0.25, "meter": 20}, {"at": 100, "id": "flood", "xp": 0.50, "heal": 0.05, "meter": 30}],
+		"ranks": [0, 40, 100, 180, 280],
+		"fades": 6.0,
+		"looks_back": 8
+	},
+	"words": {
+		"moves": {
+			"say": "what it is, for people",
+			"clip": "picture of the move (names: ActClips)",
+			"weight": "light, mid, heavy or finisher: how long the world stops, shake, sparks, sound",
+			"damage": "health it takes",
+			"hits": "how often it hits while it is active",
+			"startup": "steps before it can hit",
+			"active": "steps in which it hits",
+			"recovery": "steps until she stands again",
+			"reach": "two numbers: from behind her to before her",
+			"high": "two numbers: from her feet to the top of the blow",
+			"steps_in": "how far she steps forward with it",
+			"knock": "speed with which it throws away",
+			"lifts": "how high it throws one who stands",
+			"pop": "how high it throws one who is in the air",
+			"down": "speed with which it throws down one who is in the air",
+			"stun": "steps the foe is helpless",
+			"cost": "how much of a juggle, or of the foe's patience, it uses up; left out: 1",
+			"cracks": "counts so often against a guard; left out: 1",
+			"quake": "how far the ground shakes and throws others up",
+			"bowls": "true: whom it throws knocks over others",
+			"follow": "how high she goes up behind it while jump is held",
+			"hop": "how far she rises herself, in the air",
+			"dive": "speed straight down",
+			"once": "true: only once in a jump",
+			"go_on": "step from which the next blow may come, after a hit; left out: nothing follows",
+			"go_on_miss": "the same when nobody was hit",
+			"jump": "step from which a jump may break in, after a hit",
+			"roll": "the same for the roll; it may break in 4 steps later when nobody was hit"
+		},
+		"timing": {
+			"pause": "steps of waiting that make the next press a \"wait hit\"",
+			"row_waits": "steps after a blow in which its row can still go on",
+			"float": "steps she hangs in the air after each hit there",
+			"float_pull": "part of the pull while she hangs",
+			"float_most": "steps she can hang in one jump, all together",
+			"apart": "air that she leaves between herself and the foe when she steps in",
+			"helps_turn": "how near a foe behind her must be so that she turns to it by herself; 0: never",
+			"roll_out": "step of the roll from which a blow, a jump or the spin may break in",
+			"long_row": "hits of a chain from which the world stops shorter",
+			"long_row_freeze": "steps it stops then"
+		},
+		"quake": {
+			"damage": "health the shaking ground takes",
+			"lifts": "how high it throws who stands there",
+			"knock": "speed away from the middle",
+			"stun": "steps helpless",
+			"cost": "how much of a juggle it uses up"
+		},
+		"bowl": {
+			"damage": "health that a thrown foe takes from those it hits",
+			"lifts": "how high they go",
+			"knock": "speed they get",
+			"stun": "steps helpless",
+			"cost": "how much of a juggle it uses up",
+			"from": "speed from which a thrown foe knocks others over and comes back off a wall",
+			"wall_damage": "health a wall takes from it"
+		},
+		"sparks": {
+			"every": "steps between two sparks while the button is held",
+			"most_marks": "marks one foe can carry",
+			"marks_last": "steps a mark sticks",
+			"kinds": "the kinds, in the order of the button; a new kind is a new line"
+		},
+		"sparks, kinds": {
+			"say": "what it is, for people",
+			"colour": "a colour like #ffc452",
+			"damage": "health it takes when it touches",
+			"speed": "how fast it flies",
+			"seeks": "how much it bends to the nearest foe",
+			"lives": "steps it flies",
+			"burst": "health its mark takes when the spin bursts it",
+			"jumps": "how often it jumps on to the next foe",
+			"jumps_far": "how far it jumps",
+			"grows": "how many times its burst it gains while it sticks",
+			"grows_in": "steps until it is fully grown",
+			"burst_far": "how far the burst reaches others; left out: only who carries it"
+		},
+		"spin": {
+			"meter": "how much the meter holds",
+			"needs": "how much must be in it to begin",
+			"drains": "how much a second of spinning costs",
+			"refills": "how much comes back in a second",
+			"windup": "steps she gathers herself before the first hit; 0: it hits at once",
+			"every": "steps between two hits",
+			"damage": "health each hit takes",
+			"far": "how far the blade reaches",
+			"walks": "part of her run while she spins",
+			"stun": "steps helpless after each hit",
+			"pulls_from": "from how far marked foes are drawn in",
+			"pulls": "speed of the pull",
+			"burst_every": "steps between two marks that burst on one foe",
+			"bursts_near": "marks burst from here on inward",
+			"storm": "sparks that come of one in the spin",
+			"storm_most": "sparks in the storm",
+			"storm_far": "how wide the storm gets",
+			"storm_damage": "health a spark of the storm takes",
+			"storm_every": "steps between two of its hits on one foe",
+			"end": "the gust when she lets go"
+		},
+		"spin, end": {
+			"damage": "health the gust takes",
+			"weight": "light, mid, heavy or finisher",
+			"knock": "speed away",
+			"lifts": "how high it throws",
+			"stun": "steps helpless",
+			"after": "steps she must have spun for it"
+		},
+		"counter": {
+			"lasts": "steps without a hit after which a chain is over",
+			"rewards": "what a long chain gives, short ones first",
+			"ranks": "points of style for each rank, small ones first",
+			"fades": "points of style lost in a second",
+			"looks_back": "a blow that is among so many last ones gives less style"
+		},
+		"counter, rewards": {
+			"at": "hits",
+			"id": "its name; the game has the words for it",
+			"xp": "part more XP for those beaten in this chain, 0.1 is a tenth",
+			"heal": "part of her health she gets back",
+			"meter": "how much the meter of the spin gets"
+		}
+	}
+}

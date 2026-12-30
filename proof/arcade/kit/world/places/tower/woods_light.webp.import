@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://4jmea4cmpc3p"
+path="res://.godot/imported/woods_light.webp-dac199ea95aa4f7130a9974f9e8a4986.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/woods_light.webp"
+dest_files=["res://.godot/imported/woods_light.webp-dac199ea95aa4f7130a9974f9e8a4986.image"]
+
+[params]
+

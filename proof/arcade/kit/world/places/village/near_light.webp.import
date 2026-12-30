@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dj0ay6d862n5l"
+path="res://.godot/imported/near_light.webp-3f4008f7ea1a203055abbd08c267cbed.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/near_light.webp"
+dest_files=["res://.godot/imported/near_light.webp-3f4008f7ea1a203055abbd08c267cbed.image"]
+
+[params]
+

@@ -1,0 +1,6 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["action", "rpg", "sound", "touch", "test"],
+	"says": "Everything of an adventure that is not fighting, from data files: talk, people, quests, bag, gear, crafting, shop, levels, chests, a map that opens, saves, all screens, and a check that every quest can be finished."
+}

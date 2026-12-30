@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://7g478temhexq"
+path="res://.godot/imported/isles_light.webp-eef46629df1725b5ca3009f0646014e9.image"
+
+[deps]
+
+source_file="res://kit/world/places/tower/isles_light.webp"
+dest_files=["res://.godot/imported/isles_light.webp-eef46629df1725b5ca3009f0646014e9.image"]
+
+[params]
+

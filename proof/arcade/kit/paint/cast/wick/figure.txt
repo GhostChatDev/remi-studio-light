@@ -1,0 +1,16 @@
+// Wick, fifteen, lights the lamps along the landing and would rather be anywhere else.
+name: Wick
+body: man, slim
+age: 15
+head: 1.10
+skin: #e0b08c, cheeks #e0806a
+eyes: #4a8a78
+hair: curls, #d08a3c, light #f0c070
+shirt: #d8dcc8, sleeve 1.3, roll, loose 0.014, stripe #88a8a0
+scarf: #3c8a80, long 0.24
+trousers: #7a5a4a, loose 0.018
+boots: #54443c, high 0.34, sole #2c2624
+belt: #4a342a
+bag: #8a6038, side -1
+tall: 0.92
+picture: 768

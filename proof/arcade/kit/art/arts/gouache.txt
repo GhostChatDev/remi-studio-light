@@ -1,0 +1,41 @@
+# Gouache by night. Copy this file to res://arts/mine.txt, change a colour or a number, and write  ArtLook.put(world, "mine").
+# Colours are six signs (red green blue). What each word means, its least and most: kit/art/art_book.gd.
+name: Gouache by night
+says: Thick matt paint, a hard dry brush, bold light and dark, warm against cold.
+craft: gouache
+
+paper: 2a2350
+line: 1a1440
+light: fff2d0
+dark: 1c1546
+heart: ff5e3a
+blow: fff0b8
+dust: b88a94
+lamp: ffb23e
+hero: ffd36a
+foe: ff5a6e
+letters: fff0c4
+letters_edge: 1c1546
+
+line_figures: 0.7
+tones: 7
+wander: 6
+colour: 1.3
+grain: 0.9
+edge: 0.8
+haze: 1
+mist: 0.8
+glow: 1.1
+rim: 0.85
+halo: 5
+drawings: 0
+veil: 0.4
+
+hour night: sky=1c2348 middle=42538e low=5c59a3 glow=ffe89c key=7ca0f4 key_power=0.85 shade=334071 shade_power=0.85 haze=4d5d97 cloud=7680c6 cloud_shade=323f6e rim=b4c8ff people=c4d0ff people_shade=606ba8
+hour before dawn: sky=2c2c7c middle=7c549c low=f48c78 glow=ffd484 key=d8a8c8 key_power=0.9 shade=443c8c shade_power=0.9 haze=9068a8 cloud=e89098 cloud_shade=4c4090 people=f0d4dc people_shade=7c6cb4
+hour morning: sky=2c78bc middle=6cb4cc low=ffd084 glow=ffeca4 key=ffe0a0 key_power=1.04 shade=4c5ca4 shade_power=0.95 haze=8cb8cc cloud=fff0cc cloud_shade=7c98c8
+hour forenoon: sky=1c60bc middle=349cd4 low=9cdccc glow=fff4bc key=fff4c4 key_power=1.06 shade=3c58a4 shade_power=0.95 haze=64acd0 cloud=fffcec cloud_shade=6c98d4
+hour afternoon: sky=2468b8 middle=48a4c8 low=f0d88c glow=fff0a8 key=ffe8ac key_power=1.06 shade=4858a0 shade_power=0.95 haze=80b4c0 cloud=fff4d8 cloud_shade=7c94c8
+hour golden evening: sky=4c3c94 middle=e0607c low=ffac38 glow=fff098 key=ffc468 key_power=1.08 shade=643c8c shade_power=0.95 haze=d06c80 cloud=ffc058 cloud_shade=8c4094 rim=ffe48c
+hour dusk: sky=241c64 middle=8c348c low=ff6048 glow=ffc460 key=ff9470 key_power=1.0 shade=4c2c84 shade_power=0.9 haze=94448c cloud=ff745c cloud_shade=502c84 people=ffd0bc people_shade=845ca8
+hour nightfall: sky=202850 middle=465292 low=7b5b99 glow=ffe89c key=8ca8f4 key_power=0.88 shade=374175 shade_power=0.86 haze=505798 cloud=8078c0 cloud_shade=374275 people=ccd0ff people_shade=646ba8

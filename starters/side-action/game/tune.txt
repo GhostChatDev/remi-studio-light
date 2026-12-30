@@ -1,0 +1,48 @@
+# The tune of this game: E minor, 16 bars, for SndBand (how to write one: kit/sound/snd_song.gd and kit/sound/tools/snd_score.gd). Make your own:
+#   godot --headless -s kit/sound/tools/make_sounds.gd -- res://game/tune.txt          then godot --headless --import
+# The motif climbs in three (E G B), looks back once, and leaps: bars 1-8 say it twice, bars 9-16 stay up there and fall home by steps.
+# Calm: harp, soft melody, long chords. A fight brings bass, drums, then the horns a third above (from, full: the heat of the fight, 0 to 1).
+title Run To The Light
+bpm 150
+echo 0.75 0.28
+
+voice tune flute vol=1.2 attack=0.012
+voice harp wire bright=0.35 decay=3 ring=0.35
+voice horn brass vol=0.7 lp=3600
+voice low pipes attack=0.10 ring=0.25 release=0.22
+voice drive bass drive=1.6
+voice chime bell decay=1.0 ring=1.8
+
+layer song  p1    db=1
+layer harp  p2    db=1
+layer pad   o1    db=-3
+layer bass  w     db=-4 from=0.20 full=0.32
+layer drums d h   db=-1 from=0.35 full=0.50
+layer horns b     db=-2 from=0.65 full=0.80
+chords o1
+phrase @harp o4 l4 e g a b >d e g a b >d e g
+sting won @chime o4 l8 e g b >e4 g4 b2
+shot finale F
+
+A p1 @tune v15 o4 l8 | e g b4. a b4 | g4. e c4 d4 | d g b4. a g4 | f+4. e d2 | e g b4. a >c4 | >c4.< b g4 a4 | a >c e4. d c4< | b2 a4 f+4 |
+A p2 @harp v11 o4 l16 | [e b g b >e< b g b]2 | [c g e g >c< g e g]2 | [d g b g >d< b g b]2 | [d a f+ a >d< a f+ a]2 | [e b g b >e< b g b]2 | [c g e g >c< g e g]2 | [c a e a >c< a e a]2 | [<b> f+ d+ f+ b f+ d+ f+]2 |
+A o1 @low v12 o2 l1 | {eb>eg} | {cg>ce} | {<g>dgb} | {da>df+} | {eb>eg} | {cg>ce} | {<a>ea>c} | {<b>f+b>d+} |
+A w @drive v14 o2 l8 | e e16 e16 >e< e e e16 e16 >e< e | c c16 c16 >c< c c c16 c16 >c< c | <g g16 g16 >g< g g g16 g16 >g< g> | d d16 d16 >d< d d d16 d16 >d< d | e e16 e16 >e< e e e16 e16 >e< e | c c16 c16 >c< c c c16 c16 >c< c | <a a16 a16 >a< a a a16 a16 >a< a> | <b b16 b16 >b< b >d+ d+ f+ f+ |
+A d l8 | [k k16 k16 s k k k s k]3 k k16 k16 s k k s16 s16 s k | [k k16 k16 s k k k s k]3 k k s k t16 t16 m16 m16 s s16 s16 |
+A h l16 | y4 [h h h8]3 | [[h h h8]4]6 | [h h h8]3 o8 h8 |
+A b @horn v11 o4 l8 | b4. >c< b4 g4 | e4. g e4 f+4 | b4. >d4.< b4 | a4. g f+2 | b4. >c< b4 >e4< | e4. g >e4< c4 | >c4. e c4< a4 | f+2 d+4 f+4 |
+
+B p1 @tune v15 o5 l8 | e4. d c4 <g4> | d4. c <a4 f+4> | <g a b4 >e4. d< | b2. r4 | >c4.< b a4 >c4< | g4. a b4 >c4< | a b >d4. c< a4 | b4 f+4 d+4 f+4 |
+B p2 @harp v11 o4 l16 | [c g e g >c< g e g]2 | [d a f+ a >d< a f+ a]2 | [e b g b >e< b g b]2 | [d g b g >d< b g b]2 | [c a e a >c< a e a]2 | [c g e g >c< g e g]2 | [d a f+ a >d< a f+ a]2 | [<b> f+ d+ f+ b f+ d+ f+]2 |
+B o1 @low v12 o2 l1 | {cg>ce} | {da>df+} | {eb>eg} | {<g>dgb} | {<a>ea>c} | {cg>ce} | {da>df+} | {<b>f+b>d+} |
+B w @drive v14 o2 l8 | c c16 c16 >c< c c c16 c16 >c< c | d d16 d16 >d< d d d16 d16 >d< d | e e16 e16 >e< e e e16 e16 >e< e | <g g16 g16 >g< g g g16 g16 >g< g> | <a a16 a16 >a< a a a16 a16 >a< a> | c c16 c16 >c< c c c16 c16 >c< c | d d16 d16 >d< d d d16 d16 >d< d | <b b16 b16 >b< b >d+ d+ f+ f+ |
+B d l8 | [k k16 k16 s k k k s k]3 k k16 k16 s k k s16 s16 s k | [k k16 k16 s k k k s k]2 k k s k k k s s16 s16 | [s16]8 t16 t16 m16 m16 s s16 s16 |
+B h l16 | y4 [h h h8]3 | [[h h h8]4]3 | y4 [h h h8]3 | [[h h h8]4]2 | y4 r2 o4 |
+B b @horn v11 o4 l8 | >c4.< b >c4< e4 | >d4. e d4< a4 | b >c< b4 >g4. f+< | >d2. r4< | >e4. d c4 e4< | >e4. f+ g4 e4< | >f+ g f+4. e d4< | >d+4< b4 f+4 b4 |
+
+F b @chime v15 o4 l1 | {eb} | r1 |
+F o1 @low v15 o2 l1 | {eb>eg} | r1 |
+F d l1 | k | r1 |
+F h v15 l1 | y | r1 |
+
+play A B

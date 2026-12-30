@@ -1,0 +1,7 @@
+{
+	"says": "Side view, run, jump, dash and a blade: castle, blade action, painted combo. One room, one hero, one foe.",
+	"kits": ["action", "draw", "feel", "look", "sound", "sprite", "stage", "test", "touch"],
+	"slow": ["test_look_film"],
+	"long": ["test_play", "test_rules"],
+	"template": ["pic"]
+}

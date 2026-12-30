@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["action", "test"],
+	"says": "Painted places from two short text files: sky, far hills, water that mirrors, reeds in the wind, a ground line that wears its own turf uphill and downhill, weather in one word, day into night with one number, and its light on the people. Lamps that go out one after the other, lampions and washing in the wind, cats on roofs, rooms that share the pictures of their place.",
+	"slow": []
+}

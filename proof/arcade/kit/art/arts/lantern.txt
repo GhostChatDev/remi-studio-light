@@ -1,0 +1,39 @@
+# Lantern night. Copy this file to res://arts/mine.txt, change a colour or a number, and write  ArtLook.put(world, "mine").
+# Colours are six signs (red green blue). What each word means, its least and most: kit/art/art_book.gd.
+# It is never full day here: at noon a pale sun hangs in jade air like a lamp.
+name: Lantern night
+says: Dark shapes before glowing light, a rim of light, mist in tiers, few colours.
+craft: lantern
+
+dark: 08101a
+light: fff4d6
+line: 060c14
+heart: ff8a2e
+blow: fff2c4
+dust: 6f8f94
+lamp: ffa63d
+hero: ffc46b
+foe: ff6f4e
+letters: ffeec2
+letters_edge: 0a1420
+
+colour: 1.1
+own: 0.55
+rim: 0.95
+halo: 6
+edge: 0.8
+haze: 1
+mist: 0.85
+glow: 1.1
+grain: 0.5
+line_figures: 0.7
+veil: 1.3
+
+hour night: sky=050d20 middle=0f3450 low=2f8088 glow=d8f0dc key=8cc8d0 key_power=0.8 shade=2c4a6a shade_power=0.8 haze=2c7480 rim=9fe4dc people=c8ecec people_shade=5c84a0 cloud=6ab4b4 cloud_shade=0c2c44
+hour before dawn: sky=14203c middle=4a4c74 low=d08a7c glow=ffd0a0 key=d8b0a8 shade=404c74 haze=a4748a rim=ffc8a0 people=e8ccc4 people_shade=7a7a9c cloud=e8a498 cloud_shade=343c60
+hour morning: sky=24505c middle=6a9c90 low=f4d49c glow=fff0b8 key=ffe4b0 shade=48706c haze=bcc09c rim=fff0b4 people=fff0d0 people_shade=8ca49c cloud=f0dcb0 cloud_shade=5c8a84
+hour forenoon: sky=1c5c60 middle=58a89c low=d8e4b4 glow=fffbd8 key=f4f0c8 shade=3c6c6c haze=98c4a8 rim=f8fcd0 people=f8f4dc people_shade=88a8a0 cloud=d4ecc8 cloud_shade=3c8480
+hour afternoon: sky=205458 middle=6ca08c low=ecd89c glow=fff4c0 key=fce8b4 shade=44685c haze=b4bc90 rim=fff0b8 people=fcf0d0 people_shade=8ca498 cloud=ecdcac cloud_shade=508078
+hour golden evening: sky=2c2444 middle=9c4848 low=ffac4c glow=fff0a8 key=ffc070 shade=5c3c54 haze=dc9450 rim=ffe094 people=ffe0b0 people_shade=947080 cloud=ffbc64 cloud_shade=6c3448
+hour dusk: sky=161436 middle=5c2c5c low=ec6450 glow=ffc484 key=f09878 shade=3c2c54 haze=dc7478 rim=ffb888 people=f4c8b8 people_shade=846c94 cloud=f47c5c cloud_shade=341c44
+hour nightfall: sky=080e26 middle=1c3860 low=4c7c94 glow=e0f0dc key=94bccc key_power=0.8 shade=344870 shade_power=0.8 haze=3c6884 rim=a8d8e4 people=ccdff0 people_shade=6480a4 cloud=74a4b8 cloud_shade=14284c

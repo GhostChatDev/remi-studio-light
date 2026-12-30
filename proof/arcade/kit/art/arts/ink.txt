@@ -1,0 +1,41 @@
+# Storybook ink. Copy this file to res://arts/mine.txt, change a colour or a number, and write  ArtLook.put(world, "mine").
+# Colours are six signs (red green blue). What each word means, its least and most: kit/art/art_book.gd.
+name: Storybook ink
+says: Warm paper, a pen line that swells, loose colour that stops before the line, the light left white.
+craft: ink
+
+paper: f7ecd4
+line: 1f2136
+light: fffaf0
+heart: f08a2c
+blow: 1f2136
+dust: d9c49a
+lamp: ffc766
+letters: 1f2136
+letters_edge: f7ecd4
+
+line_wide: 3.6
+line_swell: 0.7
+line_figures: 1.5
+wander: 2.5
+gap: 3
+wash: 0.85
+colour: 1.15
+grain: 0.6
+hatch: 0.6
+rim: 0.95
+halo: 7.6
+shadow: 5
+frame: 14
+boil: 4
+drawings: 24
+veil: 0.6
+
+hour night: sky=31406e middle=4d6496 low=8fa4c4 key=aebfe6 key_power=0.86 shade=6474a8 haze=8b9cc4 people=e6eafa people_shade=9aa2cc cloud=c4cee6 cloud_shade=7886b0
+hour before dawn: sky=5a6796 middle=9a98b4 low=e0c0b4 key=cfcbdc key_power=0.90 shade=8a8db4 haze=c0b8c4 people=ece6ee people_shade=a6a4c4
+hour morning: haze=f0e2cc key=fff0d2 key_power=1.0 shade=a8b0c8
+hour forenoon: haze=e6e4d8 key=fffaee key_power=1.0 shade=a4b2cc
+hour afternoon: haze=ece2cc key=fff6e0 key_power=1.0 shade=a8b0c8
+hour golden evening: haze=f6d6a8 key=ffe6b8 key_power=1.0 shade=b09cb8
+hour dusk: sky=5a5a92 middle=b48aa8 low=f2ac90 key=f2c0ac key_power=0.95 shade=8a80b0 haze=d0a8b4 people=f6dcd0
+hour nightfall: sky=38467a middle=566a9e low=93a4c8 key=b4c2e6 key_power=0.86 shade=6878aa haze=8e9ec6 people=e0e4f8 people_shade=98a0cc

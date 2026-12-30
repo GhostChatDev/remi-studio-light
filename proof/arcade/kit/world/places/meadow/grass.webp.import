@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://coe7xwsig87cm"
+path="res://.godot/imported/grass.webp-201cc90689bf0615a9060d3f7f52b23b.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/grass.webp"
+dest_files=["res://.godot/imported/grass.webp-201cc90689bf0615a9060d3f7f52b23b.image"]
+
+[params]
+

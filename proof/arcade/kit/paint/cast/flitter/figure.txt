@@ -1,0 +1,8 @@
+// The flitter: a dry husk with a light in it, on two leaves. The wind of the marsh carries it, until it sees somebody.
+name: Flitter
+body: flitter
+shell: #6d4a70, second #96604e
+wings: #b8684a, second #dca850
+glow: #ffb850
+hair: #5c443a
+picture: 512

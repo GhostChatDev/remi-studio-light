@@ -1,0 +1,22 @@
+{
+ "name": "boat",
+ "says": "a sailing boat that rocks",
+ "use": "stand",
+ "view": -10,
+ "tilt": 4,
+ "colours": {"hull": "#a85a38", "trim": "#f0dcb4", "deck": "#c89a62", "sail": "#f4ecd8", "red": "#cc4a3c"},
+ "bones": {"boat": {"at": [0, 0, 0.0]}},
+ "moves": {
+  "rock": {"seconds": 2.4, "loop": true, "keys": {"boat": [{"at": 0, "turn": [0, -4, 0]}, {"at": 0.5, "turn": [0, 4, 0], "move": [0, 0, 0.03]}, {"at": 1, "turn": [0, -4, 0]}]}}
+ },
+ "parts": [
+  {"name": "hull", "shape": "plate", "colour": "hull", "deep": 0.56, "round": 0.1, "bone": "boat", "outline": [[-0.78, 0.42], [-0.68, 0.12], [-0.5, 0.0], [0.45, 0.0], [0.72, 0.16], [0.95, 0.46]]},
+  {"shape": "box", "cut": true, "bone": "boat", "size": [1.2, 0.4, 0.3], "at": [-0.02, 0, 0.42]},
+  {"name": "deck", "shape": "box", "colour": "deck", "bone": "boat", "size": [1.16, 0.4, 0.03], "at": [-0.03, 0, 0.28]},
+  {"name": "trim", "shape": "pipe", "colour": "trim", "bone": "boat", "thick": 0.05, "mirror": "y", "path": [[-0.77, -0.27, 0.42], [0.4, -0.28, 0.42], [0.75, -0.2, 0.44], [0.94, -0.02, 0.46]]},
+  {"name": "mast", "shape": "tube", "colour": "deck", "bone": "boat", "size": [0.05, 0.05, 1.35], "at": [0.05, 0, 0.95]},
+  {"name": "big sail", "shape": "plate", "colour": "sail", "bone": "boat", "deep": 0.03, "outline": [[-0.02, 0.6], [-0.02, 1.55], [-0.3, 1.2], [-0.6, 0.72], [-0.62, 0.6]]},
+  {"name": "small sail", "shape": "plate", "colour": "red", "bone": "boat", "deep": 0.03, "outline": [[0.12, 0.6], [0.12, 1.4], [0.42, 1.0], [0.68, 0.6]]},
+  {"name": "flag", "shape": "plate", "colour": "red", "bone": "boat", "deep": 0.02, "outline": [[0.03, 1.52], [0.03, 1.64], [-0.2, 1.58]]}
+ ]
+}

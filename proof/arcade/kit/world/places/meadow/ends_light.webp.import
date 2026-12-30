@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://vowslxje1qye"
+path="res://.godot/imported/ends_light.webp-80bf65fcb64c5a10410d32baa64a2da3.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/ends_light.webp"
+dest_files=["res://.godot/imported/ends_light.webp-80bf65fcb64c5a10410d32baa64a2da3.image"]
+
+[params]
+

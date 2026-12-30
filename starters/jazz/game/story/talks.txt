@@ -1,0 +1,10 @@
+# The two scenes of the boss. A line is: who, a mood or none, a colon, the words. How this file is written: the top of kit/tale/tal_script.gd.
+
+== before
+vesper calm: Late again. The band went home.
+you: I can still hear you.
+vesper glad: Then keep time with me. Miss the beat and you are out.
+
+== after
+vesper surprised: On the beat. Every time.
+vesper calm: Take the last bar. It is yours.

@@ -1,0 +1,41 @@
+# Woodblock print. Copy this file to res://arts/mine.txt, change a colour or a number, and write  ArtLook.put(world, "mine").
+# Colours are six signs (red green blue). What each word means, its least and most: kit/art/art_book.gd.
+name: Woodblock print
+says: A few inks side by side, grain of the wood, a carved line, colours wiped out softly, the print slightly off its line.
+craft: block
+
+paper: f2e6cc
+line: 1c2440
+light: f8f0dc
+dark: 1c2440
+heart: d8432b
+blow: f2e6cc
+dust: d9c4a0
+lamp: f0a63c
+letters: 1c2440
+letters_edge: f2e6cc
+
+line_wide: 2.6
+line_swell: 0.6
+line_figures: 1.8
+wander: 4
+off: 2.5
+wash: 1
+colour: 1.05
+grain: 1
+rim: 1
+halo: 5
+shadow: 6
+frame: 16
+mist: 0.7
+drawings: 20
+veil: 0.3
+
+hour night: sky=12224c middle=3c5c8c low=7c9cb4 glow=f2e6cc key=9cb4d8 key_power=0.88 shade=56689c shade_power=0.86 haze=6484a4 cloud=a4b8cc cloud_shade=4c6890 people=e4e8f4 people_shade=8c98c4
+hour before dawn: sky=2c3c6c middle=8890ac low=e4a898 glow=f8dcb8 key=c8c4d4 key_power=0.9 shade=7078a0 haze=a4a0b4 cloud=e4c4bc cloud_shade=8488a8 people=ecdfdc people_shade=9c98b8
+hour morning: sky=4c84a4 middle=d4dccc low=f0b494 glow=f8e8c4 key=fff0d4 key_power=1.0 shade=94a0b4 haze=ccd4c8 cloud=f8f0dc cloud_shade=b4c0c4
+hour forenoon: sky=2c6c9c middle=d0dcd0 low=e8d8b4 glow=f8f0d4 key=fff8e8 key_power=1.0 shade=8c9cb4 haze=b4cccc cloud=f8f0dc cloud_shade=b8c8cc
+hour afternoon: sky=34709c middle=dcdcc4 low=f0c898 glow=f8ecc8 key=fff4dc key_power=1.0 shade=909cb0 haze=c4ccbc cloud=f8f0dc cloud_shade=bcc4c0
+hour golden evening: sky=3c4c84 middle=f0c890 low=e4704c glow=f8dca4 key=ffdca4 key_power=1.0 shade=9c7c98 haze=e4a880 cloud=f8dcb0 cloud_shade=c48484
+hour dusk: sky=20305c middle=a47488 low=dc5c4c glow=f4c090 key=eca890 key_power=0.95 shade=7c648c haze=b07c8c cloud=eca48c cloud_shade=74587c people=f4dccc people_shade=a48ca8
+hour nightfall: sky=182850 middle=486890 low=a4a4ac glow=f2e6cc key=a4b8d8 key_power=0.88 shade=5c6c9c haze=6c88a4 cloud=a4b4c8 cloud_shade=506c90 people=e4e8f4 people_shade=8c98c4

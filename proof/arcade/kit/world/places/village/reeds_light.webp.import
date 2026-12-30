@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d4h3t7jdmvkcq"
+path="res://.godot/imported/reeds_light.webp-3dab786cdc62b93e6cda885b1fd531d6.image"
+
+[deps]
+
+source_file="res://kit/world/places/village/reeds_light.webp"
+dest_files=["res://.godot/imported/reeds_light.webp-3dab786cdc62b93e6cda885b1fd531d6.image"]
+
+[params]
+

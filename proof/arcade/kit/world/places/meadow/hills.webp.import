@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ccfcovyq7otu3"
+path="res://.godot/imported/hills.webp-ca9e97ee4590563bba355a96110b5353.image"
+
+[deps]
+
+source_file="res://kit/world/places/meadow/hills.webp"
+dest_files=["res://.godot/imported/hills.webp-ca9e97ee4590563bba355a96110b5353.image"]
+
+[params]
+
