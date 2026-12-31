@@ -14,6 +14,10 @@ const STAMP = 'made-from.json';
 export const OWN = [
   'tools/make_light.mjs', 'studio.mjs', 'mcp.mjs', 'light/tools.mjs', 'light/sheet.gd', 'light/dye.gd', 'light/sprites.gd', 'light/2D-GAMES.md', 'light/AGENTS.head.md',
   'SKILL.md', 'README.md', 'tests/light.test.mjs',
+  'starters/platform/.gitignore', 'starters/platform/AGENTS.md', 'starters/platform/CLAUDE.md', 'starters/platform/build/.gdignore',
+  'starters/platform/export_presets.cfg', 'starters/platform/game/data.gd', 'starters/platform/game/main.gd', 'starters/platform/game/main.tscn',
+  'starters/platform/game/room.gd', 'starters/platform/icon.svg', 'starters/platform/project.godot', 'starters/platform/shots/.gdignore',
+  'starters/platform/starter.json', 'starters/platform/tests/bot.gd', 'starters/platform/tests/test_play.gd', 'starters/platform/tests/test_rooms.gd',
   'starters/blank/.gitignore', 'starters/blank/AGENTS.md', 'starters/blank/CLAUDE.md', 'starters/blank/build/.gdignore',
   'starters/blank/export_presets.cfg', 'starters/blank/game/data.gd', 'starters/blank/game/main.gd', 'starters/blank/game/main.tscn',
   'starters/blank/game/rules.gd', 'starters/blank/icon.svg', 'starters/blank/project.godot', 'starters/blank/shots/.gdignore',
@@ -41,7 +45,7 @@ export const LEAVE = [
   ...['menu', 'fight_1', 'fight_2', 'run_gun', 'blade', 'castle', 'boss'].flatMap((s) => [`proof/arcade/kit/sound/songs/${s}.wav`, `proof/arcade/kit/sound/songs/${s}.wav.import`]),
 ];
 
-// An app that opens this folder starts the light door (mcp.mjs, eight tools). A new game gets the files as the full studio has them, out of light/game:
+// An app that opens this folder starts the light door (mcp.mjs, ten tools). A new game gets the files as the full studio has them, out of light/game:
 // they start the game's own copy of the Godot tools.
 export const APPS = ['.mcp.json', '.cursor/mcp.json', '.vscode/mcp.json', '.codex/config.toml', '.gemini/settings.json', 'opencode.json'];
 const FULL_DOOR = 'tools/godot/server.mjs', FOR_GAMES = 'light/game';
@@ -69,6 +73,9 @@ export const MEND = [
   { file: 'starters/side-action/AGENTS.md', find: 'LOOK, change, again.', put: 'LOOK, change, again. That sheet shows no blade: judge blows with `look move cut_1` (below).' },
 ];
 
+// Lines that send the reader to what is only in the full studio, or not to the light one's own way.
+MEND.push({ file: '43-HERO-FROM-PICTURES.md', find: '`python3 tools/painted/frog.py art/frog.glb` makes a whole hero', put: '**For a 2D game:** `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb`, then the tool `sprites` makes flat pictures of him: `{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}`. They lie in `art/hero.png` and `.tres` for an AnimatedSprite2D. The script makes a whole hero' });
+MEND.push({ file: 'tools/godot/README.md', find: 'from a clone', put: 'from a clone of the full studio' });
 MEND.push({ file: 'tools/studio.gd',
   find: '\t\tif FileAccess.file_exists(home.path_join(file)) and not FileAccess.file_exists(folder.path_join(file)):\n\t\t\t_copy(home.path_join(file), folder.path_join(file))',
   put: `\t\tif FileAccess.file_exists(home.path_join("${FOR_GAMES}").path_join(file)) and not FileAccess.file_exists(folder.path_join(file)):\n\t\t\t_copy(home.path_join("${FOR_GAMES}").path_join(file), folder.path_join(file))` });

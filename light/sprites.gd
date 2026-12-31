@@ -2,7 +2,7 @@ extends SceneTree
 ## Turns a 3D file (.glb, .gltf), a body with bones and moves or a still thing, into flat pictures for a 2D game. Needs a screen (xvfb-run is enough). light/tools.mjs
 ## runs it in a small project of its own that holds kit/sprite:
 ##   godot --rendering-driver opengl3 -s light/sprites.gd -- <job.json>
-## The job: {"file", "out" (whole path, no ending), "res" (the same place as the game says it), "preview", "look", "view", "height", "frames", "moves", "turn", "bright"}
+## The job: {"file", "out" (whole path, no ending), "res" (the same place as the game says it), "preview", "look", "view", "height", "frames", "moves", "turn", "bright", "line"}
 ## Written: out.png, out.json (for SprSheet of kit/sprite) and out.tres (SpriteFrames, for an AnimatedSprite2D: needs no kit).
 
 const VIEWS: Dictionary = {                        # name -> [turn, look down], degrees; turn 0: he looks right, 90: at us. What looks left is the mirror of right.
@@ -12,11 +12,14 @@ const VIEWS: Dictionary = {                        # name -> [turn, look down], 
 	"eight": {"down": [90.0, 45.0], "down_right": [45.0, 45.0], "right": [0.0, 45.0], "up_right": [-45.0, 45.0], "up": [-90.0, 45.0]},
 	"iso": {"down_right": [45.0, 30.0], "up_right": [-45.0, 30.0]},
 }
-const LOOPS: Array[String] = ["idle", "breath", "stand", "walk", "run", "fly", "swim", "crawl", "climb", "sneak", "loop", "talk", "dance", "cheer"]
+const LOOPS: Array[String] = ["idle", "breath", "breathe", "stand", "walk", "run", "fly", "swim", "crawl", "climb", "sneak", "loop", "talk", "dance", "cheer", "live",
+	"wind", "sway", "swing", "float", "hover", "burn", "walking", "running", "flying", "swimming", "talking", "dancing"]
+const ONCE: Array[String] = ["up", "stop", "start", "begin", "end", "kick", "attack", "strike", "hit", "punch", "shoot", "land", "jump", "to"]     # with one of these in its name it does not go round
 const TALL_M: float = 1.8                          # the body is made this high (a still thing: its longest side); SprBake counts in it
 const STILL: String = "still"                      # the one move of a thing that has none
 const MOST_PX: int = 4096                          # a side of a picture that every phone can still show
-const PREVIEW_ROWS: int = 9
+const PREVIEW_ROWS: int = 12
+const DARK: float = 0.2                            # mean light of all pictures below which the answer says so
 const PREVIEW_BACK := Color("5d7281")
 const TOON := "shader_type spatial;
 render_mode unshaded, cull_disabled;
@@ -34,9 +37,12 @@ void fragment() {
 	ALBEDO = shade >= 1.0 ? c.rgb : mix(dark, c.rgb, lit);
 }"
 const LINE := "shader_type spatial;
-render_mode unshaded, cull_front;
+render_mode unshaded, cull_front, skip_vertex_transform;
 uniform float wide = 0.012;
-void vertex() { VERTEX += normalize(NORMAL) * wide; }
+void vertex() {
+	VERTEX = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz + normalize(MODELVIEW_NORMAL_MATRIX * NORMAL) * wide;
+	VERTEX.z -= wide * 6.0;      // behind the skin: else it comes through where that is bumpy
+}
 void fragment() { ALBEDO = vec3(0.012, 0.01, 0.02); }"
 
 
@@ -100,33 +106,75 @@ func _make(job: Dictionary) -> String:
 	scene.transform = Transform3D(Basis(Vector3.UP, PI + deg_to_rad(job.turn)).scaled(Vector3.ONE * size), Vector3.ZERO) * Transform3D(Basis.IDENTITY, Vector3(-middle.x, -box.position.y, -middle.z)) * scene.transform
 	var clips := {}
 	var speeds := {}
+	var names := {}                                    # the name of a clip -> its move
+	for move: String in moves:
+		for view: String in VIEWS[job.view]:
+			var clip: String = move if view == "" else move + "_" + view
+			if names.has(clip) and names[clip] != move:
+				return "the moves \"%s\" and \"%s\" would both be called \"%s\" in this view. Make them in two calls with different names" % [names[clip], move, clip]
+			names[clip] = move
 	for move: String in moves:
 		if still:
 			clips[move] = {"loop": 1}
 			speeds[move] = 1.0
 			continue
 		var n: int = job.frames
-		var loops: bool = body.player.get_animation(move).loop_mode != Animation.LOOP_NONE or LOOPS.any(func(w: String) -> bool: return move.to_lower().contains(w))
+		var loops := body.player.get_animation(move).loop_mode != Animation.LOOP_NONE or _goes_round(move)
 		clips[move] = {"loop": n} if loops else {"active": range(n).map(func(i: int) -> float: return float(i) / maxi(n - 1, 1))}
 		speeds[move] = clampf(n / body.player.get_animation(move).length, 1.0, 60.0)
 	var painted: bool = job.look == "painted"
 	var j := SprBake.DEFAULTS.merged({"clips": clips, "height_px": int(job.height), "body_m": TALL_M, "views": VIEWS[job.view], "width": 1024,
 		"steps": 4 if job.height >= 80 else 3, "speck": 20 if job.height >= 80 else SprInk.SPECK, "colours": 24 if job.height >= 80 else 16}, true)
-	_dress(scene, painted, job.bright / 100.0, size, TALL_M / float(job.height))
+	_dress(scene, painted, job.bright / 100.0, size, TALL_M / float(job.height) * job.line)
 	var raws := await SprBake.shoot(self, body, body.pose, j)
 	if raws.any(func(r: SprInk.Raw) -> bool: return r.size == Vector2i.ONE):
 		return "in some pictures nobody can be seen"
-	var made := _paint(raws, j) if painted else SprBake.finish(raws, SprInk.plan(raws, PackedColorArray(), j.colours, j.steps, j.cast, j.speck), j)
+	var plan := null if painted else SprInk.plan(raws, PackedColorArray(), j.colours, j.steps, j.cast, j.speck)
+	var made := _paint(raws, j) if painted else SprBake.finish(raws, plan, j)
 	var image: Image = made.image
+	for width: int in [2048, MOST_PX]:                 # higher than a phone can show: the same pictures side by side in a wider one
+		if not painted and image.get_height() > MOST_PX:
+			j.width = width
+			made = SprBake.finish(raws, plan, j)
+			image = made.image
 	if maxi(image.get_width(), image.get_height()) > MOST_PX:
 		return "the sheet would be %d x %d px, more than a phone can show (%d). Take fewer moves or frames, or a smaller height" % [image.get_width(), image.get_height(), MOST_PX]
 	if SprBake.save(made, job.out) != OK:
 		return "%s can not be written" % job.out
-	var feet := _frames(made.json.clips, speeds, job)
-	_preview(image, made.json.clips).save_png(job.preview)
-	var names: Array = made.json.clips.keys()
-	print("SPRITES ", JSON.stringify({"pictures": raws.size(), "width": image.get_width(), "height": image.get_height(), "moves": names, "feet": feet}))
+	var feet := _frames(made.json.clips, names, speeds, job)
+	var rows := _rows(made.json.clips, moves, VIEWS[job.view].keys())
+	_preview(image, made.json.clips, rows).save_png(job.preview)
+	print("SPRITES ", JSON.stringify({"pictures": raws.size(), "width": image.get_width(), "height": image.get_height(), "moves": made.json.clips.keys(), "shown": rows, "dark": _light(image) < DARK, "still": still, "feet": feet}))
 	return ""
+
+
+## Whole words of its name: "stand_up", "flying_kick" and "Run_Stop" are done once.
+static func _goes_round(move: String) -> bool:
+	var words := RegEx.create_from_string("[A-Z]?[a-z]+|[A-Z]+").search_all(move).map(func(m: RegExMatch) -> String: return m.get_string().to_lower())
+	return words.any(func(w: String) -> bool: return w in LOOPS) and not words.any(func(w: String) -> bool: return w in ONCE)
+
+
+## What the preview shows: one move from every side first, then the other moves, and never more than fit.
+func _rows(clips: Dictionary, moves: Array, views: Array) -> Array:
+	var first: String = "walk" if "walk" in moves else ("run" if "run" in moves else moves[0])
+	var rows: Array = views.map(func(v: String) -> String: return first if v == "" else first + "_" + v)
+	for clip: String in clips:
+		if not clip in rows and rows.size() < PREVIEW_ROWS:
+			rows.append(clip)
+	return rows
+
+
+## How light what is drawn is, 0 to 1.
+func _light(image: Image) -> float:
+	var sum := 0.0
+	var n := 0
+	for y in range(0, image.get_height(), 3):
+		for x in range(0, image.get_width(), 3):
+			var c := image.get_pixel(x, y)
+			if c.a > 0.5:
+				sum += c.get_luminance()
+				n += 1
+	return sum / maxi(n, 1)
 
 
 ## Everything that is drawn, as the bones hold it now.
@@ -150,7 +198,7 @@ func _dress(scene: Node, painted: bool, bright: float, size: float, dot_m: float
 	for m: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		var around := ShaderMaterial.new()
 		around.shader = line
-		around.set_shader_parameter("wide", dot_m * 1.5 / maxf(size * m.transform.basis.get_scale().y, 0.0001))
+		around.set_shader_parameter("wide", dot_m * 1.5)
 		for i in m.mesh.get_surface_count():
 			var was := m.get_active_material(i) as BaseMaterial3D
 			var now := ShaderMaterial.new()
@@ -162,7 +210,7 @@ func _dress(scene: Node, painted: bool, bright: float, size: float, dot_m: float
 				now.set_shader_parameter("holes", was.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED)
 				if was.albedo_texture != null:
 					now.set_shader_parameter("skin", was.albedo_texture)
-			if painted:
+			if painted and dot_m > 0.0:
 				now.next_pass = around
 			m.set_surface_override_material(i, now)
 
@@ -194,7 +242,7 @@ func _paint(raws: Array[SprInk.Raw], j: Dictionary) -> Dictionary:
 
 ## SpriteFrames, written as text: the picture lies in the game, not here. Every frame gets the same canvas with the feet in the middle of its width.
 ## Gives how far an AnimatedSprite2D is to be moved so that its position is the feet: offset.y.
-func _frames(clips: Dictionary, speeds: Dictionary, job: Dictionary) -> float:
+func _frames(clips: Dictionary, names: Dictionary, speeds: Dictionary, job: Dictionary) -> float:
 	var half := 0
 	var above := 0
 	var below := 0
@@ -209,10 +257,6 @@ func _frames(clips: Dictionary, speeds: Dictionary, job: Dictionary) -> float:
 	var moves: Array[String] = []
 	var n := 0
 	for clip: String in clips:
-		var own := ""                                  # the move without the name of the view
-		for move: String in speeds:
-			if (clip == move or clip.begins_with(move + "_")) and move.length() > own.length():
-				own = move
 		for phase: String in clips[clip]:
 			var frames: Array[String] = []
 			for f: Array in clips[clip][phase]:
@@ -220,17 +264,17 @@ func _frames(clips: Dictionary, speeds: Dictionary, job: Dictionary) -> float:
 				parts.append("[sub_resource type=\"AtlasTexture\" id=\"f%d\"]\natlas = ExtResource(\"1\")\nregion = Rect2(%d, %d, %d, %d)\nmargin = Rect2(%d, %d, %d, %d)\n" % [
 					n, f[0], f[1], f[2], f[3], half - f[4], above - f[5], half * 2 - f[2], above + below - f[3]])
 				frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"f%d\")\n}" % n)
-			moves.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %.2f\n}" % [", ".join(frames), phase == "loop", clip.c_escape(), speeds[own]])
-	var text := "[gd_resource type=\"SpriteFrames\" format=3]\n\n[ext_resource type=\"Texture2D\" path=\"%s.png\" id=\"1\"]\n\n%s\n[resource]\nanimations = [%s]\n" % [job.res, "\n".join(parts), ", ".join(moves)]
+			moves.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %.2f\n}" % [", ".join(frames), phase == "loop", clip.c_escape(), speeds[names[clip]]])
+	var text := "[gd_resource type=\"SpriteFrames\" format=3]\n\n[ext_resource type=\"Texture2D\" path=\"%s.png\" id=\"1\"]\n\n%s\n[resource]\nanimations = [%s]\nmetadata/feet = %.1f\n" % [job.res, "\n".join(parts), ", ".join(moves), (above + below) / 2.0 - above]
 	FileAccess.open(job.out + ".tres", FileAccess.WRITE).store_string(text)
 	return (above + below) / 2.0 - above
 
 
 ## A row for each move, feet on one line, before a plain ground.
-func _preview(image: Image, clips: Dictionary) -> Image:
+func _preview(image: Image, clips: Dictionary, rows: Array) -> Image:
 	var cell := Vector2i.ONE
 	var up := 0
-	var rows: Array = clips.keys().slice(0, PREVIEW_ROWS)
+	var down := 2
 	var most := 1
 	for clip: String in rows:
 		var list: Array = clips[clip].values()[0]
@@ -238,7 +282,7 @@ func _preview(image: Image, clips: Dictionary) -> Image:
 		for f: Array in list:
 			cell = cell.max(Vector2i(maxi(f[4], f[2] - f[4]) * 2 + 4, 0))
 			up = maxi(up, f[5])
-	var down := 6
+			down = maxi(down, f[3] - f[5])
 	cell.y = up + down + 4
 	var out := Image.create_empty(cell.x * most, cell.y * rows.size(), false, Image.FORMAT_RGBA8)
 	out.fill(PREVIEW_BACK)

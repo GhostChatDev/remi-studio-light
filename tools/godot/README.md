@@ -15,7 +15,7 @@ Without this repository, for any game in any folder. It needs Node 18, nothing e
 ```
 curl -fsSL https://remi.ghostchat.tech/connect.js | node - claude-code        Mac, Linux
 irm https://remi.ghostchat.tech/connect.js | node - claude-code               Windows, PowerShell
-node tools/connect.js claude-code                                              from a clone
+node tools/connect.js claude-code                                              from a clone of the full studio
 ```
 
 Instead of `claude-code`: `claude-desktop`, `cursor`, `codex`, `gemini`, `vscode`, `windsurf`, or several at once. `look` changes nothing and says whether there is a newer studio, `update` brings it, `off <app>` takes the entry out, `show <app>` prints it. `tools/connect.test.mjs` does all of it in an empty home. Not `npx` from GitHub: npm 12 fetches nothing from git unless it is told to.

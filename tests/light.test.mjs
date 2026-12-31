@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const HERE = fileURLToPath(new URL('..', import.meta.url));
-const KINDS = ['blank', 'side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz', 'adventure', 'sneak-shoot', 'town'];
+const KINDS = ['blank', 'platform', 'side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz', 'adventure', 'sneak-shoot', 'town'];
 const work = mkdtempSync(join(tmpdir(), 'remi-light-test-'));
 const studio = join(work, 'the refs', 'studio');        // a space in the way, as on many a computer
 const run = promisify(execFile);
@@ -85,7 +85,10 @@ const PLANS = readFileSync(join(HERE, 'light', '2D-GAMES.md'), 'utf8').split(/^(
 const heads = (file) => [...readFileSync(join(HERE, file), 'utf8').matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => `${m[1]}. ${m[2]}`);
 
 test('every kind of 2D game has a plan, and all of it is true', async () => {
-  assert.deepEqual(heads('light/2D-GAMES.md'), heads('02-GENRES.md'));
+  const own = heads('light/2D-GAMES.md');
+  assert.deepEqual(own.slice(0, 33), heads('02-GENRES.md'));
+  assert.deepEqual(own.map((h) => parseInt(h)), own.map((_, i) => i + 1));
+  assert.ok(own.length >= 44, `${own.length} plans`);
   const chapters = Object.fromEntries(readdirSync(HERE).filter((f) => /^\d\d-.*\.md$/.test(f)).map((f) => [f.slice(0, 2), readFileSync(join(HERE, f), 'utf8')]));
   const kits = readdirSync(join(HERE, 'proof', 'arcade', 'kit'));
   const { TOOLS } = await import('../light/tools.mjs');
@@ -94,8 +97,12 @@ test('every kind of 2D game has a plan, and all of it is true', async () => {
     const name = plan.split('\n', 1)[0];
     for (const part of ['Also called:', '**In one line:**', '**Start from:**', '**Already built:**', '**First version:**', '**Numbers:**', '**Pictures:**', '**Build order:**', '**Traps:**', '**Ready prompt:**', '**Read more:**']) assert.ok(plan.includes(part), `${name} has no ${part}`);
     assert.ok(plan.length < 4200, `${name}: ${plan.length} letters`);
-    for (const [, kind] of plan.matchAll(/start_game`? kind `?([\w-]+)/g)) assert.ok(['blank', 'side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz'].includes(kind), `${name}: ${kind} is no 2D start`);
+    for (const [, kind] of plan.matchAll(/start_game`? kind `?([\w-]+)/g)) assert.ok(['blank', 'platform', 'side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz'].includes(kind), `${name}: ${kind} is no 2D start`);
     for (const [, kit] of plan.matchAll(/\bkit[ /]`?([a-z]+)`/g)) assert.ok(kits.includes(kit), `${name}: there is no kit ${kit}`);
+    const prompt = /```\n(.*?)\n```/s.exec(plan)[1];
+    for (const word of ['<studio>/studio.mjs', 'start_game', 'sprites', 'check_game', 'look', '{NAME}', '{HERO}', '{WORLD}', 'stays 2D']) assert.ok(prompt.includes(word), `${name}: its prompt says nothing of ${word}`);
+    assert.ok(!/2D only|project\.godot|"file":"(?!bodies\/)/.test(plan), name);
+    for (const [, json] of plan.matchAll(/start_game '(\{.*?\})'/g)) for (const kit of JSON.parse(json).kits ?? []) assert.ok(kits.includes(kit), `${name}: there is no kit ${kit}`);
     const commands = [...plan.matchAll(/sprites '(\{.*?\})'/g)];
     assert.ok(commands.length, `${name} has no command for its pictures`);
     for (const [, json] of commands) {
@@ -122,12 +129,23 @@ test('the plans name no game of other people', () => {
 test('a plan is found by the words people use', async () => {
   const list = await door(work, ['game_plan']);
   assert.equal((list.text.match(/^\d+\. /gm) ?? []).length, PLANS.length);
-  for (const [said, head] of [['tower defense', '12.'], ['a farming game', '13.'], ['bullet heaven', '17.'], ['card game', '14.'], ['match 3', '23.'], ['33', '33.'], ['fighting game', '15.'], ['racing', '8.'], ['stealth', '19.']]) {
+  // As people ask, also children and with typing errors.
+  const asked = { 1: ['a jumping game', 'jump and run', 'platfromer'], 3: ['rougelike'], 6: ['spaceship game', 'bullethell'], 7: ['autorunner', 'vertical jumper'], 8: ['racing', 'car game'], 10: ['scary game', 'make me a game where you run away from a monster'],
+    12: ['tower defense', 'towerdefence', 'defend my castle'], 13: ['a farming game', 'fishing'], 14: ['card game'], 15: ['fighting game', 'figthing game'], 17: ['bullet heaven'], 18: ['a shooting game from above'], 19: ['stealth'], 21: ['rpg'],
+    23: ['match 3', 'bubble shooter'], 24: ['build a city'], 26: ['soccer'], 27: ['co op', 'game for two players'], 33: ['33', 'bomb game'], 34: ['snake', 'brick breaker'], 35: ['idle game'], 36: ['chess', 'solitaire'], 37: ['quiz'], 38: ['escape room', 'point and click adventure'],
+    39: ['building game'], 40: ['cooking game'], 41: ['rts'], 42: ['mini golf', 'pinball'], 43: ['virtual pet'], 44: ['hack and slash'] };
+  const { findPlans } = await import('../light/tools.mjs');
+  for (const [number, ways] of Object.entries(asked)) for (const way of ways) assert.equal(findPlans(way)[0]?.p.number, number, way);
+  for (const [said, head] of [['tower defense', '12.'], ['33', '33.'], ['quiz', '37.']]) {
     const got = await door(work, ['game_plan', JSON.stringify({ kind: said })]);
     assert.equal(got.ok, true, got.text);
     assert.ok(got.text.startsWith(`## ${head}`), `"${said}" gives ${got.text.split('\n', 1)[0]}`);
     assert.equal(got.all_in, undefined, `"${said}" is cut`);
+    assert.doesNotMatch(got.text, /<studio>/);
+    assert.match(got.text, /"[^"]*the refs\/studio\/studio\.mjs" start_game/, 'a path with a space stands in quotes');
   }
+  const several = await door(work, ['game_plan', '{"kind":"explore a castle"}']);
+  assert.equal(several.ok, true);
   assert.equal((await door(work, ['game_plan', '{"kind":"zzzz"}'])).ok, false);
 });
 
@@ -174,6 +192,49 @@ func _init() -> void:
     const read = inGame('barrel');
     assert.deepEqual([[...read.moves].sort(), read.canvases, read.empty], [['still_down_right', 'still_up_right'], 1, 0]);
   });
+  test('a game wears its own pictures: nothing of it is painted over without a word', async () => {
+    writeFileSync(join(game, 'art', 'mine.png'), 'mine');
+    const given = { file: join(studio, 'starters', 'adventure', 'art', 'barrel.glb'), name: 'mine', height: 32 };
+    const got = await door(game, ['sprites', JSON.stringify(given)]);
+    assert.equal(got.ok, false);
+    assert.match(got.text, /replace=true/);
+    assert.equal(readFileSync(join(game, 'art', 'mine.png'), 'utf8'), 'mine');
+    assert.equal((await door(game, ['sprites', JSON.stringify({ ...given, replace: true })])).ok, true);
+    assert.equal((await door(game, ['sprites', JSON.stringify(given)])).ok, true, 'its own pictures it makes anew');
+  });
+  test('what goes round goes round, what is done once is done once', () => {
+    writeFileSync(join(game, 'words.gd'), `extends SceneTree
+func _init() -> void:
+	var maker: GDScript = load(OS.get_cmdline_user_args()[0])
+	var said := {}
+	for move: String in ["idle", "Run", "walk_fast", "wind", "Armature|Run", "stand_up", "flying_kick", "Run_Stop", "strike", "runAttack", "land"]:
+		said[move] = maker._goes_round(move)
+	print("READ ", JSON.stringify(said))
+	quit()
+`);
+    const room = join(process.env.STUDIO_CACHE || join(tmpdir(), `godot-studio-${process.getuid?.() ?? 0}`), 'light-sprites');
+    const kit = join(room, readdirSync(room).find((d) => existsSync(join(room, d, 'ready'))));
+    const r = spawnSync(process.env.GODOT || 'godot', ['--headless', '--path', kit, '-s', join(game, 'words.gd'), '--', join(studio, 'light', 'sprites.gd')], { encoding: 'utf8' });
+    const said = JSON.parse(/^READ (.*)$/m.exec(r.stdout)?.[1] ?? assert.fail(r.stdout + r.stderr));
+    assert.deepEqual(Object.keys(said).filter((m) => said[m]).sort(), ['Armature|Run', 'Run', 'idle', 'walk_fast', 'wind']);
+  });
+  for (const [kind, view] of [['blank', 'above'], ['platform', 'side']]) {
+    test(`${kind}: pictures of the name hero are worn at once, and the tests stay green`, async () => {
+      const own = join(work, `worn ${kind}`);
+      mkdirSync(own);
+      assert.equal((await door(own, ['start_game', JSON.stringify({ kind })])).ok, true);
+      const got = await door(own, ['sprites', JSON.stringify({ file: body, name: 'hero', view, height: 34, frames: 4, moves: ['idle', 'run', 'jump'] })]);
+      assert.equal(got.ok, true, got.text);
+      const checked = await door(own, ['check_game', '{"words":"tests/"}']);
+      assert.equal(checked.ok, true, bad(checked));
+      const looked = await door(own, ['look']);
+      assert.equal(looked.ok, true, looked.text);
+      if (process.env.PICTURES) copyFileSync(looked.pictures[0], join(process.env.PICTURES, `worn-${kind}.png`));
+      const none = await door(own, ['play_test']);
+      assert.equal(none.ok, false);
+      assert.match(none.text, /write one yourself/);
+    });
+  }
   test('what can not be made is said in plain words', async () => {
     for (const [given, says] of [[{ file: 'none.glb', name: 'x' }, /no 3D file/], [{ file: body, name: 'My Hero' }, /small letters/], [{ file: body, name: 'x', moves: ['fly_away'] }, /no move "fly_away".*idle/s]]) {
       const got = await door(game, ['sprites', JSON.stringify(given)]);
@@ -217,6 +278,18 @@ test('odd input is refused at once', async () => {
   const before = Date.now();
   await door(work, ['handbook', `@${long}`]);
   assert.ok(Date.now() - before < 15_000, `${Date.now() - before} ms`);
+});
+
+test('the front page of the studio names its newest tools', () => {
+  const page = readFileSync(join(HERE, 'AGENTS.md'), 'utf8'), head = readFileSync(join(HERE, 'light', 'AGENTS.head.md'), 'utf8');
+  assert.ok(page.startsWith(head.trimEnd()), 'AGENTS.md is older than light/AGENTS.head.md: node tools/make_light.mjs --from <full studio>');
+  for (const word of ['game_plan', 'sprites']) assert.ok(page.includes(word), word);
+});
+
+test('what is red stands first in a long answer', async () => {
+  const { short } = await import('../light/tools.mjs');
+  const long = [...Array.from({ length: 200 }, (_, i) => `ok    a test with a long name ${i}`), 'RED   tests/test_mine.gd (3 checks)', '       FAIL: the door stays shut', ...Array.from({ length: 200 }, (_, i) => `ok    another long test ${i}`), 'CHECK: FAIL, 1 red'].join('\n');
+  assert.match(short({ text: long }).text, /^RED   tests\/test_mine\.gd.*\n.*the door stays shut/);
 });
 
 test('answers name only the tools that are here', async () => {

@@ -9,6 +9,7 @@ const KEYS: Dictionary = {                 # action -> keys, buttons of a contro
 	"down": [[KEY_DOWN, KEY_S], [JOY_BUTTON_DPAD_DOWN]],
 	"act": [[KEY_ENTER, KEY_SPACE], [JOY_BUTTON_A, JOY_BUTTON_START]],
 }
+const PICTURES: String = "res://art/hero.tres"      # made by the studio's tool sprites, name=hero, view=above: as soon as it is there he wears it
 const WAYS: Dictionary = {"left": Vector2i.LEFT, "right": Vector2i.RIGHT, "up": Vector2i.UP, "down": Vector2i.DOWN}
 
 var game: GameRules
@@ -16,6 +17,7 @@ var playing: bool = false
 var number: int = 1                        # of the board; the next game has the next one
 var _shown: Vector2                        # where the hero is drawn, in cells: it glides after the rules
 var _wait: float = 0.0
+var hero: AnimatedSprite2D = null
 var _down: Array = []                     # the ways that are held
 var _last: String = ""
 var _walk: Array[Vector2i] = []            # cells still to go after a tap
@@ -34,6 +36,12 @@ func _ready() -> void:
 			var pushed := InputEventJoypadButton.new()
 			pushed.button_index = button
 			InputMap.action_add_event(action, pushed)
+	if ResourceLoader.exists(PICTURES):
+		hero = AnimatedSprite2D.new()
+		hero.sprite_frames = load(PICTURES)
+		hero.offset.y = hero.sprite_frames.get_meta("feet", 0.0)
+		hero.z_index = 1
+		add_child(hero)
 	_new()
 
 
@@ -69,6 +77,8 @@ func _physics_process(delta: float) -> void:
 
 func _go(way: Vector2i) -> void:
 	_wait = GameData.REPEAT_S
+	if WAYS.find_key(way) != null:
+		_last = WAYS.find_key(way)
 	if not game.step(way):
 		_walk.clear()
 	if game.over():
@@ -77,7 +87,23 @@ func _go(way: Vector2i) -> void:
 
 func _process(delta: float) -> void:
 	_shown = _shown.lerp(Vector2(game.hero), 1.0 - exp(-GameData.GLIDE * delta))
+	if hero != null:
+		_wear()
 	queue_redraw()
+
+
+## Walking or standing, to the side he goes; left is right in the mirror.
+func _wear() -> void:
+	var side: String = {"up": "up", "left": "right", "right": "right"}.get(_last, "down")
+	var goes := _shown.distance_to(Vector2(game.hero)) > 0.05
+	for move: String in (["walk", "run"] if goes else ["idle", "stand"]) + ["idle", "walk", "still"]:
+		if hero.sprite_frames.has_animation(move + "_" + side):
+			if hero.animation != move + "_" + side:
+				hero.play(move + "_" + side)
+			break
+	hero.flip_h = _last == "left"
+	hero.visible = playing
+	hero.position = corner() + (_shown + Vector2(0.5, 0.82)) * cell_px()
 
 
 func _unhandled_input(event: InputEvent) -> void:          # a finger counts as the mouse, too
@@ -120,10 +146,11 @@ func _draw() -> void:
 		var at := from + (Vector2(cell) + Vector2(0.5, 0.5)) * px
 		draw_circle(at, px * 0.42, Color(GameData.LIGHT, 0.18))
 		draw_circle(at, px * 0.17, GameData.LIGHT)
-	var feet := from + (_shown + Vector2(0.5, 0.82)) * px      # an AnimatedSprite2D of your hero goes here (tool sprites)
+	var feet := from + (_shown + Vector2(0.5, 0.82)) * px
 	draw_circle(feet, px * 0.2, Color(0, 0, 0, 0.3))
-	draw_circle(feet - Vector2(0, px * 0.22), px * 0.24, GameData.HERO)
-	draw_circle(feet - Vector2(0, px * 0.52), px * 0.19, GameData.HERO)
+	if hero == null:
+		draw_circle(feet - Vector2(0, px * 0.22), px * 0.24, GameData.HERO)
+		draw_circle(feet - Vector2(0, px * 0.52), px * 0.19, GameData.HERO)
 	_line("%d lights to find      %d steps until dusk" % [game.lights.size(), game.steps_left], from.y - 18.0, 22)
 	if not playing:
 		draw_rect(Rect2(0, view.y * 0.32, view.x, view.y * 0.36), Color(GameData.NIGHT, 0.88))

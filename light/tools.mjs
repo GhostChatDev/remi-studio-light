@@ -19,7 +19,7 @@ const SPRITES = join(HOME, 'light', 'sprites.gd');
 const PLANS = join(HOME, 'light', '2D-GAMES.md');
 const HUES = { red: 0, orange: 0.07, yellow: 0.14, green: 0.33, teal: 0.48, blue: 0.62, purple: 0.77, pink: 0.91 };
 const BIG = 1_000_000;                       // bytes a picture may have (Ghost Code looks at nothing bigger)
-const COMMIT = 'Made files stay only after they are committed: in Ghost Code commit_made_files, else git add -A && git commit.';
+const COMMIT = 'Made files stay only after they are committed: in Ghost Code commit_made_files, else git add -A && git commit (in a folder without git: git init first).';
 const PROJECT = { type: 'string', says: 'the folder of the game; the one you stand in if not said' };
 process.env.PYTHONDONTWRITEBYTECODE = '1';   // nothing is ever written beside the studio's own files
 
@@ -81,7 +81,8 @@ function sign(folder) {
   const page = join(folder, 'AGENTS.md');
   if (!existsSync(page)) return;
   const door = `node ${quoted(relative(folder, join(HOME, 'studio.mjs')).replaceAll('\\', '/'))}`;
-  const block = `Studio (run here): \`${door}\` lists its tools; then \`${door} check_game\`, \`look\`, \`play_test\`, \`handbook '{"words":"jump"}'\`. Commit made files.`;
+  const plays = existsSync(join(folder, 'tests', 'bot.gd')) && kindOf(folder) !== 'platform';
+  const block = `Studio (run here): \`${door}\` lists its tools; then \`${door} check_game\`, \`look\`, ${plays ? '\`play_test\`, ' : '\`sprites\`, '}\`handbook '{"words":"jump"}'\`. Commit made files.`;
   const [title, ...rest] = readFileSync(page, 'utf8').split('\n');
   let text = [title, '', block, ...rest].join('\n');
   if (text.length > 3000) text = text.replace(/\n## Next jobs[\s\S]*?(?=\n## |$)/, '\n## Next jobs\nRead only what the job needs: tool `handbook`.\n');
@@ -113,7 +114,7 @@ async function checkGame(ctx, { words }) {
 
 /** A few presses that start the game and move in it: most kinds start with jump; some have other keys. */
 const PLAY = ['tap jump at 10', 'hold right at 40 for 90', 'tap jump at 100'];
-const OTHER = { blank: ['tap enter at 10', 'hold right at 30 for 40', 'hold down at 80 for 30', 'hold right at 115 for 40'], town: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], adventure: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], 'sneak-shoot': ['tap enter at 10', 'hold up at 30 for 60', 'hold right at 90 for 60'] };
+const OTHER = { platform: ['tap jump at 10', 'hold right at 30 for 125', 'hold jump at 72 for 24', 'hold jump at 118 for 24'], blank: ['tap enter at 10', 'hold right at 30 for 40', 'hold down at 80 for 30', 'hold right at 115 for 40'], town: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], adventure: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], 'sneak-shoot': ['tap enter at 10', 'hold up at 30 for 60', 'hold right at 90 for 60'] };
 function playOf(project) {
   try { return OTHER[JSON.parse(readFileSync(join(project, 'studio.json'), 'utf8')).kind] ?? PLAY; } catch { return PLAY; }
 }
@@ -156,7 +157,9 @@ async function film(ctx, { move }) {
 async function playTest(ctx, { times = 20, skill }) {
   needGodot();
   outside(ctx.project);
-  return theirs(ctx, 'test', 'playtest', { times, ...(skill ? { skill } : {}) });
+  if (!existsSync(join(ctx.project, 'tests', 'bot.gd')) || !existsSync(join(ctx.project, 'kit', 'action', 'act_input.gd')) || kindOf(ctx.project) === 'platform') throw new Refusal('play_test needs the test player that comes with side-action, castle, duel, endless-run, run-shoot and jazz. In this game write one yourself: a test in tests/ that plays the rules many times and counts who wins (handbook what="41 §3"), then check_game.');
+  const got = await theirs(ctx, 'test', 'playtest', { times, ...(skill ? { skill } : {}) });
+  return /TOO EASY/.test(got.text) ? { ...got, text: `${got.text}\nA start is easy on purpose. In your game make it harder in game/data.gd until a usual player loses now and then.` } : got;
 }
 
 const kindOf = (project) => { try { return JSON.parse(readFileSync(join(project, 'studio.json'), 'utf8')).kind; } catch { return ''; } };
@@ -217,12 +220,19 @@ async function pictureRoom(ctx) {
 }
 
 /** 3D is the helper, the game stays 2D: a body with bones becomes flat pictures of one light, one size and one line, from every side the game needs. */
-async function sprites(ctx, { file, name, look: style = 'pixel', view = 'side', height = style === 'painted' ? 200 : 64, frames = 8, moves = [], turn = 0, bright = 100 }) {
+async function sprites(ctx, { file, name, look: style = 'pixel', view = 'side', height = style === 'painted' ? 200 : 64, frames = 8, moves = [], turn, bright, line = 1, replace = false }) {
   needGodot();
   const project = outside(ctx.project);
   const body = resolve(ctx.cwd, file);
-  if (!['.glb', '.gltf'].includes(extname(body).toLowerCase()) || !existsSync(body)) throw new Refusal(`${file} is no 3D file (.glb, .gltf) that is there. No 3D body yet? python3 ${quoted(join(HOME, 'tools/painted/frog.py'))} hero.glb makes one from numbers with eight moves (needs numpy and Pillow); how to make your own from it: handbook what="43 §9".`, 2);
+  if (!['.glb', '.gltf'].includes(extname(body).toLowerCase()) || !existsSync(body)) throw new Refusal(`${file} is no 3D file (.glb, .gltf) that is there. No 3D body yet? python3 -B ${quoted(join(HOME, 'tools/painted/frog.py'))} bodies/hero.glb makes one from numbers with eight moves (needs numpy and Pillow); how to make your own from it: handbook what="43 §9".`, 2);
   if (!/^[a-z][a-z0-9_]*$/.test(name)) throw new Refusal('name= is small letters, numbers and _: hero, foe_bat.', 2);
+  const taken = ['.png', '.json', '.tres'].filter((e) => existsSync(join(project, 'art', name + e)));
+  if (taken.length && !taken.includes('.tres') && !replace) throw new Refusal(`art/${name}${taken[0]} is there already and was not made by this tool: the game may need it as it is. Take another name (${name}_new), or say replace=true.`);
+  // Two of the studio's own games hold their bodies in another way: one looks along +X, the other away from us and is darker.
+  const own = relative(HOME, body).replaceAll('\\', '/');
+  turn ??= /^starters\/adventure\/art\/(hero|foe)\.glb$/.test(own) ? -90 : own === 'starters/sneak-shoot/art/ranger.glb' ? 180 : 0;
+  bright ??= own.startsWith('starters/sneak-shoot/') ? 160 : 100;
+  if (dirname(body) === join(resolve(project), 'bodies') && !existsSync(join(project, 'bodies', '.gdignore'))) writeFileSync(join(project, 'bodies', '.gdignore'), '');    // the game needs only the pictures
   if (!canDraw()) return { text: `${NO_SCREEN}\nPictures of a 3D body can not be taken here.`, red: true };
   return alone(ctx, project, async () => {
     const room = await pictureRoom(ctx);
@@ -230,44 +240,83 @@ async function sprites(ctx, { file, name, look: style = 'pixel', view = 'side', 
     const began = `${process.pid}-${Date.now().toString(36)}`;
     const preview = join(cache('light-pictures'), `sprites-${began}.png`), job = join(cache('light-pictures'), `sprites-${began}.json`);
     mkdirSync(dirname(out), { recursive: true });
-    writeFileSync(job, JSON.stringify({ file: body, out, res: `res://art/${name}`, preview, look: style, view, height, frames, moves, turn, bright }));
+    writeFileSync(job, JSON.stringify({ file: body, out, res: `res://art/${name}`, preview, look: style, view, height, frames, moves: [...new Set(moves)], turn, bright, line }));
     const said = await ctx.godot(['-s', SPRITES, '--', job], { project: room, screen: true, limit: 600_000 });
     const made = /^SPRITES (.*)$/m.exec(said.text), wrong = /^WRONG (.*)$/m.exec(said.text);
     if (!made) throw new Refusal(wrong ? `No pictures: ${wrong[1]}.` : `The pictures could not be made.\n${said.text.trim().split('\n').slice(-5).join('\n')}`);
-    const { pictures, width, height: tall, moves: names, feet } = JSON.parse(made[1]);
+    const { pictures, width, height: tall, moves: names, shown, dark, still, feet } = JSON.parse(made[1]);
     await ctx.godot(['--import'], { project, limit: 300_000 });
     const some = names.length > 24 ? `${names.slice(0, 24).join(', ')} and ${names.length - 24} more` : names.join(', ');
     return { text: [`${pictures} pictures of ${body} are in art/${name}.png (${width} x ${tall} px). Moves: ${some}.`,
       `Any 2D game: an AnimatedSprite2D with sprite_frames = art/${name}.tres and offset = Vector2(0, ${feet}); then its position is the feet. ${style === 'pixel' ? 'Pixels stay sharp with texture_filter = 1 (nearest).' : 'Painted pictures want texture_filter = 2 (linear).'}`,
-      `A game with kit/sprite: SprSheet.open("res://art/${name}").`,
-      ...(names[0].startsWith('still') ? ['It has no moves, so there is one picture for each side ("still").'] : []),
+      `In code: load("res://art/${name}.tres"), its get_meta("feet") is that offset. On a hero of kit/action: hero.set_skin(sprite), not add_child. With kit/sprite: SprSheet.open("res://art/${name}").`,
+      ...(still ? ['It has no moves, so there is one picture for each side ("still").'] : []),
       ...(view === 'front' ? [] : ['Looking left is the same picture with flip_h = true.']),
-      'LOOK at the picture. Looks the wrong way: turn=180 (or 90). Too dark: bright=160. Then make it again.', COMMIT].join('\n'), pictures: [await small(ctx, preview, 'sprites')] };
+      `LOOK at the picture${shown.length < names.length ? ` (${shown.length} of ${names.length} moves are on it)` : ''}: ${view === 'side' ? 'he must look to the right' : view === 'front' ? 'he must look at us' : view === 'iso' ? 'the first row looks down to the right' : 'the first row looks down, at us'}. If not, make him once with view=front: he shows his back there: turn=180; he looks to the right: turn=-90; to the left: turn=90.${dark ? ' It is very DARK: make it again with bright=160.' : ''}`, COMMIT].join('\n'), pictures: [await small(ctx, preview, 'sprites')] };
   });
 }
 
 /** The plans for all kinds of 2D games: light/2D-GAMES.md, one section each. */
 const plans = () => readFileSync(PLANS, 'utf8').split(/^(?=## \d+\. )/m).slice(1).map((text) => {
   const [, number, title] = /^## (\d+)\. (.+)$/m.exec(text);
-  return { number, title, also: /^Also called: (.+)$/m.exec(text)?.[1] ?? '', text: text.trimEnd().replaceAll('<studio>/studio.mjs', () => quoted(join(HOME, 'studio.mjs'))).replaceAll('<studio>', () => HOME) };
+  const real = text.trimEnd().replace(/<studio>\/([\w./-]*\w)/g, (_, path) => quoted(join(HOME, path))).replaceAll('<studio>', () => quoted(HOME));
+  return { number, title, also: /^Also called: (.+)$/m.exec(text)?.[1] ?? '', line: /^\*\*In one line:\*\* (.+)$/m.exec(text)?.[1] ?? '', text: real };
 });
-const bare = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+const FILLER = new Set('a an the of in on at to for from with and or is it its that this which where you your we i me my our he she they can could want wanna would like make makes making build create new some any all one lots many very really please game games gaem gmae kind type style about have has do does get go goes be are'.split(' '));
+const bare = (text) => text.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+const root = (word) => (word.length > 4 ? word.replace(/(ings?|ers?|ed|es|s)$/, '') : word.replace(/(?<=\w{3})s$/, ''));
+/** One typing error in a word of five letters, two in one of nine: a letter wrong, missing, too many, or two in the wrong order. */
+function near(a, b) {
+  const most = Math.min(a.length, b.length) >= 9 ? 2 : Math.min(a.length, b.length) >= 5 ? 1 : 0;
+  if (a === b) return true;
+  if (!most || a[0] !== b[0] || Math.abs(a.length - b.length) > most) return false;
+  const rows = [Array.from({ length: b.length + 1 }, (_, i) => i)];
+  for (let y = 1; y <= a.length; y++) {
+    rows[y] = [y];
+    for (let x = 1; x <= b.length; x++) {
+      rows[y][x] = Math.min(rows[y - 1][x] + 1, rows[y][x - 1] + 1, rows[y - 1][x - 1] + (a[y - 1] === b[x - 1] ? 0 : 1));
+      if (y > 1 && x > 1 && a[y - 1] === b[x - 2] && a[y - 2] === b[x - 1]) rows[y][x] = Math.min(rows[y][x], rows[y - 2][x - 2] + 1);
+    }
+  }
+  return rows[a.length][b.length] <= most;
+}
+
+/** The plans for what somebody asked for, the best first, with points. 100: it is called just so. */
+export function findPlans(kind, all = plans()) {
+  const asked = bare(kind.slice(0, 200)), tight = asked.replaceAll(' ', '');
+  const words = [...new Set(asked.split(' ').filter((w) => !FILLER.has(w)).map(root))].filter((w) => w.length > 1);
+  const known = all.map((p) => {
+    const called = [p.title, ...p.also.split(',')].map(bare);
+    return { p, called, phrases: called.map((c) => c.split(' ').filter((w) => !FILLER.has(w)).map(root)) };
+  });
+  const rare = (w) => 1 / Math.sqrt(known.filter((k) => k.phrases.some((f) => f.some((x) => near(w, x)))).length || 1);
+  const weight = new Map(words.map((w) => [w, rare(w)]));
+  const total = words.reduce((sum, w) => sum + weight.get(w), 0) || 1;
+  return known.map(({ p, called, phrases }) => {
+    if (asked === p.number || called.includes(asked) || (tight.length > 3 && called.some((c) => c.replaceAll(' ', '') === tight))) return { p, n: 100 };
+    let best = 0;
+    for (const phrase of phrases) {
+      const hit = words.filter((w) => phrase.some((x) => near(w, x)));
+      const left = phrase.filter((x) => !words.some((w) => near(w, x))).length;
+      best = Math.max(best, (hit.reduce((sum, w) => sum + weight.get(w), 0) / total) * (left === 0 ? 1 : 0.8 ** left) * 90);
+    }
+    const joined = tight.length > 5 && called.some((c) => near(tight, c.replaceAll(' ', ''))) ? 85 : 0;
+    const anywhere = words.filter((w) => phrases.some((f) => f.some((x) => near(w, x)))).reduce((sum, w) => sum + weight.get(w), 0) / total;
+    return { p, n: Math.max(best, joined) + anywhere * 9 };
+  }).filter((b) => b.n > 12).sort((a, b) => b.n - a.n);
+}
 
 function gamePlan(ctx, { kind }) {
   const all = plans();
   const names = all.map((p) => `${p.number}. ${p.title}`).join('\n');
   if (!kind) return { text: `Say kind=, by name or number. A plan for each kind of 2D game, ready to build from:\n${names}` };
-  const asked = bare(kind.slice(0, 200)), wanted = asked.split(' ');
-  const points = (p) => {
-    const called = [p.title, ...p.also.split(',')].map(bare);
-    if (asked === p.number || called.includes(asked)) return 100;
-    const known = new Set(called.join(' ').split(' '));
-    return wanted.filter((w) => w.length > 2 && !['game', 'games', 'the', 'and', 'like', 'with'].includes(w) && known.has(w)).length;
-  };
-  const best = all.map((p) => ({ p, n: points(p) })).filter((b) => b.n > 0).sort((a, b) => b.n - a.n);
-  if (!best.length) return { text: `No plan has the words "${kind.slice(0, 80)}". There is:\n${names}`, red: true };
-  const near = best.slice(1).filter((b) => b.n === best[0].n && b.n < 100).map((b) => `${b.p.number}. ${b.p.title}`);
-  return { text: best[0].p.text + (near.length ? `\n\nAlso near: ${near.slice(0, 4).join('; ')}.` : '') };
+  const found = findPlans(kind, all);
+  if (!found.length) return { text: `No plan has the words "${kind.slice(0, 80)}". Take the nearest by its number; if none is near, start_game kind blank is an empty 2D game to begin with. There is:\n${names}`, red: true };
+  const [best, next] = found;
+  const others = found.slice(1, 5).filter((b) => b.n > 30).map((b) => `${b.p.number}. ${b.p.title}`);
+  if (best.n >= 60 && (!next || best.n === 100 || best.n - next.n > 4)) return { text: best.p.text + (others.length ? `\n\nAlso near: ${others.join('; ')}.` : '') };
+  return { text: `Several plans fit "${kind.slice(0, 80)}". Take the one that fits best and ask again with its number:\n${found.slice(0, 5).map((b) => `${b.p.number}. ${b.p.title}: ${b.p.line}`).join('\n')}` };
 }
 
 async function handbook(ctx, { words: asked, what, game, job, from }) {
@@ -288,11 +337,11 @@ function help(ctx, { tool }) {
 const words = (says) => ({ type: 'string', says });
 export const TOOLS = [
   { name: 'start_game', says: 'Makes a small whole game that plays, in an empty folder. Without kind: the kinds there are.', long: true, run: startGame,
-    args: { kind: words('blank (empty, for any kind of game_plan), side-action, castle, duel, endless-run, run-shoot, jazz, adventure (3D), sneak-shoot (3D), town (3D)'), folder: words('empty, or with only README, licence, .gitignore; this one if not said'), title: words('name of the game'), kits: { type: 'array', items: 'string', says: 'more kits than the kind has' } },
+    args: { kind: words('blank (empty, for any kind of game_plan), platform (run and jump, no fight), side-action, castle, duel, endless-run, run-shoot, jazz, adventure (3D), sneak-shoot (3D), town (3D)'), folder: words('empty, or with only README, licence, .gitignore; this one if not said'), title: words('name of the game'), kits: { type: 'array', items: 'string', says: 'more kits than the kind has' } },
     example: { kind: 'side-action', folder: '.', title: 'My Game' } },
   { name: 'check_game', says: 'Imports the game, reads all its code and runs all its tests. After every change.', long: true, run: checkGame, args: { project: PROJECT, words: words('only tests with one of these words in their path') }, example: {} },
   { name: 'look', says: 'Plays the game for a few seconds and gives one picture of it. After every change one can see.', long: true, run: look,
-    args: { project: PROJECT, do: { type: 'array', items: 'string', says: 'what the hands do: "hold right for 60", "tap jump at 20"' }, count: { type: 'integer', says: 'pictures on the sheet, 8', min: 2, max: 16 }, every: { type: 'integer', says: 'steps between two, 20', min: 1, max: 600 } },
+    args: { project: PROJECT, do: { type: 'array', items: 'string', says: 'what the hands do: "hold right at 10 for 60", "tap jump at 20", "click 480 300 at 30", "touch 200 500 at 40", "drag 100 100 to 300 200 for 20"' }, count: { type: 'integer', says: 'pictures on the sheet, 8', min: 2, max: 16 }, every: { type: 'integer', says: 'steps between two, 20', min: 1, max: 600 } },
     example: { do: ['tap jump at 10', 'hold right at 40 for 90'] } },
   { name: 'film', says: 'Films one move step by step and names its faults. For the 2D games, with the kit look; needs a screen.', long: true, run: film,
     args: { project: PROJECT, move: { type: 'array', items: 'string', says: 'names of moves, ["moves"] lists them', required: true } }, example: { move: ['combo'] } },
@@ -306,8 +355,9 @@ export const TOOLS = [
       look: { type: 'string', says: 'pixel (few colours, a line around) or painted (soft, two tones)', one_of: ['pixel', 'painted'] },
       view: { type: 'string', says: 'side; front; above (down, right, up); eight (all directions, five drawn); iso (two drawn)', one_of: ['side', 'front', 'above', 'eight', 'iso'] },
       height: { type: 'integer', says: 'px from feet to head (a still thing: its longest side): pixel 64, painted 200 if not said', min: 16, max: 320 }, frames: { type: 'integer', says: 'pictures of each move, 8', min: 2, max: 24 },
-      moves: { type: 'array', items: 'string', says: 'only these moves; all if not said' }, turn: { type: 'integer', says: 'degrees, if he looks the wrong way', min: -180, max: 180 }, bright: { type: 'integer', says: 'percent, 100; 160 for a 3D file that comes out too dark', min: 40, max: 250 } },
-    example: { file: 'hero.glb', name: 'hero', look: 'pixel', view: 'side', height: 64 } },
+      moves: { type: 'array', items: 'string', says: 'only these moves; all if not said' }, turn: { type: 'integer', says: 'degrees, if he looks the wrong way: 180 when he shows his back in view front, -90 when he looks right there, 90 when left', min: -180, max: 180 }, bright: { type: 'integer', says: 'percent, 100; 160 for a 3D file that comes out too dark', min: 40, max: 250 },
+      line: { type: 'number', says: 'painted: how thick the line around is, 1; 0 for none', min: 0, max: 4 }, replace: { type: 'boolean', says: 'true: over pictures of this name that another tool made' } },
+    example: { file: 'bodies/hero.glb', name: 'hero', look: 'pixel', view: 'side', height: 64 } },
   { name: 'game_plan', says: 'For every kind of 2D game a plan to build from: what to start with, rules, numbers, pictures, a ready prompt. Without kind: the list.', run: gamePlan,
     args: { kind: words('tower defense, farming, shooter ... or its number') }, example: { kind: 'tower defense' } },
   { name: 'handbook', says: 'How to make it well: words= finds, what= reads ("36 §2"), game= or job= says what to read.', run: handbook,
@@ -319,7 +369,7 @@ export const TOOLS = [
 export const list = () => TOOLS.map((t) => `${t.name}: ${t.says}`).join('\n');
 
 /** The studio's own answers name its own tools; here they have the names of this door. */
-const ours = (text) => text.replace(/(tool handbook, )?op read[,;] what=/g, 'handbook what=').replaceAll('the tool studio, op new', 'the tool start_game')
+const ours = (text) => text.replaceAll('Read them with op read; what= takes the list as it stands here.', 'Read them with handbook what=; it takes the list as it stands here.').replace('Say one: scene=game/main.tscn, or set', 'Set').replace(/(tool handbook, )?op read[,;] what=/g, 'handbook what=').replaceAll('the tool studio, op new', 'the tool start_game')
   .replace(/studio op=kit_add kit=(\w+)\. Without it: game op=strip[^.]*\./g, 'add \'{"what":"kit","name":"$1"}\'. Without it: look.').replace(/godot --headless -s tools\/studio\.gd -- check( \w+)?|studio op=check words=\S+/g, 'check_game')
   .replace(/studio op=kit_add kit=(\w+)/g, 'add \'{"what":"kit","name":"$1"}\'');
 
@@ -343,6 +393,8 @@ export async function use(name, given = {}, { cwd = process.cwd(), signal, progr
 /** A long answer goes to a file; what is said stays short. Its end is kept too: there a check says how it went. */
 export function short(answer, max = 4000) {
   if (answer.text.length <= max) return answer;
+  const red = answer.text.split('\n').flatMap((l, i, all) => (/^(RED|CHECK)\b/.test(l) ? [l, ...(l.startsWith('RED') ? all.slice(i + 1, i + 4).filter((m) => /^\s+\S/.test(m)) : [])] : [])).join('\n').slice(0, max * 0.4);    // what is red stands first, wherever it was
+  if (red) { answer = { ...answer, text: `${red}\n\n${answer.text}` }; }
   const file = join(cache('light-answers'), `answer-${process.pid}-${Date.now().toString(36)}.txt`);
   writeFileSync(file, `${answer.text}\n`);
   return { ...answer, text: `${answer.text.slice(0, max * 0.6)}\n[...]\n${answer.text.slice(-max * 0.4)}`, all_in: file };
