@@ -24,4 +24,4 @@ The web page, the design pictures, the example games, the shelf of other people'
 It is made from the full studio: `node tools/make_light.mjs --from <full studio folder>`. `made-from.json` says from which version.
 
 ## Licences
-No licence is chosen yet, as in the full studio. Notices of other people's parts came along as they are: `tools/web/LICENSE.txt` and `COPYRIGHT.txt` (the Godot engine), `starters/sneak-shoot/art/OFL.txt` (a font).
+What you may do with this studio: `LICENSE`, the same as in the full studio. The games you make with it are yours. Notices of other people's parts came along as they are: `tools/web/LICENSE.txt` and `COPYRIGHT.txt` (the Godot engine), `starters/sneak-shoot/art/OFL.txt` (a font).
