@@ -6,7 +6,7 @@
   "wrap": [ "#160e16", "#33222c", "#5a3e44", "#8c6864", "#c4a08c" ],
   "wood": [ "#140b08", "#38200f", "#643e20", "#8e6034", "#c0925a" ],
   "cloth": [ "#26040a", "#6a0c18", "#a81e2a", "#d8383a", "#ff8a78" ],
-  "orange": [ "#5a2018", "#b04a20", "#f0843a", "#ffb866", "#ffe6b0" ],
+  "cream": ["#4a4030", "#8a7f64", "#bdb498", "#d9d2b8", "#fff7e0"], "pale": ["#4a2c14", "#9a6434", "#cf985c", "#e9b97c", "#ffe2b0"], "orange": [ "#5a2018", "#b04a20", "#f0843a", "#ffb866", "#ffe6b0" ],
   "rose": [ "#2e0a18", "#6c2034", "#aa4458", "#dc7c80", "#f8c0b4" ],
   "iron": [ "#0a0d18", "#1c2536", "#38475c", "#647a8e", "#a4b8c4" ],
   "thorn": [ "#1e0818", "#501434", "#942c50", "#d0586c", "#ffc0b8" ],
@@ -104,19 +104,7 @@
     {"ramp": "cloth", "path": "M214 -34 C206 -56 184 -56 172 -72 C174 -52 186 -42 198 -28 Z"},
     {"ramp": "gold", "path": "M208 -36 L238 -40 L244 -8 L212 0 Z"}
   ]},
-  "pencil": {
-   "pace": 44,
-   "name": "Giant Pencil",
-   "kind": "blade",
-   "says": "a pencil as long as a leg",
-   "parts": [
-    {"ramp": "rose", "path": "M-38 -21 L-58 -21 C-76 -18 -76 19 -58 21 L-38 21 Z"},
-    {"ramp": "gold", "path": "M-40 -23 L-10 -23 L-10 23 L-40 23 Z", "line": ["M-30 -23 L-30 23", "M-20 -23 L-20 23"]},
-    {"ramp": "orange", "path": "M-10 -21 L212 -19 L212 19 L-10 21 Z", "line": ["M0 -7 L190 -7", "M0 8 L190 8"]},
-    {"ramp": "wood", "path": "M198 -21 L254 -8 L254 8 L198 21 L206 11 L194 0 L206 -11 Z"},
-    {"ramp": "iron", "path": "M250 -9 L284 0 L250 9 Z"}
-   ]
-  },
+  "pencil": {"pace": 44, "name": "Giant Pencil", "kind": "blade", "says": "Remi's own: longer than he is tall", "parts": [{"ramp": "rose", "path": "M-90 -10 L-100 -10 C-108 -8 -108 8 -100 10 L-90 10 Z"}, {"ramp": "cream", "path": "M-92 -11 L-78 -11 L-78 11 L-92 11 Z", "line": ["M-85 -11 L-85 11"]}, {"ramp": "orange", "path": "M-78 -10.5 L180 -10 L180 10 L-78 10.5 Z", "line": ["M-74 -3 L176 -3"]}, {"ramp": "pale", "path": "M176 -10 L206 -3 L206 3 L176 10 L180 3 L176 -3 Z"}, {"ramp": "iron", "path": "M203 -4 L217 0 L203 4 Z"}]},
   "storm": {
    "pace": 60,
    "name": "Storm Hand",

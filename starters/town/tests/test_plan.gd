@@ -28,6 +28,11 @@ func run() -> void:
 			check(w.steps < 3 or "3" in rows, "a hill was wanted, here is one") if w.steps > 2 else null
 			check(place.letters().size() == w.letters, "%d letters" % w.letters) if w.letters > 0 else null
 		check(good >= 3, "%s: %d of 6 throws can be walked" % [wish, good])
+	for silly: String in ["one house and fifty letters", "1 house", "99999999999999999999 letters", "1000 houses"]:
+		for dice in 3:
+			var town: Dictionary = plan.new().make(hear.read(silly), dice)
+			var letters := GameTown.new(town).letters() if not town.is_empty() else []
+			check(town.is_empty() or letters.size() in range(1, 9) and letters.all(func(h: Dictionary) -> bool: return h.who != "Somebody"), "%s, dice %d: letters to bring, each with a name, and their list fits (%d)" % [silly, dice, letters.size()])
 	_rules(plan)
 
 

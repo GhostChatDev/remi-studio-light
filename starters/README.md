@@ -17,6 +17,7 @@
 | `game/place.gd`, `art/place*` | the lit place behind the walls as data for `kit/stage`, and what is baked from it, a second. `test_rules` wants them to belong together too |
 | `game/tune.txt`, `game/tune.res` | the tune, and what `kit/sound/tools/make_sounds.gd` makes of it |
 | `tests/test_play.gd`, `tests/test_rules.gd` | a bot reaches the goal with the buttons of a player; the rules hold however the numbers change |
+| `tests/yard.gd` | a room for practice: the tests of the hero, his weapons and his blows play in it, so a new `ROOM` never turns them red |
 | `tools/look_stage.gd`, `tools/film.gd` | the place where moves are filmed, with a foe in reach; pictures for whoever can't play |
 
 Blanks in text files: `{{title}}` the name as typed, `{{name}}` the same for inside quotes, `{{id}}` only a-z and 0-9, `{{studio}}` the way from the game to this repo.

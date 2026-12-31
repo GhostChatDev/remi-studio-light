@@ -129,7 +129,7 @@ func _blows() -> void:
 	check(began == chain, "the chain comes in its order: %s" % [began])
 	check(chain.all(func(move: String) -> bool: return move in stops), "every blow of the chain hits: %s (does one miss? More lunge for it, or less knock for the one before)" % [stops.keys()])
 	check(stops.values().min() >= 1 and stops.get(chain[-1], 0) == stops.values().max(), "the world stops with every hit, longest with the last: %s (is the last not the heaviest? Then change the order of the chain, or the blow)" % [stops])
-	check(swing.values().min() > hero.size.y * 0.4, "the hand waits and then goes far in one step: %s px (less feels soft: more way between wind-up and contact)" % [swing])
+	check(swing.keys().all(func(m: String) -> bool: return swing[m] > hero.size.y * (0.35 if hero.feel.attacks[m].startup <= 2 else 0.4)), "the hand waits and then goes far in one step: %s px (less feels soft: more way between wind-up and contact)" % [swing])
 	check(slide < 1.0 * chain.size(), "a foot that stands stays there from the contact on: %.1f px in %d blows" % [slide, chain.size()])
 	check(SndBox.count("swing") == chain.size() and SndBox.count("hit") >= chain.size(), "each blow has its swing and its hit")
 

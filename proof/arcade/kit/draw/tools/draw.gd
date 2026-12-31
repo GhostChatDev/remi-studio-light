@@ -16,6 +16,11 @@ func _init() -> void:
 		printerr("DRAW: body=<%s, or a file> and out=<sheet> or look=<picture>" % ", ".join(names()))
 		quit(1)
 		return
+	var code := load(path) as GDScript
+	if code == null or not code.can_instantiate():        # Godot has said above which line it cannot read; without this it would wait for ever
+		printerr("DRAW: ERROR: %s cannot be read, see the line that Godot names above" % path)
+		quit(1)
+		return
 	var body := DrwBody.open(path)
 	var start := Time.get_ticks_msec()
 	for problem in body.problems():

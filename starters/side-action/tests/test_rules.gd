@@ -17,6 +17,9 @@ func run() -> void:
 	root.add_child(game)
 	await _again()
 	await _picture()
+	_places()
+	TestYard.enter()                       # what follows is asked of the hero and the foe, not of the room
+	await _again()
 	await _legs()
 	await _again()
 	await _short_pictures()
@@ -54,7 +57,7 @@ func _data() -> void:
 ## Everything fills the picture, whatever its size: here the one of the game and a larger one.
 func _picture() -> void:
 	var seen := Rect2(Vector2(room.camera.corner), room.get_viewport_rect().size)
-	check(seen.grow(-8.0).has_point(room.goal), "the goal is on the first picture")
+	check(seen.grow(-8.0).has_point(room.goal) == GameData.GOAL_SEEN, "the goal is on the first picture (or not, as GOAL_SEEN in game/data.gd says)")
 	check(game.view.small.size == GameData.PICTURE and room.camera.view().size == GameData.PICTURE, "the picture has the size that GameData says")
 	check(room.place.view == Rect2i(room.camera.corner, GameData.PICTURE), "the place behind fills it, wherever the camera is (if not: bake it again, see place.gd): %s" % room.place.view)
 	check(game.view.fills, "the picture fills every window, not only those of a whole multiple of its size")
@@ -98,11 +101,15 @@ func _feel() -> FxFeel:
 	return hero.find_children("*", "FxFeel", false, false)[0]
 
 
+## Every hint of the game has its place in the room of the game.
+func _places() -> void:
+	for letter: String in GameData.HINTS:
+		check((GameData.HINTS[letter].has("when") or room.map.spawns.has(letter)) and GameData.HINTS[letter].press.all(func(b: String) -> bool: return ActInput.ACTIONS.has(b)), "hint %s has its place in ROOM, and its buttons exist" % letter)
+
+
 ## Buttons as pictures, one at a time: for whoever stands there and does not know, gone once he did it.
 func _hints() -> void:
 	var over := func() -> Array: return hero.get_parent().get_children().filter(func(n: Node) -> bool: return n is ActHint and not n.is_queued_for_deletion() and n.visible).map(func(n: ActHint) -> Array: return n.actions)
-	for letter: String in GameData.HINTS:
-		check((GameData.HINTS[letter].has("when") or room.map.spawns.has(letter)) and GameData.HINTS[letter].press.all(func(b: String) -> bool: return ActInput.ACTIONS.has(b)), "hint %s has its place in ROOM, and its buttons exist" % letter)
 	await _again()
 	var known: Array = ["a", "b", "c", "d", "h"].filter(func(l: String) -> bool: return GameData.HINTS.has(l))      # e wants a wall: nobody presses that where he stands
 	if known.is_empty():

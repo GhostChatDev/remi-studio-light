@@ -68,7 +68,9 @@ async function main(words) {
   const stop = new AbortController();
   for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.once(signal, () => { stop.abort(new Refusal('Stopped.')); setTimeout(() => process.exit(1), 1000).unref(); });
   const began = Date.now();
-  const progress = (text) => { if (Date.now() - began > 2000) console.error(`... ${text}`); };
+  // Somebody who looks on sees every step. Into a file or for an agent one line in ten seconds is enough.
+  let told = began - (process.stderr.isTTY ? 0 : 6000);
+  const progress = (text) => { const now = Date.now(); if (now - began > 2000 && (process.stderr.isTTY || now - told >= 10_000)) { told = now; console.error(`... ${text}`); } };
   const about = tools.get(toolName)?.ops?.[given.op];
   if (about?.keeps) return ask(findProject(given.project), { tool: toolName, given }, { signal: stop.signal, progress });
   return call(tools, toolName, given, { door: 'shell', signal: stop.signal, progress });

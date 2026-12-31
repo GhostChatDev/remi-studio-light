@@ -1,18 +1,18 @@
 # Contents: every section, its lines and its size
 
 **Do not read this whole file.** Start at AGENTS.md, then ask only for the chapter you need: `grep "^36" CONTENTS.md`. Open those lines and nothing else.
-The whole handbook is about 170,000 tokens; one job needs a small part of it. Sizes are estimates (4 characters = 1 token).
+The whole handbook is about 203,000 tokens; one job needs a small part of it. Sizes are estimates (4 characters = 1 token).
 Made by `node design/source/make-contents.js`. Do not edit by hand.
 
 ```
-00 = 00-START-HERE.md | whole file 3475 tokens | Start here: how to use the 2D and 3D Game Studio
-00 - | lines 11-62 | 1727 tokens | What is in the box
-00 - | lines 63-68 | 106 tokens | Setup, once (about 10 minutes)
-00 - | lines 69-82 | 569 tokens | Make a game (every game)
-00 - | lines 83-91 | 327 tokens | Golden rules for you
-00 - | lines 92-105 | 174 tokens | The order (short)
-00 - | lines 106-111 | 124 tokens | Reuse it for the next game
-00 - | lines 112-116 | 130 tokens | What Ghost Code cannot check for you
+00 = 00-START-HERE.md | whole file 3530 tokens | Start here: how to use the 2D and 3D Game Studio
+00 - | lines 11-63 | 1782 tokens | What is in the box
+00 - | lines 64-69 | 106 tokens | Setup, once (about 10 minutes)
+00 - | lines 70-83 | 569 tokens | Make a game (every game)
+00 - | lines 84-92 | 327 tokens | Golden rules for you
+00 - | lines 93-106 | 174 tokens | The order (short)
+00 - | lines 107-112 | 124 tokens | Reuse it for the next game
+00 - | lines 113-117 | 130 tokens | What Ghost Code cannot check for you
 
 01 = 01-GAME-BRIEF-TEMPLATE.md | whole file 3446 tokens | Game brief (template)
 01 §1 | lines 9-17 | 117 tokens | 1. Basics
@@ -628,7 +628,7 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 42 - | lines 102-105 | 56 tokens | Not proven
 42 - | lines 106-115 | 139 tokens | Ready prompt (step 0, any arcade recipe)
 
-43 = 43-HERO-FROM-PICTURES.md | whole file 4125 tokens | 43. A hero from pictures: one picture, cut by Python, moved by the kit
+43 = 43-HERO-FROM-PICTURES.md | whole file 4180 tokens | 43. A hero from pictures: one picture, cut by Python, moved by the kit
 43 §1 | lines 9-21 | 196 tokens | 1. Which way
 43 §2 | lines 22-37 | 561 tokens | 2. Way A, step by step
 43 §3 | lines 38-49 | 334 tokens | 3. Way B: a picture that is already there
@@ -637,7 +637,7 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 43 §6 | lines 78-144 | 1036 tokens | 6. Moving the hero in Godot
 43 §7 | lines 145-171 | 638 tokens | 7. When he moves and something looks wrong
 43 §8 | lines 172-177 | 170 tokens | 8. What was measured
-43 §9 | lines 178-190 | 383 tokens | 9. A painted 3D hero from numbers, with bones
+43 §9 | lines 178-190 | 438 tokens | 9. A painted 3D hero from numbers, with bones
 
 44 = 44-GODOT-TOOLS-FOR-AI.md | whole file 1385 tokens | 44. The Godot tools: how an AI sees, plays and checks a game
 44 §1 | lines 5-11 | 137 tokens | 1. The way in
@@ -668,4 +668,50 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 47 §5 | lines 67-88 | 362 tokens | 5. The formula of the bones, in plain words
 47 - | lines 89-95 | 79 tokens | Not proven
 47 - | lines 96-102 | 93 tokens | Ready prompt
+
+48 = 48-2D-GAME-PLANS.md | whole file 33240 tokens | 2D game plans: 44 kinds
+48 §1 | lines 12-48 | 801 tokens | 1. Precision platformer
+48 §2 | lines 49-83 | 769 tokens | 2. Metroidvania
+48 §3 | lines 84-119 | 762 tokens | 3. Action roguelite
+48 §4 | lines 120-155 | 723 tokens | 4. Run-and-gun
+48 §5 | lines 156-191 | 723 tokens | 5. Beat-'em-up
+48 §6 | lines 192-226 | 719 tokens | 6. Shoot-'em-up (shmup)
+48 §7 | lines 227-262 | 765 tokens | 7. Endless runner / auto-runner
+48 §8 | lines 263-299 | 763 tokens | 8. Kart or combat racing (2D: top-down or side view)
+48 §9 | lines 300-322 | 763 tokens | 9. Puzzle-platformer
+48 §10 | lines 323-345 | 760 tokens | 10. Atmospheric horror platformer
+48 §11 | lines 346-368 | 781 tokens | 11. Top-down action-adventure
+48 §12 | lines 369-391 | 723 tokens | 12. Tower defense
+48 §13 | lines 392-414 | 795 tokens | 13. Farming / life sim
+48 §14 | lines 415-437 | 702 tokens | 14. Deckbuilder roguelike
+48 §15 | lines 438-460 | 806 tokens | 15. Fighting game (2D, 1 vs 1)
+48 §16 | lines 461-483 | 710 tokens | 16. Physics puzzle
+48 §17 | lines 484-508 | 758 tokens | 17. Survivors-like (bullet heaven)
+48 §18 | lines 509-533 | 763 tokens | 18. Twin-stick shooter
+48 §19 | lines 534-558 | 725 tokens | 19. Stealth
+48 §20 | lines 559-583 | 723 tokens | 20. Tactics RPG (grid, turn-based)
+48 §21 | lines 584-608 | 777 tokens | 21. Party RPG (turn-based party battles)
+48 §22 | lines 609-633 | 752 tokens | 22. Rhythm action
+48 §23 | lines 634-658 | 725 tokens | 23. Tile-matching puzzle (match-3 / falling blocks)
+48 §24 | lines 659-683 | 729 tokens | 24. City builder / management
+48 §25 | lines 684-708 | 792 tokens | 25. Visual novel / narrative adventure
+48 §26 | lines 709-734 | 779 tokens | 26. Arcade sports
+48 §27 | lines 735-760 | 804 tokens | 27. Co-op party game
+48 §28 | lines 761-786 | 777 tokens | 28. Side-view tactics shooter
+48 §29 | lines 787-812 | 751 tokens | 29. Creature-collecting RPG
+48 §30 | lines 813-838 | 748 tokens | 30. Studio / business management sim
+48 §31 | lines 839-864 | 795 tokens | 31. 2D soulslike
+48 §32 | lines 865-890 | 734 tokens | 32. Survival scavenger
+48 §33 | lines 891-916 | 738 tokens | 33. Arena bomber (grid maze bombs)
+48 §34 | lines 917-942 | 757 tokens | 34. Classic arcade (snake, brick breaker, paddle ball, one-tap flyer)
+48 §35 | lines 943-968 | 754 tokens | 35. Idle / clicker
+48 §36 | lines 969-994 | 754 tokens | 36. Classic board and card games (chess, checkers, solitaire, memory)
+48 §37 | lines 995-1020 | 733 tokens | 37. Quiz and word games
+48 §38 | lines 1021-1046 | 694 tokens | 38. Point-and-click adventure (hidden objects, escape room)
+48 §39 | lines 1047-1072 | 779 tokens | 39. Digging and building sandbox (side view world of blocks)
+48 §40 | lines 1073-1098 | 709 tokens | 40. Cooking / serving against the clock
+48 §41 | lines 1099-1125 | 724 tokens | 41. Small real-time strategy
+48 §42 | lines 1126-1151 | 691 tokens | 42. Ball and aim games (mini golf, pool, pinball)
+48 §43 | lines 1152-1177 | 675 tokens | 43. Virtual pet
+48 §44 | lines 1178-1204 | 738 tokens | 44. Side-view hack-and-slash
 ```

@@ -26,7 +26,7 @@ func read(picture: Image, metres: float) -> String:
 	img.convert(Image.FORMAT_RGBA8)
 	var small := minf(1.0, float(MOST) / maxi(img.get_width(), img.get_height()))
 	if small < 1.0:
-		img.resize(int(img.get_width() * small), int(img.get_height() * small), Image.INTERPOLATE_LANCZOS)
+		img.resize(maxi(int(img.get_width() * small), 1), maxi(int(img.get_height() * small), 1), Image.INTERPOLATE_LANCZOS)
 	elif maxi(img.get_width(), img.get_height()) < MOST / 3:         # a picture of a few pixels: each of them a square
 		var k := MOST / maxi(img.get_width(), img.get_height())
 		img.resize(img.get_width() * k, img.get_height() * k, Image.INTERPOLATE_NEAREST)

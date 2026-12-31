@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A painted hero from nothing but numbers: a frog with a red scarf and a wooden sword. Needs numpy and Pillow.
-    python3 tools/painted/frog.py out/frog.glb        and beside it frog.png, his skin unfolded
+    python3 tools/painted/frog.py out/frog.glb        and beside it frog.png, his skin unfolded; the word bare behind it: without the sword
 Round shapes (shapes.py), skin painted flat with the face on it (brush.py), bones that place the foot first and let the scarf swing (bones.py), one file (glb.py). Copy this file for another hero."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -393,8 +393,8 @@ describe('the two starts stay whole when somebody changes numbers', () => {
     assert.equal(got.ok, true, bad(got));
     assert.doesNotMatch(got.text, /NOT CHECKED: kit\/sound\/songs/);
   };
-  test('platform: a slower hero', change('platform', '"run_speed": 2.4', '"run_speed": 2.0', 'tests/test_rooms'));
-  test('platform: a third room without lever and door', change('platform', '#.........L....D...#', '#..................#', 'tests/test_rooms tests/test_play', (game) => {
+  test('platform: a slower hero', change('platform', '"run_speed": 2.4', '"run_speed": 2.0', 'tests/test_rules'));
+  test('platform: a third room without lever and door', change('platform', '#.........L....D...#', '#..................#', 'tests/test_rules tests/test_play', (game) => {
     const file = join(game, 'game', 'data.gd');
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('#........###...D...#', '#........###.......#').replaceAll('#.P...^..###...D.G.#', '#.P...^..###.....G.#'));
   }));

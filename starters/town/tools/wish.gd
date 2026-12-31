@@ -46,7 +46,7 @@ static func read(wish: String) -> Dictionary:
 		if word in ["no", "without", "not"]:
 			no = true
 			continue
-		var number := word.to_int() if word.is_valid_int() else NUMBERS.find(word)
+		var number := word.left(6).to_int() if word.is_valid_int() else NUMBERS.find(word)
 		var counted := false
 		for what: String in ["houses", "letters"]:
 			if number > 0 and what.trim_suffix("s") in [words[mini(i + 1, words.size() - 1)].trim_suffix("s"), words[mini(i + 2, words.size() - 1)].trim_suffix("s")]:

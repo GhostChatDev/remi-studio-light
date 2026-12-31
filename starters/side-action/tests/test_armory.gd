@@ -8,6 +8,7 @@ var game: GameMain
 
 func run() -> void:
 	GameCast.alone = true
+	TestYard.enter()
 	GameMain.settings_file = "user://armory.cfg"
 	var first := GameData.WEAPON
 	var book := GameArm.book()
@@ -38,7 +39,7 @@ func _new() -> void:
 ## X, X, X on somebody who stands there and takes it.
 func _row(id: String) -> void:
 	var hero := game.room.hero
-	var foe: GameFoe = game.room.foes[0]
+	var foe: GameFoe = preload("foes.gd").at_least(game.room, 1)[0]
 	foe.data = foe.data.merged({"hp": 500, "sight": -1, "weight": 0.3}, true)
 	foe.hp = 500
 	foe.place(hero.position + Vector2(70, 0))

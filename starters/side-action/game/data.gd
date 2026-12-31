@@ -87,6 +87,8 @@ const ROOM: Array[String] = [
 ]
 const WAY_NEEDS: Array[String] = ["dash", "wall", "attack"]      # what the way must ask for (states or blows of the hero); the bot test checks it
 
+const GOAL_SEEN: bool = true                             # the light he goes to is on the first picture; false when it waits behind something
+
 ## Buttons shown as pictures over the hero's head while he is near that letter in ROOM. until: what he then does (a state, a clip or a blow of his), after which
 ## the picture is gone. wait: steps, so that whoever finds it himself never sees it.
 const HINTS: Dictionary = {

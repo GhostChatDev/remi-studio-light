@@ -9,6 +9,7 @@ var foe: GameFoe
 
 func run() -> void:
 	GameCast.alone = true
+	TestYard.enter()
 	GameMain.settings_file = "user://combos.cfg"
 	var names := {}
 	for row: String in GameCombos.ROWS:
@@ -16,6 +17,7 @@ func run() -> void:
 			names[GameCombos.ROWS[row].name] = row
 	check(names.size() == 10, "ten rows, each with a name of its own (%d)" % names.size())
 	var weapon := GameData.WEAPON
+	GameData.WEAPON = "saber"                              # three cuts are three with a sword: other weapons have two or six (test_base.gd plays the row of his own)
 	for row: String in names.values():
 		await _row(row)
 	for id: String in ["hammer", "twins"]:                 # heavy is the same whatever he holds
@@ -32,7 +34,7 @@ func _begin() -> void:
 	await frames(20)
 	game.start()
 	hero = game.room.hero
-	foe = game.room.foes[0]
+	foe = preload("foes.gd").at_least(game.room, 1)[0]
 	foe.data = foe.data.merged({"hp": 900, "sight": -1}, true)
 	foe.hp = 900
 	hero.place(hero.position + Vector2(40, 0))

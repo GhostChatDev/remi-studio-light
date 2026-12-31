@@ -11,6 +11,7 @@ var began: Array[String] = []
 
 func run() -> void:
 	GameCast.alone = true
+	TestYard.enter()
 	GameMain.settings_file = "user://arts.cfg"
 	var painted: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://art/hero.json")).clips
 	var clips := GameArts.BLOWS.map(func(b: Dictionary) -> String: return b.clip) + ["duck_under", "lean_back", "sheathed"]
@@ -29,7 +30,7 @@ func _begin(away: float = 52.0) -> void:
 	await frames(20)
 	game.start()
 	hero = game.room.hero
-	for f: GameFoe in game.room.foes.slice(1):
+	for f: GameFoe in preload("foes.gd").at_least(game.room, 1).slice(1):
 		f.queue_free()
 	foe = game.room.foes[0]
 	game.room.foes.assign([foe])

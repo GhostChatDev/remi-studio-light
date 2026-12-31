@@ -3,6 +3,8 @@ extends Node2D
 ## The room from GameData.ROOM: walls, foes, the light at the goal, and the buttons that are shown to whoever needs them. Behind it stands the place
 ## (place.gd, baked into art/place): one light that also falls on hero, foes and walls, and lamps, cloth, dust and water that answer every blow.
 
+static var rows: Array[String] = []    # a yard for practice (tests/yard.gd); empty: the room of the game
+
 var place := StgRoom.open(GameData.PLACE)
 var map: ActMap
 var hero: GameHero
@@ -20,7 +22,8 @@ var _shown: String = ""                # the one over his head
 
 
 func _init() -> void:
-	map = ActMap.make(GameData.ROOM, GameData.TILE)
+	var real := rows.is_empty()
+	map = ActMap.make(GameData.ROOM if real else rows, GameData.TILE)
 	map.colours.merge({"wood": place.colour(8), "spike": place.colour(7)}, true)
 	map.painter = _tile
 	goal = map.spawn("G")
@@ -30,12 +33,12 @@ func _init() -> void:
 	add_child(place)
 	add_child(map)
 	add_child(front)
-	for thing: Dictionary in GameData.THINGS:
+	for thing: Dictionary in GameData.THINGS if real else []:
 		things.append(GameThing.at(thing, GameData.TILE))
 		add_child(things[-1])
 	for at: Vector2 in map.spawns.get("f", []):
 		foes.append(GameFoe.make_at(at))
-	for who: String in GameCast.of("foes"):                  # those who were added: game/cast.gd
+	for who: String in GameCast.of("foes") if real else {}:        # those who were added: game/cast.gd
 		var tile: Array = GameCast.of("foes")[who].at
 		foes.append(GameFoe.make_at(Vector2(float(tile[0]) + 0.5, float(tile[1]) + 1.0) * GameData.TILE, who))
 	coins = GameCoins.new(map.spawns.get("o", []), hero)

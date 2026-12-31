@@ -9,6 +9,7 @@ var began: Array[String] = []
 
 func run() -> void:
 	GameCast.alone = true
+	TestYard.enter()
 	GameMain.settings_file = "user://magic.cfg"
 	var first := GameData.WEAPON
 	GameCast.playing = ""                                  # an added hero has a weapon of his own; this is about GameData.WEAPON
@@ -23,7 +24,7 @@ func run() -> void:
 		await _press([[6, 9, ActInput.DOWN | ActInput.SHOOT], [2, 12, ActInput.DOWN]], 130)
 		check(began == ["fury"], "%s: down + V is %s (%s)" % [id, GameArmory.FURIES[id], began])
 		check(foes[0].hp < 500 and foes[1].hp < 500, "%s: it hits before and behind him, %d and %d" % [id, 500 - foes[0].hp, 500 - foes[1].hp])
-		check(500 - foes[1].hp >= 12, "%s: and more than once" % id)
+		check(500 - foes[1].hp >= 12, "%s: and more than once (%d)" % [id, 500 - foes[1].hp])
 		check(hero.st == "stand" and hero.fury_wait > 0, "%s: then he stands and has to rest (%s, %d)" % [id, hero.st, hero.fury_wait])
 		_place()
 		await _press([[6, 9, ActInput.DOWN | ActInput.SHOOT], [2, 12, ActInput.DOWN]], 60)
@@ -54,7 +55,7 @@ func _open(id: String) -> void:
 	await frames(20)
 	game.start()
 	hero = game.room.hero
-	foes = [game.room.foes[0], game.room.foes[1]]
+	foes = (preload("foes.gd").at_least(game.room, 2) as Array).slice(0, 2)
 	hero.attacked.connect(func(what: String) -> void: began.append(what))
 	_place()
 
@@ -69,6 +70,8 @@ func _place() -> void:
 		foe.data = foe.data.merged({"hp": 500, "sight": -1, "weight": 9.0}, true)
 		foe.hp = 500
 		foe.place(hero.position + Vector2(-62 if i == 0 else 66, 0))
+		foe.vel = Vector2.ZERO                                 # and not still flying from the blow before
+		foe.st = "move"
 	began.clear()
 
 

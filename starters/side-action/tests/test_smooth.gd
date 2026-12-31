@@ -2,7 +2,7 @@ extends TestKit
 ## Nothing twitches: the bot plays the game, and in every step it is measured how far somebody leaps and how far his weapon turns. A picture of a move may stand
 ## anywhere; what one sees goes there step by step.
 
-const LEAP: float = 12.0               # px in a step; the fastest dash goes 10
+const LEAP: float = 12.0               # px in a step; the fastest dash goes 10. A blow may go as far as its own lunge says (a spear: 13)
 const STEPS: int = 1500
 
 
@@ -13,23 +13,31 @@ func run() -> void:
 	root.add_child(game)
 	await frames(20)
 	game.start()
-	var room := game.room
-	var bot: RefCounted = load("res://tests/bot.gd").new(room)
-	room.hero.control = bot.think
-	var all: Array = room.foes + [room.hero]
+	var room: GameRoom
+	var bot: RefCounted
+	var all: Array = []
 	var was := {}
 	var leaps := PackedStringArray()
 	var turns := PackedStringArray()
 	var most := 0.0
 	var n := 0
-	while n < STEPS and game.mode == GameMain.Mode.PLAY:
+	var rounds := 0
+	while n < STEPS and rounds < 12 and (n <= 300 or game.mode == GameMain.Mode.PLAY):
+		if room == null or game.mode != GameMain.Mode.PLAY:      # in a room that somebody drew he may fall at once: then again, until enough was seen
+			rounds += 1
+			game.start()
+			room = game.room
+			bot = load("res://tests/bot.gd").new(room)
+			room.hero.control = bot.think
+			all = room.foes + [room.hero]
+			was = {}
 		await physics_frame
 		n += 1
 		for i in all.size():
 			if not is_instance_valid(all[i]):
 				continue
 			var who: Node2D = all[i]
-			if was.has(i) and who.position.distance_to(was[i]) > LEAP + absf(who.position.y - (was[i] as Vector2).y):      # falling is no leap
+			if was.has(i) and who.position.distance_to(was[i]) > (maxf(LEAP, room.hero.attack.lunge + 0.5) if who == room.hero and room.hero.st == "attack" else LEAP) + absf(who.position.y - (was[i] as Vector2).y):      # falling is no leap
 				leaps.append("%d %s %s" % [n, who.st, who.position - was[i]])
 			was[i] = who.position
 		var arm := room.hero.arm

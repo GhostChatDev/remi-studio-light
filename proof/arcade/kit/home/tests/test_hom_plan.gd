@@ -72,6 +72,11 @@ func _sketch() -> void:
 	var nothing := Image.create(100, 100, false, Image.FORMAT_RGB8)
 	nothing.fill(Color.WHITE)
 	check(HomSketch.new().read(nothing, 10.0) == "", "white paper is no house")
+	check(HomSketch.new().read(Image.create(1, 4000, false, Image.FORMAT_RGB8), 10.0) == "", "nor is a picture one dot wide")
+	for slip: String in ["thick 1e9", "cell 1000000", "high 300", "thick nan", "cell inf"]:
+		var plain := HomPlan.new()
+		var slipped := HomPlan.read(slip + "\n#W###\n#   #\n##D##")
+		check(slipped.told.size() == 1 and [slipped.cell, slipped.high, slipped.thick] == [plain.cell, plain.high, plain.thick], "%s is told and not built" % slip)
 
 
 ## Three more ways to draw: an architect's (thick walls, thin windows, a door as a gap with its arc, words, numbers), a pencil on paper that lies askew,

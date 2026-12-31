@@ -46,6 +46,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			_open.call_deferred(which)
 
 
+## The back button of a phone: out of a game to the title, from the title out.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if playing:
+			playing = false
+			TchPad.use("menu")
+		else:
+			get_tree().quit()
+
+
 func _next() -> void:
 	gathered += room.gathered
 	if number + 1 < GameData.ROOMS.size():
