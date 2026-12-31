@@ -1,0 +1,26 @@
+; Made with the blank starter of the studio. Rules and where to change what: AGENTS.md
+config_version=5
+
+[application]
+
+config/name="{{name}}"
+run/main_scene="res://game/main.tscn"
+config/icon="res://icon.svg"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.086, 0.118, 0.137, 1)
+boot_splash/show_image=false
+config/version="1.0"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

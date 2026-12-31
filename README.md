@@ -4,7 +4,11 @@ Remi 2D and 3D Studio with only what makes games. About 57 MB (the full one is a
 
 **What you can do with it:** say "make me a game" to Ghost Code, Claude or another coding app. It makes a small game that plays, checks it, and shows you a picture of it.
 
-**Nine kinds:** side-action, castle, duel (fighter), endless-run, run-shoot, jazz (boss fight), adventure (3D), sneak-shoot (3D), town (3D).
+**Ten kinds:** blank (an empty 2D game that runs, for any other kind), side-action, castle, duel (fighter), endless-run, run-shoot, jazz (boss fight), adventure (3D), sneak-shoot (3D), town (3D).
+
+**Any other kind of 2D game:** there is a plan with a ready prompt for all 33 kinds, from tower defense and farming to card games and puzzles (`light/2D-GAMES.md`, tool `game_plan`). It is not a finished game: it is what a coding app needs to build one.
+
+**3D as the helper for 2D:** one command turns a 3D body with bones into flat pictures for a 2D game, as pixels or painted, from the side, from above or in all directions (tool `sprites`). Every picture has the same size, light and line, and a new move costs no drawing.
 
 ## How to use it
 - **Ghost Code:** pick this repository with the + menu, next to your game's repository. Then say what game you want.

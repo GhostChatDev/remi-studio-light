@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const HERE = fileURLToPath(new URL('..', import.meta.url));
-const KINDS = ['side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz', 'adventure', 'sneak-shoot', 'town'];
+const KINDS = ['blank', 'side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz', 'adventure', 'sneak-shoot', 'town'];
 const work = mkdtempSync(join(tmpdir(), 'remi-light-test-'));
 const studio = join(work, 'the refs', 'studio');        // a space in the way, as on many a computer
 const run = promisify(execFile);
@@ -71,7 +71,7 @@ test('every app that opens this folder starts the light door, and a new game kee
   }
   const { command, args } = JSON.parse(readFileSync(join(HERE, '.mcp.json'), 'utf8')).mcpServers.remi;
   const r = spawnSync(command, args, { cwd: HERE, encoding: 'utf8', input: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' });
-  assert.equal(JSON.parse(r.stdout.trim()).result.tools.length, 8);
+  assert.equal(JSON.parse(r.stdout.trim()).result.tools.length, 10);
 });
 
 test('the handbook answers, short', async () => {
@@ -79,6 +79,108 @@ test('the handbook answers, short', async () => {
     const got = await door(work, ['handbook', JSON.stringify(given)]);
     assert.equal(got.ok, true, got.text);
   }
+});
+
+const PLANS = readFileSync(join(HERE, 'light', '2D-GAMES.md'), 'utf8').split(/^(?=## \d+\. )/m).slice(1);
+const heads = (file) => [...readFileSync(join(HERE, file), 'utf8').matchAll(/^## (\d+)\. (.+)$/gm)].map((m) => `${m[1]}. ${m[2]}`);
+
+test('every kind of 2D game has a plan, and all of it is true', async () => {
+  assert.deepEqual(heads('light/2D-GAMES.md'), heads('02-GENRES.md'));
+  const chapters = Object.fromEntries(readdirSync(HERE).filter((f) => /^\d\d-.*\.md$/.test(f)).map((f) => [f.slice(0, 2), readFileSync(join(HERE, f), 'utf8')]));
+  const kits = readdirSync(join(HERE, 'proof', 'arcade', 'kit'));
+  const { TOOLS } = await import('../light/tools.mjs');
+  const args = TOOLS.find((t) => t.name === 'sprites').args;
+  for (const plan of PLANS) {
+    const name = plan.split('\n', 1)[0];
+    for (const part of ['Also called:', '**In one line:**', '**Start from:**', '**Already built:**', '**First version:**', '**Numbers:**', '**Pictures:**', '**Build order:**', '**Traps:**', '**Ready prompt:**', '**Read more:**']) assert.ok(plan.includes(part), `${name} has no ${part}`);
+    assert.ok(plan.length < 4200, `${name}: ${plan.length} letters`);
+    for (const [, kind] of plan.matchAll(/start_game`? kind `?([\w-]+)/g)) assert.ok(['blank', 'side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz'].includes(kind), `${name}: ${kind} is no 2D start`);
+    for (const [, kit] of plan.matchAll(/\bkit[ /]`?([a-z]+)`/g)) assert.ok(kits.includes(kit), `${name}: there is no kit ${kit}`);
+    const commands = [...plan.matchAll(/sprites '(\{.*?\})'/g)];
+    assert.ok(commands.length, `${name} has no command for its pictures`);
+    for (const [, json] of commands) {
+      const given = JSON.parse(json);
+      for (const [key, value] of Object.entries(given)) {
+        assert.ok(args[key], `${name}: sprites has no ${key}`);
+        if (args[key].one_of) assert.ok(args[key].one_of.includes(value), `${name}: ${key} ${value}`);
+        if (args[key].max) assert.ok(value >= args[key].min && value <= args[key].max, `${name}: ${key} ${value}`);
+      }
+      assert.ok(given.file && given.name, name);
+    }
+    for (const [ref, id, section] of plan.matchAll(/\b(\d\d) §(\d+[a-z]?)/g)) assert.match(chapters[id] ?? '', new RegExp(`^## ${section}\\. `, 'm'), `${name}: ${ref}`);
+  }
+});
+
+test('the plans name no game of other people', () => {
+  // The handbook names them in one line of each kind ("Vibe only"): exactly those words may not be in the plans.
+  const names = [...readFileSync(join(HERE, '02-GENRES.md'), 'utf8').matchAll(/^- \*\*Vibe only:\*\* (.+)$/gm)].flatMap((m) => m[1].split(/[,;(]/)).map((n) => n.replace(/[.)*]/g, '').trim()).filter((n) => /^[A-Z0-9]/.test(n) && n.length > 3 && n.split(' ').length < 6);
+  assert.ok(names.length > 60, `${names.length} names`);
+  const text = PLANS.join('\n');
+  for (const n of names) assert.ok(!new RegExp(`(^|[^\\w])${n.replace(/[^\w\s]/g, '.')}($|[^\\w])`).test(text), `"${n}" is in the plans`);
+});
+
+test('a plan is found by the words people use', async () => {
+  const list = await door(work, ['game_plan']);
+  assert.equal((list.text.match(/^\d+\. /gm) ?? []).length, PLANS.length);
+  for (const [said, head] of [['tower defense', '12.'], ['a farming game', '13.'], ['bullet heaven', '17.'], ['card game', '14.'], ['match 3', '23.'], ['33', '33.'], ['fighting game', '15.'], ['racing', '8.'], ['stealth', '19.']]) {
+    const got = await door(work, ['game_plan', JSON.stringify({ kind: said })]);
+    assert.equal(got.ok, true, got.text);
+    assert.ok(got.text.startsWith(`## ${head}`), `"${said}" gives ${got.text.split('\n', 1)[0]}`);
+    assert.equal(got.all_in, undefined, `"${said}" is cut`);
+  }
+  assert.equal((await door(work, ['game_plan', '{"kind":"zzzz"}'])).ok, false);
+});
+
+describe('flat pictures of a 3D body', () => {
+  const body = join(studio, 'starters', 'adventure', 'art', 'hero.glb');
+  const game = join(work, 'an empty game');
+  before(() => {
+    mkdirSync(game);
+    writeFileSync(join(game, 'project.godot'), 'config_version=5\n\n[application]\n\nconfig/name="Empty"\nconfig/features=PackedStringArray("4.7")\n');
+  });
+  /** Loads what was made as a game does, and says what is in it. */
+  const inGame = (name) => {
+    writeFileSync(join(game, 'read.gd'), `extends SceneTree
+func _init() -> void:
+	var frames: SpriteFrames = load("res://art/${name}.tres")
+	var canvas := {}
+	var empty := 0
+	for move in frames.get_animation_names():
+		for i in frames.get_frame_count(move):
+			var picture := frames.get_frame_texture(move, i) as AtlasTexture
+			canvas[picture.get_size()] = true
+			empty += int(picture.atlas == null or picture.atlas.get_image().get_region(picture.region).get_used_rect().size.y < 8)
+	print("READ ", JSON.stringify({"moves": frames.get_animation_names(), "canvases": canvas.size(), "even": canvas.keys()[0].y as int % 2 == 0, "empty": empty}))
+	quit()
+`);
+    const r = spawnSync(process.env.GODOT || 'godot', ['--headless', '--path', game, '-s', 'read.gd'], { encoding: 'utf8' });
+    return JSON.parse(/^READ (.*)$/m.exec(r.stdout)?.[1] ?? assert.fail(r.stdout + r.stderr));
+  };
+  for (const [name, more, views] of [['flat', { look: 'pixel', view: 'side', height: 48 }, ['']], ['soft', { look: 'painted', view: 'above', height: 120 }, ['_down', '_right', '_up']]]) {
+    test(`${more.look}, ${more.view}: a game can show them, all on one canvas`, async () => {
+      const got = await door(game, ['sprites', JSON.stringify({ file: body, name, frames: 4, moves: ['idle', 'run'], ...more })]);
+      assert.equal(got.ok, true, got.text);
+      assert.equal(got.pictures.length, 1);
+      const read = inGame(name);
+      assert.deepEqual([...read.moves].sort(), views.flatMap((v) => [`idle${v}`, `run${v}`]).sort());
+      assert.deepEqual([read.canvases, read.even, read.empty], [1, true, 0]);
+      const json = JSON.parse(readFileSync(join(game, 'art', `${name}.json`), 'utf8'));
+      assert.equal(json.clips[`run${views[0]}`].loop.length, 4);
+    });
+  }
+  test('a thing without moves gives one picture for each side', async () => {
+    const got = await door(game, ['sprites', JSON.stringify({ file: join(studio, 'starters', 'adventure', 'art', 'barrel.glb'), name: 'barrel', view: 'iso', height: 32 })]);
+    assert.equal(got.ok, true, got.text);
+    const read = inGame('barrel');
+    assert.deepEqual([[...read.moves].sort(), read.canvases, read.empty], [['still_down_right', 'still_up_right'], 1, 0]);
+  });
+  test('what can not be made is said in plain words', async () => {
+    for (const [given, says] of [[{ file: 'none.glb', name: 'x' }, /no 3D file/], [{ file: body, name: 'My Hero' }, /small letters/], [{ file: body, name: 'x', moves: ['fly_away'] }, /no move "fly_away".*idle/s]]) {
+      const got = await door(game, ['sprites', JSON.stringify(given)]);
+      assert.equal(got.ok, false);
+      assert.match(got.text, says);
+    }
+  });
 });
 
 test('without Godot it says the sentence that installs it', async () => {

@@ -12,8 +12,12 @@ const STAMP = 'made-from.json';
 
 // The files of the light studio itself. They are written here, not taken from the full one.
 export const OWN = [
-  'tools/make_light.mjs', 'studio.mjs', 'mcp.mjs', 'light/tools.mjs', 'light/sheet.gd', 'light/dye.gd', 'light/AGENTS.head.md',
+  'tools/make_light.mjs', 'studio.mjs', 'mcp.mjs', 'light/tools.mjs', 'light/sheet.gd', 'light/dye.gd', 'light/sprites.gd', 'light/2D-GAMES.md', 'light/AGENTS.head.md',
   'SKILL.md', 'README.md', 'tests/light.test.mjs',
+  'starters/blank/.gitignore', 'starters/blank/AGENTS.md', 'starters/blank/CLAUDE.md', 'starters/blank/build/.gdignore',
+  'starters/blank/export_presets.cfg', 'starters/blank/game/data.gd', 'starters/blank/game/main.gd', 'starters/blank/game/main.tscn',
+  'starters/blank/game/rules.gd', 'starters/blank/icon.svg', 'starters/blank/project.godot', 'starters/blank/shots/.gdignore',
+  'starters/blank/starter.json', 'starters/blank/tests/test_play.gd', 'starters/blank/tests/test_rules.gd',
 ];
 
 // What is taken from the full studio. `**` is any depth, `*` is one name.

@@ -1,7 +1,7 @@
 // The tools of Remi Studio Light, the same for both doors (studio.mjs and mcp.mjs). Each one hands its work to a tool of the studio
 // (tools/godot/tools); nothing is done anew here. A game has the full list of those for itself: node tools/godot/cli.mjs list
-import { existsSync, lstatSync, readFileSync, readdirSync, readlinkSync, statSync, writeFileSync } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { understand } from '../tools/godot/lib/args.mjs';
 import { context } from '../tools/godot/lib/context.mjs';
@@ -15,6 +15,8 @@ import { Refusal, cut } from '../tools/godot/lib/words.mjs';
 export const HOME = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
 const SHEET = join(HOME, 'light', 'sheet.gd');
 const DYE = join(HOME, 'light', 'dye.gd');
+const SPRITES = join(HOME, 'light', 'sprites.gd');
+const PLANS = join(HOME, 'light', '2D-GAMES.md');
 const HUES = { red: 0, orange: 0.07, yellow: 0.14, green: 0.33, teal: 0.48, blue: 0.62, purple: 0.77, pink: 0.91 };
 const BIG = 1_000_000;                       // bytes a picture may have (Ghost Code looks at nothing bigger)
 const COMMIT = 'Made files stay only after they are committed: in Ghost Code commit_made_files, else git add -A && git commit.';
@@ -111,7 +113,7 @@ async function checkGame(ctx, { words }) {
 
 /** A few presses that start the game and move in it: most kinds start with jump; some have other keys. */
 const PLAY = ['tap jump at 10', 'hold right at 40 for 90', 'tap jump at 100'];
-const OTHER = { town: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], adventure: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], 'sneak-shoot': ['tap enter at 10', 'hold up at 30 for 60', 'hold right at 90 for 60'] };
+const OTHER = { blank: ['tap enter at 10', 'hold right at 30 for 40', 'hold down at 80 for 30', 'hold right at 115 for 40'], town: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], adventure: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], 'sneak-shoot': ['tap enter at 10', 'hold up at 30 for 60', 'hold right at 90 for 60'] };
 function playOf(project) {
   try { return OTHER[JSON.parse(readFileSync(join(project, 'studio.json'), 'utf8')).kind] ?? PLAY; } catch { return PLAY; }
 }
@@ -126,11 +128,16 @@ async function look(ctx, { do: hands, count = 8, every = 20 }) {
     const picture = await sheet(ctx, files.map((f) => join(art, f)), 'art');
     return { text: `${NO_SCREEN}\nThis is NOT the running game. It is the drawn people and things of the game, left to right and row by row (of a large sheet the top left corner): ${files.join(', ')}. The place behind is painted while the game runs, so it is not shown.`, pictures: [picture] };
   }
-  const presses = hands?.length ? hands : playOf(project);
+  let presses = hands?.length ? hands : playOf(project);
   ctx.kept = new Kept().for(project);
   try {
     const began = await theirs(ctx, 'game', 'start', { seed: 1, saves: 'new' });
-    const got = await theirs(ctx, 'game', 'strip', { count, every, do: presses });
+    let got;
+    try { got = await theirs(ctx, 'game', 'strip', { count, every, do: presses }); } catch (error) {
+      if (hands?.length || !(error instanceof Refusal) || !/There is no action or key "jump"/.test(error.message)) throw error;
+      presses = ['tap enter at 10', 'hold right at 40 for 60'];    // a game without a jump: keys that every keyboard has
+      got = await theirs(ctx, 'game', 'strip', { count, every, do: presses });
+    }
     const picture = await small(ctx, got.pictures[0], 'look');
     return { text: `The running game, ${count} pictures, one every ${every} steps (60 steps are a second), with: ${presses.join(', ')}.\n${got.text}\nLOOK at the picture.`, red: began.red || got.red, pictures: [picture] };
   } finally { await ctx.kept.end('game'); }
@@ -193,6 +200,76 @@ async function add(ctx, { what, name, like, colour }) {
   });
 }
 
+/** A small project of its own with the kit that makes pictures of 3D bodies: so it works for every game, and none has to carry the kit. */
+async function pictureRoom(ctx) {
+  const kits = join(HOME, 'proof', 'arcade', 'kit');
+  const files = ['sprite', 'test'].flatMap((kit) => readdirSync(join(kits, kit), { withFileTypes: true }).filter((e) => e.isFile()).map((e) => `${kit}/${e.name}`));
+  const room = join(cache('light-sprites'), mark(files.map((f) => readFileSync(join(kits, f), 'utf8')).join('\n')));
+  return locked(`light-sprites-${mark(room)}`, async () => {
+    if (existsSync(join(room, 'ready'))) return room;
+    for (const f of files) { mkdirSync(dirname(join(room, 'kit', f)), { recursive: true }); writeFileSync(join(room, 'kit', f), readFileSync(join(kits, f))); }
+    writeFileSync(join(room, 'project.godot'), 'config_version=5\n[application]\nconfig/name="pictures"\nconfig/features=PackedStringArray("4.7")\n[rendering]\nrenderer/rendering_method="gl_compatibility"\n');
+    const said = await ctx.godot(['--import'], { project: room, limit: 300_000 });
+    if (said.code !== 0) throw new Refusal(`The room for the pictures could not be made.\n${said.text.trim().split('\n').slice(-5).join('\n')}`);
+    writeFileSync(join(room, 'ready'), '');
+    return room;
+  }, ctx.signal);
+}
+
+/** 3D is the helper, the game stays 2D: a body with bones becomes flat pictures of one light, one size and one line, from every side the game needs. */
+async function sprites(ctx, { file, name, look: style = 'pixel', view = 'side', height = style === 'painted' ? 200 : 64, frames = 8, moves = [], turn = 0, bright = 100 }) {
+  needGodot();
+  const project = outside(ctx.project);
+  const body = resolve(ctx.cwd, file);
+  if (!['.glb', '.gltf'].includes(extname(body).toLowerCase()) || !existsSync(body)) throw new Refusal(`${file} is no 3D file (.glb, .gltf) that is there. No 3D body yet? python3 ${quoted(join(HOME, 'tools/painted/frog.py'))} hero.glb makes one from numbers with eight moves (needs numpy and Pillow); how to make your own from it: handbook what="43 §9".`, 2);
+  if (!/^[a-z][a-z0-9_]*$/.test(name)) throw new Refusal('name= is small letters, numbers and _: hero, foe_bat.', 2);
+  if (!canDraw()) return { text: `${NO_SCREEN}\nPictures of a 3D body can not be taken here.`, red: true };
+  return alone(ctx, project, async () => {
+    const room = await pictureRoom(ctx);
+    const out = join(project, 'art', name);
+    const began = `${process.pid}-${Date.now().toString(36)}`;
+    const preview = join(cache('light-pictures'), `sprites-${began}.png`), job = join(cache('light-pictures'), `sprites-${began}.json`);
+    mkdirSync(dirname(out), { recursive: true });
+    writeFileSync(job, JSON.stringify({ file: body, out, res: `res://art/${name}`, preview, look: style, view, height, frames, moves, turn, bright }));
+    const said = await ctx.godot(['-s', SPRITES, '--', job], { project: room, screen: true, limit: 600_000 });
+    const made = /^SPRITES (.*)$/m.exec(said.text), wrong = /^WRONG (.*)$/m.exec(said.text);
+    if (!made) throw new Refusal(wrong ? `No pictures: ${wrong[1]}.` : `The pictures could not be made.\n${said.text.trim().split('\n').slice(-5).join('\n')}`);
+    const { pictures, width, height: tall, moves: names, feet } = JSON.parse(made[1]);
+    await ctx.godot(['--import'], { project, limit: 300_000 });
+    const some = names.length > 24 ? `${names.slice(0, 24).join(', ')} and ${names.length - 24} more` : names.join(', ');
+    return { text: [`${pictures} pictures of ${body} are in art/${name}.png (${width} x ${tall} px). Moves: ${some}.`,
+      `Any 2D game: an AnimatedSprite2D with sprite_frames = art/${name}.tres and offset = Vector2(0, ${feet}); then its position is the feet. ${style === 'pixel' ? 'Pixels stay sharp with texture_filter = 1 (nearest).' : 'Painted pictures want texture_filter = 2 (linear).'}`,
+      `A game with kit/sprite: SprSheet.open("res://art/${name}").`,
+      ...(names[0].startsWith('still') ? ['It has no moves, so there is one picture for each side ("still").'] : []),
+      ...(view === 'front' ? [] : ['Looking left is the same picture with flip_h = true.']),
+      'LOOK at the picture. Looks the wrong way: turn=180 (or 90). Too dark: bright=160. Then make it again.', COMMIT].join('\n'), pictures: [await small(ctx, preview, 'sprites')] };
+  });
+}
+
+/** The plans for all kinds of 2D games: light/2D-GAMES.md, one section each. */
+const plans = () => readFileSync(PLANS, 'utf8').split(/^(?=## \d+\. )/m).slice(1).map((text) => {
+  const [, number, title] = /^## (\d+)\. (.+)$/m.exec(text);
+  return { number, title, also: /^Also called: (.+)$/m.exec(text)?.[1] ?? '', text: text.trimEnd().replaceAll('<studio>/studio.mjs', () => quoted(join(HOME, 'studio.mjs'))).replaceAll('<studio>', () => HOME) };
+});
+const bare = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+function gamePlan(ctx, { kind }) {
+  const all = plans();
+  const names = all.map((p) => `${p.number}. ${p.title}`).join('\n');
+  if (!kind) return { text: `Say kind=, by name or number. A plan for each kind of 2D game, ready to build from:\n${names}` };
+  const asked = bare(kind.slice(0, 200)), wanted = asked.split(' ');
+  const points = (p) => {
+    const called = [p.title, ...p.also.split(',')].map(bare);
+    if (asked === p.number || called.includes(asked)) return 100;
+    const known = new Set(called.join(' ').split(' '));
+    return wanted.filter((w) => w.length > 2 && !['game', 'games', 'the', 'and', 'like', 'with'].includes(w) && known.has(w)).length;
+  };
+  const best = all.map((p) => ({ p, n: points(p) })).filter((b) => b.n > 0).sort((a, b) => b.n - a.n);
+  if (!best.length) return { text: `No plan has the words "${kind.slice(0, 80)}". There is:\n${names}`, red: true };
+  const near = best.slice(1).filter((b) => b.n === best[0].n && b.n < 100).map((b) => `${b.p.number}. ${b.p.title}`);
+  return { text: best[0].p.text + (near.length ? `\n\nAlso near: ${near.slice(0, 4).join('; ')}.` : '') };
+}
+
 async function handbook(ctx, { words: asked, what, game, job, from }) {
   const words = asked?.slice(0, 200);                              // a search of more words finds nothing and takes minutes
   const got = what ? await theirs(ctx, 'handbook', 'read', { what }) : words ? await theirs(ctx, 'handbook', 'find', { words }) : await theirs(ctx, 'handbook', 'routes', { ...(game ? { game } : {}), ...(job ? { job } : {}) });
@@ -211,7 +288,7 @@ function help(ctx, { tool }) {
 const words = (says) => ({ type: 'string', says });
 export const TOOLS = [
   { name: 'start_game', says: 'Makes a small whole game that plays, in an empty folder. Without kind: the kinds there are.', long: true, run: startGame,
-    args: { kind: words('side-action, castle, duel, endless-run, run-shoot, jazz, adventure (3D), sneak-shoot (3D)'), folder: words('empty, or with only README, licence, .gitignore; this one if not said'), title: words('name of the game'), kits: { type: 'array', items: 'string', says: 'more kits than the kind has' } },
+    args: { kind: words('blank (empty, for any kind of game_plan), side-action, castle, duel, endless-run, run-shoot, jazz, adventure (3D), sneak-shoot (3D), town (3D)'), folder: words('empty, or with only README, licence, .gitignore; this one if not said'), title: words('name of the game'), kits: { type: 'array', items: 'string', says: 'more kits than the kind has' } },
     example: { kind: 'side-action', folder: '.', title: 'My Game' } },
   { name: 'check_game', says: 'Imports the game, reads all its code and runs all its tests. After every change.', long: true, run: checkGame, args: { project: PROJECT, words: words('only tests with one of these words in their path') }, example: {} },
   { name: 'look', says: 'Plays the game for a few seconds and gives one picture of it. After every change one can see.', long: true, run: look,
@@ -224,6 +301,15 @@ export const TOOLS = [
   { name: 'add', says: 'One more foe, hero or kit (tested building block) for a game.', long: true, run: add,
     args: { project: PROJECT, what: { type: 'string', says: 'foe, hero or kit (foe and hero: side-action)', one_of: ['foe', 'hero', 'kit'], required: true }, name: words('the new one; kit without it lists them'), like: words('foe: walker, shooter, flyer, charger, shield, jumper; hero: a weapon'), colour: { type: 'string', says: 'foe or hero: its main colour', one_of: Object.keys(HUES) } },
     example: { what: 'foe', name: 'bat', like: 'flyer', colour: 'purple' } },
+  { name: 'sprites', says: 'Turns a 3D body with its moves, or a still thing (tower, crate, tree), into flat pictures for a 2D game: pixel or painted, from the side, above, in eight directions or iso.', long: true, run: sprites,
+    args: { project: PROJECT, file: { type: 'string', says: 'the 3D file, seen from where you are', required: true }, name: { type: 'string', says: 'of the pictures: art/<name>.png, .json and .tres', required: true },
+      look: { type: 'string', says: 'pixel (few colours, a line around) or painted (soft, two tones)', one_of: ['pixel', 'painted'] },
+      view: { type: 'string', says: 'side; front; above (down, right, up); eight (all directions, five drawn); iso (two drawn)', one_of: ['side', 'front', 'above', 'eight', 'iso'] },
+      height: { type: 'integer', says: 'px from feet to head (a still thing: its longest side): pixel 64, painted 200 if not said', min: 16, max: 320 }, frames: { type: 'integer', says: 'pictures of each move, 8', min: 2, max: 24 },
+      moves: { type: 'array', items: 'string', says: 'only these moves; all if not said' }, turn: { type: 'integer', says: 'degrees, if he looks the wrong way', min: -180, max: 180 }, bright: { type: 'integer', says: 'percent, 100; 160 for a 3D file that comes out too dark', min: 40, max: 250 } },
+    example: { file: 'hero.glb', name: 'hero', look: 'pixel', view: 'side', height: 64 } },
+  { name: 'game_plan', says: 'For every kind of 2D game a plan to build from: what to start with, rules, numbers, pictures, a ready prompt. Without kind: the list.', run: gamePlan,
+    args: { kind: words('tower defense, farming, shooter ... or its number') }, example: { kind: 'tower defense' } },
   { name: 'handbook', says: 'How to make it well: words= finds, what= reads ("36 §2"), game= or job= says what to read.', run: handbook,
     args: { project: PROJECT, words: words('find sections with these words'), what: words('sections to read: "36 §2"'), game: words('a kind of game'), job: words('a job: camera, saves, sound ...'), from: { type: 'integer', says: 'go on at this line', min: 1 } },
     example: { words: 'coyote time' } },
