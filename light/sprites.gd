@@ -19,6 +19,7 @@ const TALL_M: float = 1.8                          # the body is made this high 
 const STILL: String = "still"                      # the one move of a thing that has none
 const MOST_PX: int = 4096                          # a side of a picture that every phone can still show
 const PREVIEW_ROWS: int = 12
+const MOST_WORK: float = 30.0e6                    # pictures times height times height: about 5 minutes on a slow machine
 const DARK: float = 0.2                            # mean light of all pictures below which the answer says so
 const PREVIEW_BACK := Color("5d7281")
 const TOON := "shader_type spatial;
@@ -41,7 +42,7 @@ render_mode unshaded, cull_front, skip_vertex_transform;
 uniform float wide = 0.012;
 void vertex() {
 	VERTEX = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz + normalize(MODELVIEW_NORMAL_MATRIX * NORMAL) * wide;
-	VERTEX.z -= wide * 6.0;      // behind the skin: else it comes through where that is bumpy
+	VERTEX.z -= wide * 10.0;      // behind the skin: else it comes through where that is bumpy
 }
 void fragment() { ALBEDO = vec3(0.012, 0.01, 0.02); }"
 
@@ -122,6 +123,9 @@ func _make(job: Dictionary) -> String:
 		var loops := body.player.get_animation(move).loop_mode != Animation.LOOP_NONE or _goes_round(move)
 		clips[move] = {"loop": n} if loops else {"active": range(n).map(func(i: int) -> float: return float(i) / maxi(n - 1, 1))}
 		speeds[move] = clampf(n / body.player.get_animation(move).length, 1.0, 60.0)
+	var many: int = (1 if still else moves.size() * int(job.frames)) * VIEWS[job.view].size()
+	if many * float(job.height) * job.height > MOST_WORK:
+		return "that is too much at once: %d pictures of %d px. Take fewer moves (moves=), fewer frames or a smaller height, or make them in several calls with different names" % [many, job.height]
 	var painted: bool = job.look == "painted"
 	var j := SprBake.DEFAULTS.merged({"clips": clips, "height_px": int(job.height), "body_m": TALL_M, "views": VIEWS[job.view], "width": 1024,
 		"steps": 4 if job.height >= 80 else 3, "speck": 20 if job.height >= 80 else SprInk.SPECK, "colours": 24 if job.height >= 80 else 16}, true)
@@ -265,7 +269,7 @@ func _frames(clips: Dictionary, names: Dictionary, speeds: Dictionary, job: Dict
 					n, f[0], f[1], f[2], f[3], half - f[4], above - f[5], half * 2 - f[2], above + below - f[3]])
 				frames.append("{\n\"duration\": 1.0,\n\"texture\": SubResource(\"f%d\")\n}" % n)
 			moves.append("{\n\"frames\": [%s],\n\"loop\": %s,\n\"name\": &\"%s\",\n\"speed\": %.2f\n}" % [", ".join(frames), phase == "loop", clip.c_escape(), speeds[names[clip]]])
-	var text := "[gd_resource type=\"SpriteFrames\" format=3]\n\n[ext_resource type=\"Texture2D\" path=\"%s.png\" id=\"1\"]\n\n%s\n[resource]\nanimations = [%s]\nmetadata/feet = %.1f\n" % [job.res, "\n".join(parts), ", ".join(moves), (above + below) / 2.0 - above]
+	var text := "[gd_resource type=\"SpriteFrames\" format=3]\n\n[ext_resource type=\"Texture2D\" path=\"%s.png\" id=\"1\"]\n\n%s\n[resource]\nanimations = [%s]\nmetadata/feet = %.1f\nmetadata/painted = %s\n" % [job.res, "\n".join(parts), ", ".join(moves), (above + below) / 2.0 - above, job.look == "painted"]
 	FileAccess.open(job.out + ".tres", FileAccess.WRITE).store_string(text)
 	return (above + below) / 2.0 - above
 

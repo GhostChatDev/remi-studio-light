@@ -39,6 +39,8 @@ func _init(lines: Array) -> void:
 		skin = AnimatedSprite2D.new()
 		skin.sprite_frames = load(PICTURES)
 		skin.offset.y = skin.sprite_frames.get_meta("feet", 0.0)
+		if skin.sprite_frames.get_meta("painted", false):
+			skin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		hero.set_skin(skin)                    # not add_child: only so the kit leaves out its own stand-in
 	else:
 		hero.painter = _hero

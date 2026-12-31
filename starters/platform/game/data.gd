@@ -8,7 +8,7 @@ const START: String = "Jump to begin"
 const WON: String = "You are out!"
 
 const TILE: int = 24
-const THUMBS: Array[Array] = [["A", "JUMP"]]
+const THUMBS: Array[Array] = [["A", "JUMP"]]      # a dash needs one too: ["B", "DASH"]
 const BACK_STEPS: int = 24                 # from a fall to the next try
 
 ## Every name of ActFeel (kit/action/act_feel.gd) can stand here.

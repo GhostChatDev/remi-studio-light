@@ -131,9 +131,9 @@ test('a plan is found by the words people use', async () => {
   assert.equal((list.text.match(/^\d+\. /gm) ?? []).length, PLANS.length);
   // As people ask, also children and with typing errors.
   const asked = { 1: ['a jumping game', 'jump and run', 'platfromer'], 3: ['rougelike'], 6: ['spaceship game', 'bullethell'], 7: ['autorunner', 'vertical jumper'], 8: ['racing', 'car game'], 10: ['scary game', 'make me a game where you run away from a monster'],
-    12: ['tower defense', 'towerdefence', 'defend my castle'], 13: ['a farming game', 'fishing'], 14: ['card game'], 15: ['fighting game', 'figthing game'], 17: ['bullet heaven'], 18: ['a shooting game from above'], 19: ['stealth'], 21: ['rpg'],
+    12: ['tower defense', 'towerdefence', 'defend my castle'], 13: ['a farming game', 'fishing'], 14: ['card game'], 15: ['fighting game', 'figthing game', 'boxing'], 17: ['bullet heaven'], 18: ['a shooting game from above'], 19: ['stealth'], 21: ['rpg'],
     23: ['match 3', 'bubble shooter'], 24: ['build a city'], 26: ['soccer'], 27: ['co op', 'game for two players'], 33: ['33', 'bomb game'], 34: ['snake', 'brick breaker'], 35: ['idle game'], 36: ['chess', 'solitaire'], 37: ['quiz'], 38: ['escape room', 'point and click adventure'],
-    39: ['building game'], 40: ['cooking game'], 41: ['rts'], 42: ['mini golf', 'pinball'], 43: ['virtual pet'], 44: ['hack and slash'] };
+    39: ['building game', 'dig and build'], 40: ['cooking game'], 41: ['rts'], 42: ['mini golf', 'pinball'], 43: ['virtual pet', 'cat game'], 44: ['hack and slash'] };
   const { findPlans } = await import('../light/tools.mjs');
   for (const [number, ways] of Object.entries(asked)) for (const way of ways) assert.equal(findPlans(way)[0]?.p.number, number, way);
   for (const [said, head] of [['tower defense', '12.'], ['33', '33.'], ['quiz', '37.']]) {
@@ -144,8 +144,9 @@ test('a plan is found by the words people use', async () => {
     assert.doesNotMatch(got.text, /<studio>/);
     assert.match(got.text, /"[^"]*the refs\/studio\/studio\.mjs" start_game/, 'a path with a space stands in quotes');
   }
-  const several = await door(work, ['game_plan', '{"kind":"explore a castle"}']);
+  const several = await door(work, ['game_plan', '{"kind":"flying"}']);        // in doubt it asks back, it does not guess
   assert.equal(several.ok, true);
+  assert.match(several.text, /^Several plans fit/);
   assert.equal((await door(work, ['game_plan', '{"kind":"zzzz"}'])).ok, false);
 });
 
@@ -201,6 +202,13 @@ func _init() -> void:
     assert.equal(readFileSync(join(game, 'art', 'mine.png'), 'utf8'), 'mine');
     assert.equal((await door(game, ['sprites', JSON.stringify({ ...given, replace: true })])).ok, true);
     assert.equal((await door(game, ['sprites', JSON.stringify(given)])).ok, true, 'its own pictures it makes anew');
+  });
+  test('far too much at once is refused before the work, not after ten minutes', async () => {
+    const before = Date.now();
+    const got = await door(game, ['sprites', JSON.stringify({ file: body, name: 'huge', view: 'eight', height: 320, frames: 24 })]);
+    assert.equal(got.ok, false);
+    assert.match(got.text, /too much at once/);
+    assert.ok(Date.now() - before < 60_000);
   });
   test('what goes round goes round, what is done once is done once', () => {
     writeFileSync(join(game, 'words.gd'), `extends SceneTree
@@ -370,6 +378,27 @@ describe('one more foe', () => {
     assert.match(got.text, /side-action/);
     assert.equal(cast(), was);
   });
+});
+
+describe('the two starts stay whole when somebody changes numbers', () => {
+  const change = (kind, from, to, words, more = () => {}) => async () => {
+    const game = join(work, `changed ${kind} ${words.replaceAll('/', ' ')}`);
+    mkdirSync(game);
+    assert.equal((await door(game, ['start_game', JSON.stringify({ kind, title: 'A long name for a small game that somebody loves very much' })])).ok, true);
+    const file = join(game, 'game', 'data.gd'), text = readFileSync(file, 'utf8');
+    assert.ok(text.includes(from), `${from} is not in data.gd`);
+    writeFileSync(file, text.replace(from, to));
+    more(game);
+    const got = await door(game, ['check_game', JSON.stringify({ words })]);
+    assert.equal(got.ok, true, bad(got));
+    assert.doesNotMatch(got.text, /NOT CHECKED: kit\/sound\/songs/);
+  };
+  test('platform: a slower hero', change('platform', '"run_speed": 2.4', '"run_speed": 2.0', 'tests/test_rooms'));
+  test('platform: a third room without lever and door', change('platform', '#.........L....D...#', '#..................#', 'tests/test_rooms tests/test_play', (game) => {
+    const file = join(game, 'game', 'data.gd');
+    writeFileSync(file, readFileSync(file, 'utf8').replaceAll('#........###...D...#', '#........###.......#').replaceAll('#.P...^..###...D.G.#', '#.P...^..###.....G.#'));
+  }));
+  test('blank: a small board full of stones ends its check', change('blank', 'STONES: int = 9 ', 'STONES: int = 30 ', 'tests/test_rules'));
 });
 
 describe('a new game of every kind, from the read-only studio', () => {

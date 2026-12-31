@@ -15,7 +15,7 @@ var _old: int = 0
 
 func _ready() -> void:
 	ActInput.setup()
-	TchPad.begin({"play": {"move": "cross", "buttons": GameData.THUMBS}, "menu": {"move": "cross", "buttons": [["A", "OK"]]}})
+	TchPad.begin({"play": {"move": "cross", "buttons": GameData.THUMBS}, "menu": {"move": "", "buttons": [["A", "JUMP"]]}})
 	TchPad.use("menu")
 	_open(0)
 
@@ -34,6 +34,16 @@ func _open(which: int) -> void:
 	room.left.connect(_next)
 	room.fell.connect(func() -> void: falls += 1)
 	add_child(room)
+
+
+## A tap on the title starts, too. And while the game is being made the keys 1 to 9 open that room: look '{"do":["tap jump at 5","tap 3 at 15"]}'.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch and event.pressed and not playing:
+		_begin()
+	elif event is InputEventKey and event.pressed and not event.echo and playing and OS.is_debug_build():
+		var which: int = event.keycode - KEY_1
+		if which >= 0 and which < mini(9, GameData.ROOMS.size()):
+			_open.call_deferred(which)
 
 
 func _next() -> void:
@@ -79,4 +89,6 @@ func _draw() -> void:
 
 
 func _line(text: String, y: float, size: int, wide: float) -> void:
+	while size > 8 and ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > wide - 16.0:
+		size -= 1                              # a long name gets smaller letters
 	draw_string(ThemeDB.fallback_font, Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, wide, size, GameData.TEXT)

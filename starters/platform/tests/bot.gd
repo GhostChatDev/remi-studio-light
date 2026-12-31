@@ -2,7 +2,7 @@ class_name WalkBot
 extends RefCounted
 ## Goes to the lever first, then to the way out, and jumps when a wall, a hole or spikes come. No help from outside: it presses what a player presses.
 
-const LOOK: int = 30                       # px ahead
+const LOOKS: Array[int] = [30, 10, 20, 45, 60]      # px ahead at which it jumps; after a fall it tries the next one
 
 var room: GameRoom
 var _held: int = 0
@@ -15,8 +15,10 @@ func think() -> int:
 	var way := int(signf(goal.x - hero.position.x)) if absf(goal.x - hero.position.x) > 6.0 else 0
 	var bits := ActInput.RIGHT if way > 0 else (ActInput.LEFT if way < 0 else 0)
 	var feet := Vector2i(hero.position)
-	var ahead := Rect2i(feet.x + (4 if way > 0 else -4 - LOOK), feet.y - 26, LOOK, 24)
-	var danger := map.solid(ahead) or map.touches(ahead, ActMap.SPIKES)
+	var look := LOOKS[room.falls % LOOKS.size()]
+	var ahead := Rect2i(feet.x + (4 if way > 0 else -4 - look), feet.y - 26, look, 24)
+	var ground := Rect2i(feet.x + (6 if way > 0 else -6 - 8), feet.y + 2, 8, GameData.TILE * 3)
+	var danger := map.solid(ahead) or map.touches(ahead, ActMap.SPIKES) or not map.solid(ground)
 	if hero.on_floor and _held <= 0 and danger:
 		_held = 26
 	elif hero.on_floor and _held < 22:

@@ -109,7 +109,11 @@ async function startGame(ctx, { kind, folder = '.', title, kits }) {
 async function checkGame(ctx, { words }) {
   needGodot();
   outside(ctx.project);                                            // ctx.project refuses with its own words when this is no game
-  return theirs(ctx, 'studio', 'check', words ? { words } : {});
+  const got = await theirs(ctx, 'studio', 'check', words ? { words } : {});
+  // Songs that the studio does not carry along: a new game never asked for them.
+  let songs = 0;
+  const text = got.text.split('\n').filter((l) => !(/^\s*NOT CHECKED: kit\/sound\/(songs|bands)\/\S+ is not in a copy/.test(l) && ++songs)).join('\n');
+  return songs ? { ...got, text: text.replace(/\n(?=CHECK: )/, `\n      ${songs} songs of kit sound are not in this studio and were not checked. Nothing to do, unless the game shall play one (SndBox, SndBand): then kit/sound/tools/make_sounds.gd makes it.\n`) } : got;
 }
 
 /** A few presses that start the game and move in it: most kinds start with jump; some have other keys. */
@@ -224,7 +228,7 @@ async function sprites(ctx, { file, name, look: style = 'pixel', view = 'side', 
   needGodot();
   const project = outside(ctx.project);
   const body = resolve(ctx.cwd, file);
-  if (!['.glb', '.gltf'].includes(extname(body).toLowerCase()) || !existsSync(body)) throw new Refusal(`${file} is no 3D file (.glb, .gltf) that is there. No 3D body yet? python3 -B ${quoted(join(HOME, 'tools/painted/frog.py'))} bodies/hero.glb makes one from numbers with eight moves (needs numpy and Pillow); how to make your own from it: handbook what="43 §9".`, 2);
+  if (!['.glb', '.gltf'].includes(extname(body).toLowerCase()) || !existsSync(body)) throw new Refusal(`${file} is no 3D file (.glb, .gltf) that is there. No 3D body yet? python3 -B ${quoted(join(HOME, 'tools/painted/frog.py'))} bodies/hero.glb makes one from numbers with eight moves (needs numpy and Pillow; the word bare at the end: without his sword); how to make your own from it: handbook what="43 §9".`, 2);
   if (!/^[a-z][a-z0-9_]*$/.test(name)) throw new Refusal('name= is small letters, numbers and _: hero, foe_bat.', 2);
   const taken = ['.png', '.json', '.tres'].filter((e) => existsSync(join(project, 'art', name + e)));
   if (taken.length && !taken.includes('.tres') && !replace) throw new Refusal(`art/${name}${taken[0]} is there already and was not made by this tool: the game may need it as it is. Take another name (${name}_new), or say replace=true.`);
@@ -243,7 +247,7 @@ async function sprites(ctx, { file, name, look: style = 'pixel', view = 'side', 
     writeFileSync(job, JSON.stringify({ file: body, out, res: `res://art/${name}`, preview, look: style, view, height, frames, moves: [...new Set(moves)], turn, bright, line }));
     const said = await ctx.godot(['-s', SPRITES, '--', job], { project: room, screen: true, limit: 600_000 });
     const made = /^SPRITES (.*)$/m.exec(said.text), wrong = /^WRONG (.*)$/m.exec(said.text);
-    if (!made) throw new Refusal(wrong ? `No pictures: ${wrong[1]}.` : `The pictures could not be made.\n${said.text.trim().split('\n').slice(-5).join('\n')}`);
+    if (!made) throw new Refusal(wrong ? `No pictures: ${wrong[1]}.` : said.late ? 'No pictures: it took longer than 10 minutes. Take fewer moves, fewer frames or a smaller height.' : `The pictures could not be made.\n${said.text.trim().split('\n').slice(-5).join('\n')}`);
     const { pictures, width, height: tall, moves: names, shown, dark, still, feet } = JSON.parse(made[1]);
     await ctx.godot(['--import'], { project, limit: 300_000 });
     const some = names.length > 24 ? `${names.slice(0, 24).join(', ')} and ${names.length - 24} more` : names.join(', ');
@@ -284,7 +288,7 @@ function near(a, b) {
 
 /** The plans for what somebody asked for, the best first, with points. 100: it is called just so. */
 export function findPlans(kind, all = plans()) {
-  const asked = bare(kind.slice(0, 200)), tight = asked.replaceAll(' ', '');
+  const asked = bare(kind.slice(0, 200)), tight = asked.split(' ').filter((w) => !FILLER.has(w)).join('');
   const words = [...new Set(asked.split(' ').filter((w) => !FILLER.has(w)).map(root))].filter((w) => w.length > 1);
   const known = all.map((p) => {
     const called = [p.title, ...p.also.split(',')].map(bare);
@@ -294,16 +298,17 @@ export function findPlans(kind, all = plans()) {
   const weight = new Map(words.map((w) => [w, rare(w)]));
   const total = words.reduce((sum, w) => sum + weight.get(w), 0) || 1;
   return known.map(({ p, called, phrases }) => {
-    if (asked === p.number || called.includes(asked) || (tight.length > 3 && called.some((c) => c.replaceAll(' ', '') === tight))) return { p, n: 100 };
-    let best = 0;
+    if (asked === p.number || called.includes(asked) || (tight.length > 3 && called.some((c) => c.replaceAll(' ', '') === asked.replaceAll(' ', '') || c.split(' ').filter((w) => !FILLER.has(w)).join('') === tight))) return { p, n: 100, sure: true };
+    let best = 0, sure = false;
     for (const phrase of phrases) {
       const hit = words.filter((w) => phrase.some((x) => near(w, x)));
       const left = phrase.filter((x) => !words.some((w) => near(w, x))).length;
+      sure ||= hit.length === words.length && left <= (words.length > 1 ? 1 : 0);
       best = Math.max(best, (hit.reduce((sum, w) => sum + weight.get(w), 0) / total) * (left === 0 ? 1 : 0.8 ** left) * 90);
     }
-    const joined = tight.length > 5 && called.some((c) => near(tight, c.replaceAll(' ', ''))) ? 85 : 0;
+    const joined = tight.length > 6 && called.some((c) => near(tight, c.split(' ').filter((w) => !FILLER.has(w)).join(''))) ? 85 : 0;
     const anywhere = words.filter((w) => phrases.some((f) => f.some((x) => near(w, x)))).reduce((sum, w) => sum + weight.get(w), 0) / total;
-    return { p, n: Math.max(best, joined) + anywhere * 9 };
+    return { p, n: Math.max(best, joined) + anywhere * 9, sure: sure || joined > 0 };
   }).filter((b) => b.n > 12).sort((a, b) => b.n - a.n);
 }
 
@@ -315,14 +320,14 @@ function gamePlan(ctx, { kind }) {
   if (!found.length) return { text: `No plan has the words "${kind.slice(0, 80)}". Take the nearest by its number; if none is near, start_game kind blank is an empty 2D game to begin with. There is:\n${names}`, red: true };
   const [best, next] = found;
   const others = found.slice(1, 5).filter((b) => b.n > 30).map((b) => `${b.p.number}. ${b.p.title}`);
-  if (best.n >= 60 && (!next || best.n === 100 || best.n - next.n > 4)) return { text: best.p.text + (others.length ? `\n\nAlso near: ${others.join('; ')}.` : '') };
+  if (best.sure && best.n >= 60 && (!next || best.n === 100 || best.n - next.n > 4)) return { text: best.p.text + (others.length ? `\n\nAlso near: ${others.join('; ')}.` : '') };
   return { text: `Several plans fit "${kind.slice(0, 80)}". Take the one that fits best and ask again with its number:\n${found.slice(0, 5).map((b) => `${b.p.number}. ${b.p.title}: ${b.p.line}`).join('\n')}` };
 }
 
 async function handbook(ctx, { words: asked, what, game, job, from }) {
   const words = asked?.slice(0, 200);                              // a search of more words finds nothing and takes minutes
   const got = what ? await theirs(ctx, 'handbook', 'read', { what }) : words ? await theirs(ctx, 'handbook', 'find', { words }) : await theirs(ctx, 'handbook', 'routes', { ...(game ? { game } : {}), ...(job ? { job } : {}) });
-  return { ...got, text: cut(got.text.trimEnd(), { from, max: 4500 }) };
+  return { ...got, text: cut(got.text.trimEnd().replace(/<studio>\/([\w./-]*\w)/g, (_, path) => quoted(join(HOME, path))), { from, max: 4500 }) };
 }
 
 function help(ctx, { tool }) {

@@ -41,6 +41,8 @@ func _ready() -> void:
 		hero.sprite_frames = load(PICTURES)
 		hero.offset.y = hero.sprite_frames.get_meta("feet", 0.0)
 		hero.z_index = 1
+		if hero.sprite_frames.get_meta("painted", false):
+			hero.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		add_child(hero)
 	_new()
 
@@ -160,4 +162,6 @@ func _draw() -> void:
 
 
 func _line(text: String, y: float, size: int) -> void:
+	while size > 10 and ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > get_viewport_rect().size.x - 40.0:
+		size -= 2                          # a long name gets smaller letters
 	draw_string(ThemeDB.fallback_font, Vector2(0, y), text, HORIZONTAL_ALIGNMENT_CENTER, get_viewport_rect().size.x, size, GameData.TEXT)

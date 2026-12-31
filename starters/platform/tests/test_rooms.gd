@@ -2,6 +2,20 @@ extends TestKit
 ## Every room is whole, and a player who presses what everybody presses gets through.
 
 const MOST_STEPS: int = 60 * 20            # 20 s for a room
+## Only for this test, so the rooms of the game can be what they like.
+const TRIAL: Array = [
+	"####################",
+	"#.........D........#",
+	"#.........D........#",
+	"#.........D........#",
+	"#.........D........#",
+	"#.........D........#",
+	"#.........D........#",
+	"#.........D........#",
+	"#.........D........#",
+	"#.L..P..^.D......G.#",
+	"####################",
+]
 
 
 func run() -> void:
@@ -24,20 +38,23 @@ func run() -> void:
 		room.queue_free()
 		await frames(2)
 
-	var last := GameRoom.new(GameData.ROOMS[2])
-	root.add_child(last)
+	var room := GameRoom.new(TRIAL)
+	var hands := [0]
+	room.hero.control = func() -> int: return hands[0]
+	root.add_child(room)
 	await frames(2)
-	last.hero.control = func() -> int: return 0
-	last.hero.place(last.map.spawn("G"))
-	last.hero.place(Vector2(13.5, 10) * GameData.TILE)
-	last.hero.control = func() -> int: return ActInput.RIGHT
-	await frames(60)
-	check(last.hero.position.x < 15.5 * GameData.TILE and not last.pulled, "a shut door holds him")
-	last.hero.place(Vector2(5.0, 10) * GameData.TILE)
-	await frames(30)
-	check(last.falls > 0, "spikes hurt")
-	await frames(GameData.BACK_STEPS)
-	last.hero.control = func() -> int: return 0
-	await frames(GameData.BACK_STEPS + 4)
-	check(last.hero.position.distance_to(last.map.spawn("P")) < GameData.TILE * 5 and last.hero.st != "dead", "and he stands at the start again")
-	last.queue_free()
+	var start := room.map.spawn("P")
+	room.hero.place(Vector2(9.5, 10) * GameData.TILE)
+	hands[0] = ActInput.RIGHT
+	await frames(40)
+	check(room.hero.position.x < 10.5 * GameData.TILE and not room.pulled, "a shut door holds him")
+	hands[0] = 0
+	room.hero.place(Vector2(8.5, 10) * GameData.TILE)
+	await frames(20)
+	check(room.falls == 1, "spikes hurt")
+	await frames(GameData.BACK_STEPS + 10)
+	check(room.hero.position.distance_to(start) < GameData.TILE and room.hero.st != "dead", "and he stands at the start again")
+	room.hero.place(room.map.spawn("L"))
+	await frames(4)
+	check(room.pulled and room.door.all(func(plank: ActSolid) -> bool: return not plank.on), "the lever opens the door")
+	room.queue_free()

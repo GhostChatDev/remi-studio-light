@@ -1,5 +1,6 @@
 class_name SprFont
 extends RefCounted
+## Sharp letters: texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST on the node that draws them, else they get soft edges.
 ## Two pixel fonts as data: 5 x 7 with capitals, small letters, digits, signs and the accents of European languages,
 ## and 3 x 5 for tight places (capitals and digits).
 ##   SprFont.draw(self, "Round 1", Vector2(10, 10), Color.WHITE)                       from _draw

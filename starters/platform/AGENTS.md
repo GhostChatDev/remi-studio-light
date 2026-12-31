@@ -12,7 +12,7 @@ A 2D game in Godot 4.7 from the side, made from the platform start: run, jump, s
 |---|---|
 | Play | `godot` |
 | Test all | `godot --headless -s tools/studio.gd -- check` (`check rooms`: only those) |
-| See it | the studio's tool `look`: `tap jump at 10`, `hold right at 30 for 90` are the hands |
+| See it | the studio's tool `look`: `tap jump at 10`, `hold right at 30 for 90` are the hands; `tap 3 at 20` opens room 3 |
 | Godot tools | `node tools/godot/cli.mjs list` |
 | Apps | `node tools/apps/games.mjs android`, also `mac windows linux web ios`: into `build/apps` |
 
@@ -26,9 +26,10 @@ A 2D game in Godot 4.7 from the side, made from the platform start: run, jump, s
 | Title, next room, end | `game/main.gd` |
 | The test player | `tests/bot.gd` |
 
-- He already has more moves (`off` in `HERO`): double jump, wall jump, dash, ledges. Take a name out of the list and he can do it.
+- He already has more moves (`off` in `HERO`): double jump, wall jump, dash, ledges. Take a name out of the list and he can do it; for a phone the dash also needs its button in `THUMBS`.
 - His pictures: the studio's tool `sprites` turns a 3D body with bones into 2D pictures. With `name` hero, `view` side and `height` about 34 they lie in `art/hero.*` and he wears them at once. The game stays 2D.
 - Kits lie in `kit/` and stay unchanged; more of them: the studio's tool `add`, what=kit.
+- The test player is simple. If he fails in a room that a person can do, teach him (`tests/bot.gd`) or give the test a list of presses for it; do not make the room easier for him.
 - After a change of the rules the old tests are changed with them, never taken out to get green.
 - Own names, looks and tunes only.
 

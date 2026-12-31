@@ -75,6 +75,10 @@ export const MEND = [
 
 // Lines that send the reader to what is only in the full studio, or not to the light one's own way.
 MEND.push({ file: '43-HERO-FROM-PICTURES.md', find: '`python3 tools/painted/frog.py art/frog.glb` makes a whole hero', put: '**For a 2D game:** `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb`, then the tool `sprites` makes flat pictures of him: `{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}`. They lie in `art/hero.png` and `.tres` for an AnimatedSprite2D. The script makes a whole hero' });
+// A farmer or a teacher needs no sword: `frog.py bodies/hero.glb bare`.
+for (const [find, put] of [['import bones, glb\n', "import bones, glb\nBARE = 'bare' in sys.argv                                    # without the sword: for games where nobody fights\n"], ["    b.tube('grip',", "    if BARE:\n        return b\n    b.tube('grip',"],
+  ["s.lay(c['grip'], BROWN, strokes=40); s.lay(c['guard'], GOLD, strokes=60)", "BARE or (s.lay(c['grip'], BROWN, strokes=40), s.lay(c['guard'], GOLD, strokes=60))"], ["    s.lay(c['blade'], STEEL, (150, 168, 190), strokes=160, lean=.1); s.save(to)", "    BARE or s.lay(c['blade'], STEEL, (150, 168, 190), strokes=160, lean=.1)\n    s.save(to)"]]) MEND.push({ file: 'tools/painted/frog.py', find, put });
+MEND.push({ file: 'proof/arcade/kit/sprite/spr_font.gd', find: 'extends RefCounted\n', put: 'extends RefCounted\n## Sharp letters: texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST on the node that draws them, else they get soft edges.\n' });
 MEND.push({ file: 'tools/godot/README.md', find: 'from a clone', put: 'from a clone of the full studio' });
 MEND.push({ file: 'tools/studio.gd',
   find: '\t\tif FileAccess.file_exists(home.path_join(file)) and not FileAccess.file_exists(folder.path_join(file)):\n\t\t\t_copy(home.path_join(file), folder.path_join(file))',

@@ -7,7 +7,7 @@ func run() -> void:
 	var least := GameData.STEPS
 	for number in 300:
 		var game := GameRules.new(number)
-		check(game.lights.size() == GameData.LIGHTS and game.stones.size() == GameData.STONES, "board %d is whole" % number) if number < 3 else null
+		check(game.lights.size() == GameData.LIGHTS and game.stones.size() == GameData.STONES, "board %d is whole: %d lights, %d stones (if not, SIZE is too small for them)" % [number, game.lights.size(), game.stones.size()]) if number < 3 else null
 		while not game.over():                             # always to the nearest light
 			var ways := game.lights.map(func(l: Vector2i) -> Array[Vector2i]: return game.way_to(l))
 			ways.sort_custom(func(a: Array, b: Array) -> bool: return a.size() < b.size())

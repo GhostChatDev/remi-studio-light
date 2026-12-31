@@ -57,7 +57,7 @@ Also called: explore and unlock, ability gates, one big map, castle exploring, b
 - Full small game rooms: about 120
 - Full small game length: 4-6 hours
 
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero_new","look":"pixel","view":"side","height":72,"frames":8}'`. 72 px is the starter hero's height. Its move names differ, so wire yours in. Doors, walls and seats are drawn by code.
+**Pictures:** the start draws and bakes its own bodies, 72 px tall: change `BODY` in `game/hero_body.gd` and the other `*_body.gd`. A further figure or thing from a 3D file: `node <studio>/studio.mjs sprites '{"file":"bodies/friend.glb","name":"friend","look":"pixel","view":"side","height":72}'`; a first body: `python3 -B <studio>/tools/painted/frog.py bodies/friend.glb` (43 §9). Doors, walls and seats: code.
 **Build order:**
 1. Draw the map on a grid, then as text rooms. Test: every room is reachable.
 2. Add two skills and their gates. Test: each gate is shut without its skill.
@@ -72,7 +72,7 @@ Also called: explore and unlock, ability gates, one big map, castle exploring, b
 
 **Ready prompt:**
 ```
-Make {NAME}, a 2D explore and unlock adventure. The hero is {HERO}, the world is {WORLD}. Start with the studio tool start_game, kind castle (node <studio>/studio.mjs TOOL '{json}'), then read its AGENTS.md. First version: 10 rooms, 2 new skills, 1 boss, a rest seat, a map that fills in. Show each locked way before the player gets its skill. Save seats at most 3-4 minutes apart. Test without a screen that every room can be reached and left, in every skill order you allow. Never weaken a test. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. After every step run check_game and look. Our own names, looks and music. The game stays 2D.
+Make {NAME}, a 2D explore and unlock adventure. The hero is {HERO}, the world is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"castle","title":"{NAME}"}', then read its AGENTS.md. First version: 10 rooms, 2 new skills, 1 boss, a rest seat, a map that fills in. Show each locked way before the player gets its skill. Save seats at most 3-4 minutes apart. Test without a screen that every room can be reached and left, in every skill order you allow. Never weaken a test. The start draws its own hero and foes: change BODY in game/hero_body.gd and the other *_body.gd and bake them as its AGENTS.md says. The studio tool sprites (a 3D body becomes 2D pictures) is for further figures and things. After every step run check_game and look. Our own names, looks and music. The game stays 2D.
 ```
 **Read more:** 02 genre 2, 38 §1, 38 §3, 38 §4, 18 recipe 1, 42 A5
 
@@ -93,7 +93,7 @@ Also called: run based action, one more run, random dungeon runs, pick one of th
 - Permanent power: at most 20-30% of the total
 - Full small game: 4 floors, 20 room pieces, 10 enemies, 30 upgrades, 2 bosses
 
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero_new","look":"pixel","view":"side","height":72,"frames":8}'`. 72 px is the starter hero's height. Wire in the new move names. Upgrade cards and crates are drawn by code.
+**Pictures:** the start draws and bakes its own bodies, 72 px tall: change `BODY` in `game/hero_body.gd` and the other `*_body.gd`. A further figure or thing from a 3D file: `node <studio>/studio.mjs sprites '{"file":"bodies/friend.glb","name":"friend","look":"pixel","view":"side","height":72}'`; a first body: `python3 -B <studio>/tools/painted/frog.py bodies/friend.glb` (43 §9). Upgrade cards and crates: code.
 **Build order:**
 1. Make a floor plan from a seed. Test: same seed, same floor.
 2. Fill it with hand made rooms. Test: 1,000 seeds can all be finished.
@@ -108,7 +108,7 @@ Also called: run based action, one more run, random dungeon runs, pick one of th
 
 **Ready prompt:**
 ```
-Make {NAME}, a 2D action roguelite. The hero is {HERO}, the world is {WORLD}. Start with the studio tool start_game, kind castle (node <studio>/studio.mjs TOOL '{json}'), and read its AGENTS.md. First version: 1 floor, 20 hand made rooms in seeded order, 5 foes, 12 upgrades with a pick of 3, 1 boss, a small hub. Rooms take 30-90 s. Bonuses add, never multiply. Test without a screen: same seed gives the same run, and 1,000 seeds can be finished. Never weaken a test. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. After every step run check_game and look. Our own names and looks. The game stays 2D.
+Make {NAME}, a 2D action roguelite. The hero is {HERO}, the world is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"castle","title":"{NAME}"}', and read its AGENTS.md. First version: 1 floor, 20 hand made rooms in seeded order, 5 foes, 12 upgrades with a pick of 3, 1 boss, a small hub. Rooms take 30-90 s. Bonuses add, never multiply. Test without a screen: same seed gives the same run, and 1,000 seeds can be finished. Never weaken a test. The start draws its own hero and foes: change BODY in game/hero_body.gd and the other *_body.gd and bake them as its AGENTS.md says. The studio tool sprites (a 3D body becomes 2D pictures) is for further figures and things. After every step run check_game and look. Our own names and looks. The game stays 2D.
 ```
 **Read more:** 02 genre 3, 38 §5, 38 §6, 38 §7, 18 recipe 2
 
@@ -129,7 +129,7 @@ Also called: run and shoot, side scrolling shooter, jump and shoot, eight way sh
 - Full small game: 5 stages of 4-6 minutes
 - Weapons: 4
 
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero_new","look":"pixel","view":"side","height":72,"frames":8}'`. 72 px is the starter hero's height. Aiming poses are not in it: keep the starter's or add them to the 3D body. Crates, bullets and pickups are drawn by code.
+**Pictures:** the start draws and bakes its own bodies, 72 px tall: change `BODY` in `game/hero_body.gd` and the other `*_body.gd`. A further figure or thing from a 3D file: `node <studio>/studio.mjs sprites '{"file":"bodies/friend.glb","name":"friend","look":"pixel","view":"side","height":72}'`; a first body: `python3 -B <studio>/tools/painted/frog.py bodies/friend.glb` (43 §9). Crates, bullets and pickups: code.
 **Build order:**
 1. Tune run, jump and aim. Test: shots leave the barrel in all eight ways.
 2. Make guns a table. Test: measure damage of each in 2 s.
@@ -144,7 +144,7 @@ Also called: run and shoot, side scrolling shooter, jump and shoot, eight way sh
 
 **Ready prompt:**
 ```
-Make {NAME}, a 2D run and gun. The hero is {HERO}, the world is {WORLD}. Start with the studio tool start_game, kind run-shoot (node <studio>/studio.mjs TOOL '{json}'), and read its AGENTS.md. First version: 1 level of 4 minutes, 4 guns that each change where you stand, 3 foe kinds, 1 boss with breakable parts, 3 lives. Enemy bullets are bright, round and slower than yours. Boss warning 0.4-0.8 s. Test each rule without a screen and never weaken a test. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. After every step run check_game and look. Our own names, looks and music. The game stays 2D.
+Make {NAME}, a 2D run and gun. The hero is {HERO}, the world is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"run-shoot","title":"{NAME}"}', and read its AGENTS.md. First version: 1 level of 4 minutes, 4 guns that each change where you stand, 3 foe kinds, 1 boss with breakable parts, 3 lives. Enemy bullets are bright, round and slower than yours. Boss warning 0.4-0.8 s. Test each rule without a screen and never weaken a test. The start draws its own hero and foes: change BODY in game/hero_body.gd and the other *_body.gd and bake them as its AGENTS.md says. The studio tool sprites (a 3D body becomes 2D pictures) is for further figures and things. After every step run check_game and look. Our own names, looks and music. The game stays 2D.
 ```
 **Read more:** 02 genre 4, 37 part A, 36 §5, 18 recipe 5, 42 A3
 
@@ -200,7 +200,7 @@ Also called: shmup, bullet hell, space shooter, vertical shooter, plane shooter,
 - Stage length: 3-5 min
 - Full small game: 5 stages, 3 ships
 
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/ship.glb","name":"ship","look":"pixel","view":"above","height":32}'`. A still ship works, no bones needed: use the `still_up` picture. Bullets and gems are drawn by code.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/ship.glb","name":"ship","look":"pixel","view":"above","height":32}'`. A still ship works, no bones needed: use the `still_up` picture. No ship.glb yet: draw it by code first (`draw_colored_polygon`), or bring any `.glb` of your own. Bullets and gems are drawn by code.
 **Build order:**
 1. Fly and focus. Test: both speeds, ship stays on screen.
 2. Fire and pool shots. Test: the pool never grows past its cap.
@@ -236,7 +236,7 @@ Also called: endless runner, auto runner, one button game, jump and slide, run f
 - Restart: under 2 s
 - Full small game: 40 pieces, 3 themes
 
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero_new","look":"pixel","view":"side","height":72,"frames":8}'`. 72 px is the starter hero's height. Wire in the new move names. Boxes, coins and spikes are drawn by code.
+**Pictures:** the start draws and bakes its own bodies, 72 px tall: change `BODY` in `game/hero_body.gd` and the other `*_body.gd`. A further figure or thing from a 3D file: `node <studio>/studio.mjs sprites '{"file":"bodies/friend.glb","name":"friend","look":"pixel","view":"side","height":72}'`; a first body: `python3 -B <studio>/tools/painted/frog.py bodies/friend.glb` (43 §9). Boxes, coins and spikes: code.
 **Build order:**
 1. Set speed and its rise (the starter raises it by distance). Test: speed at 0, 500 and 1500 tiles.
 2. Keep two actions, jump and slide or cut. Test: each button does its one thing.
@@ -251,12 +251,12 @@ Also called: endless runner, auto runner, one button game, jump and slide, run f
 
 **Ready prompt:**
 ```
-Make {NAME}, a 2D endless runner. The hero is {HERO}, the world is {WORLD}. Start with the studio tool start_game, kind endless-run (node <studio>/studio.mjs TOOL '{json}'), and read its AGENTS.md. First version: 12 hand made pieces, coins, a best score, one tap restart under 2 s. At most two actions. Speed rises 2-4% every 10 s up to about 1.8 times. At top speed leave at least 0.35 s to react. Test without a screen that a bot passes every piece and every join. Never weaken a test. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. After every step run check_game and look. Our own names and looks. The game stays 2D.
+Make {NAME}, a 2D endless runner. The hero is {HERO}, the world is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"endless-run","title":"{NAME}"}', and read its AGENTS.md. First version: 12 hand made pieces, coins, a best score, one tap restart under 2 s. At most two actions. Speed rises 2-4% every 10 s up to about 1.8 times. At top speed leave at least 0.35 s to react. Test without a screen that a bot passes every piece and every join. Never weaken a test. The start draws its own hero and foes: change BODY in game/hero_body.gd and the other *_body.gd and bake them as its AGENTS.md says. The studio tool sprites (a 3D body becomes 2D pictures) is for further figures and things. After every step run check_game and look. Our own names and looks. The game stays 2D.
 ```
 **Read more:** 02 genre 7, 36 §1, 11 §6, 41 §3
 
 ## 8. Kart or combat racing (2D: top-down or side view)
-Also called: kart racing, top down racer, drift racing, item racing, combat racing, small car races, racing game, car game, race cars, karting, motorbike race
+Also called: kart racing, top down racer, drift racing, item racing, combat racing, small car races, racing game, car game, race cars, karting, motorbike race, driving game, where you drive, horse race, horse riding, boat race, truck game
 
 **In one line:** You are behind, grab a lucky item, and win at the line.
 **Start from:** `start_game` kind `blank`, an empty 2D game that already runs, top down. None of the other 2D kinds drives a car. Grip, drift, laps, items and rival drivers are all new. A side view racer could instead begin from `endless-run`, with lanes and ramps.
@@ -273,7 +273,7 @@ Also called: kart racing, top down racer, drift racing, item racing, combat raci
 - Race: 2-4 min
 - Full small game: 8 tracks, 6 racers, 6 items
 
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/kart.glb","name":"kart","look":"painted","view":"eight","height":64}'`. A still kart works, no bones needed: you get `still_down`, `still_right`, `still_up` and two diagonals; left is flip_h. Track, boxes and pads are drawn by code.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/kart.glb","name":"kart","look":"painted","view":"eight","height":64}'`. No kart.glb yet: draw it by code first, or bring any `.glb` of your own. A still kart works, no bones needed: you get `still_down`, `still_right`, `still_up` and two diagonals; left is flip_h. Track, boxes and pads are drawn by code.
 **Build order:**
 1. Drive with own grip: split speed into forward and side. Test: side speed dies off.
 2. Add drift and boost. Test: each tier at its time.
@@ -293,14 +293,14 @@ Make {NAME}, a 2D top down racing game. The driver is {HERO}, the world is {WORL
 **Read more:** 02 genre 8, 34 §1, 34 §3, 04 §4
 
 ## 9. Puzzle-platformer
-Also called: puzzle platformer, brain platform game, switches and crates, puzzle rooms, gravity flip puzzle, think and jump, side view puzzles, push boxes, crate pushing puzzle, logic platformer, sokoban style box puzzle
+Also called: puzzle platformer, brain platform game, switches and crates, puzzle rooms, gravity flip puzzle, think and jump, side view puzzles, push boxes, crate pushing puzzle, logic platformer, warehouse box pushing puzzle, maze, labyrinth, maze game
 
 **In one line:** Look, think, try, and see that the answer was there all the time.
 **Start from:** `start_game` kind `platform`: side view, run and jump, rooms of one screen as text, a lever that opens a door, a new try after a fall, a bot that solves every room. Nobody fights. New: the puzzle idea, crates, undo, reset by a button.
 **Already built:** kit `action`: text maps (`ActMap`) and single blocks that are doors, crates or moving platforms (`ActSolid`). Kit `touch`: thumb buttons. Kit `sound`: effects. Kit `test`: tests without a screen. The puzzle rules are new.
 **First version:** 1 idea (switches that open doors), 10 rooms, 2 twists, 1 reset button.
 **Numbers:** room solve time 1-5 min; 4-8 rooms per twist; 1 safe room for each new twist; reset 0.3 s; undo stack 100+ steps if moves are single steps; 1 core idea; full small game 6 twists and 50 rooms.
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":34,"moves":["idle","run","jump"]}'`: the start wears `art/hero.tres` by itself. No body yet: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` makes a frog; copy the script for your own (43 §9). Crates and switches: a still 3D thing works in `sprites` too, or draw them by code.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":34,"moves":["idle","run","jump"]}'`: the start wears `art/hero.tres` by itself. No body yet: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` makes a frog; copy the script for your own (43 §9). Crates and switches: a still 3D thing works in `sprites` too, or draw them by code.
 **Build order:**
 1. Room state as plain data: positions and switches. Test: load a room, read back the same state.
 2. Switch and door rule. Test: press the switch, the door is open.
@@ -323,7 +323,7 @@ Also called: horror platformer, scary side scroller, creepy platform game, dark 
 **Already built:** kit `action`: text maps and a camera. Kit `sound`: one place that plays effects and music. Kit `test`: tests without a screen. Add kit `stage` for rooms painted by code with one light whose power and swing you set. Hiding, chase and checkpoints are new.
 **First version:** 1 chapter, 5 rooms, 1 monster, 2 small puzzles, 1 chase, no words.
 **Numbers:** walk 2.5-4 tiles/s; run 5-6 tiles/s; jump 1.5-2.5 tiles; respawn 1-2 s with a fade; quiet time 30-90 s between scares; at most 1 big scare per 3-5 min; full small game 2-3 hours, 5 chapters, 3 chases.
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/child.glb","name":"hero","look":"pixel","view":"side","height":48,"frames":12,"moves":["idle","walk","run","jump"]}'`. A body comes from `python3 -B <studio>/tools/painted/frog.py bodies/child.glb` or your copy of it (43 §9). Lamps and furniture are layers of the `stage` place.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/child.glb","name":"hero","look":"pixel","view":"side","height":48,"frames":12,"moves":["idle","walk","run","jump"]}'`. A body comes from `python3 -B <studio>/tools/painted/frog.py bodies/child.glb bare` or your copy of it (43 §9). Lamps and furniture are layers of the `stage` place.
 **Build order:**
 1. Slow walk, run and low jump. Test: measured speeds and jump height match the numbers.
 2. Light and dark with the floor always visible. Test: each room has a light on the walking path.
@@ -339,7 +339,7 @@ Make {NAME}, a quiet 2D horror platformer. The hero is {HERO}, small and weak. T
 **Read more:** 02 genre 10, 04 §1, 05 §7, 11 §5, 36 §6
 
 ## 11. Top-down action-adventure
-Also called: top down adventure, overhead adventure, dungeons and keys, explore and fight, sword and map game, temple adventure, secrets and tools, adventure from above, adventure game, treasure hunt, explore an island from above
+Also called: top down adventure, overhead adventure, dungeons and keys, explore and fight, sword and map game, temple adventure, secrets and tools, adventure from above, adventure game, treasure hunt, explore an island from above, boat adventure
 
 **In one line:** A world of secrets where each new tool opens new places.
 **Start from:** `start_game` kind `blank`, an empty 2D game that already runs. `start_game` has no 2D top-down kind. New: 8-way walking, top-down rooms, sword arc, tools, keys and foes.
@@ -392,7 +392,7 @@ Also called: farming game, life sim, grow crops, cozy village game, farm and fri
 **Already built:** kit `tale`: talk, people, quests, bag, shop, crafting, a day clock and saves in three slots, from data; its rooms (`TalRoom`) are side view, do not use them. Adding it also brings `action`, `rpg`, `sound`, `touch`, `test`. Kit `rpg`: maps from text. Kit `sprite`: tiles and plants from lines of text. Crops are new.
 **First version:** 1 field, 4 crops, 3 townsfolk, 1 shop, 1 season of 10 days, sleep and save.
 **Numbers:** day 12-14 min real time; crops 3-12 days; season 28 days, or 10-14 when small; energy for 70-80% of the wishes; friendship 10 hearts; a scene every 2 hearts; full small game 8-10 people, 20 crops.
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/farmer.glb","name":"farmer","look":"pixel","view":"above","height":48,"moves":["idle","walk"]}'`. No body yet: `python3 -B <studio>/tools/painted/frog.py bodies/farmer.glb` makes a frog; copy the script for your own (43 §9). Crops, fences and houses: `SprPaint`, one picture per growth step.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/farmer.glb","name":"farmer","look":"pixel","view":"above","height":48,"moves":["idle","walk"]}'`. No body yet: `python3 -B <studio>/tools/painted/frog.py bodies/farmer.glb bare` makes a frog; copy the script for your own (43 §9). Crops, fences and houses: `SprPaint`, one picture per growth step.
 **Build order:**
 1. Walk on a text map. Test: walls and water stop the farmer.
 2. Day clock, sleep, new day. Test: one day passes in the set steps.
@@ -403,7 +403,7 @@ Also called: farming game, life sim, grow crops, cozy village game, farm and fri
 
 **Ready prompt:**
 ```
-Make {NAME}, a warm 2D farming life game seen from above. The farmer is {HERO}. The place is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"blank","title":"{NAME}","kits":["tale","sprite"]}'. It gives a small board game that runs; replace its rules, picture and tests with this game. Use tale for clock, talk, bag, shop and saves, not its side view rooms; read its files first. First version: 1 field, 4 crops of 3 to 8 days, 3 neighbors, 10 days, a day of 12 minutes, energy that forces choices. Save every night. Test every rule without a screen. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. After every step run check_game and look (give look your own key presses). Own names, looks and tunes. The game stays 2D.
+Make {NAME}, a warm 2D farming life game seen from above. The farmer is {HERO}. The place is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"blank","title":"{NAME}","kits":["tale","sprite"]}'. It gives a small board game that runs; replace its rules, picture and tests with this game. Use tale for clock, talk, bag, shop and saves; read its files first. It wants one room in world.json as start.room with a letter for each person, never drawn; your own state goes into now.farm and is saved along; screens.hud.shows hides what a farm has not. First version: 1 field, 4 crops of 3 to 8 days, 3 neighbors, 10 days, a day of 12 minutes, energy that forces choices. Save every night. Test every rule without a screen. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. After every step run check_game and look (give look your own key presses). Own names, looks and tunes. The game stays 2D.
 ```
 **Read more:** 02 genre 13, 08 §9, 22 §5, 23 §3, 39 §5
 
@@ -415,7 +415,7 @@ Also called: card battler, deck building, card combat run, build a deck, card du
 **Already built:** kit `sound`: effects and music. Kit `sprite`: small pictures from lines of text and pixel fonts. Kit `test`: tests without a screen. No kit has card rules.
 **First version:** 1 hero, 10 start cards, 20 reward cards, 5 enemies, 1 boss, 1 act of 8 rooms, 5 relics.
 **Numbers:** start deck 10 cards; hand 5; energy 3; a fight 3-6 turns; a run 30-60 min; 3 acts of about 15 rooms; rarity 60/30/10; elite every 4-6 rooms.
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/beast.glb","name":"beast","look":"pixel","view":"side","height":128,"moves":["idle","strike","hurt"]}'`. A body: copy `python3 -B <studio>/tools/painted/frog.py bodies/beast.glb` (43 §9). Cards are `Control` nodes with a frame, big short text and a small icon from `SprPaint`.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/beast.glb","name":"beast","look":"pixel","view":"side","height":128,"moves":["idle","strike","hurt"]}'`. A body: copy `python3 -B <studio>/tools/painted/frog.py bodies/beast.glb bare` (43 §9). Cards are `Control` nodes with a frame, big short text and a small icon from `SprPaint`.
 **Build order:**
 1. Battle as pure data: draw, play, discard, shuffle. Test: no card is lost or doubled.
 2. Effects and enemy intent. Test: a strike card does 6 damage; the shown intent happens.
@@ -431,7 +431,7 @@ Make {NAME}, a 2D card battle run. The hero is {HERO}. The world is {WORLD}. Sta
 **Read more:** 02 genre 14, 12 §3, 14 §4, 38 §5, 38 §7
 
 ## 15. Fighting game (2D, 1 vs 1)
-Also called: fighting game, versus fighter, 1 on 1 fight, duel game, martial arts fight, arena brawl for two, punch and kick game, fight game, two fighters, fighting with special moves
+Also called: fighting game, versus fighter, 1 on 1 fight, duel game, martial arts fight, arena brawl for two, punch and kick game, fight game, two fighters, fighting with special moves, boxing, boxing game, wrestling, karate
 
 **In one line:** Read the other one, block, and punish.
 **Start from:** `start_game` kind `duel`. A side view duel with blades: guard, rows of blows, a throw, sway, best of 3, a computer rival with levels. New: your own attack moves and frame numbers, a fighter select, a second player's controls, a training screen.
@@ -449,7 +449,7 @@ Also called: fighting game, versus fighter, 1 on 1 fight, duel game, martial art
 
 **Ready prompt:**
 ```
-Make {NAME}, a 2D one against one fighting game. The first fighter is {HERO}. The world is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"duel","title":"{NAME}"}', and read its AGENTS.md. First version: 2 fighters, 1 stage, light, heavy, 1 special, throw, block, best of 3, a computer rival and local two players. Fixed 60 Hz, whole frame counts. Light starts in 5 frames, heavy in 12, input buffer 4. No endless combo. Big touch buttons. Rules stay in game/, never change kit/ or weaken a test. Test rules without a screen. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. After every step run check_game, look and film. Own names, moves and looks. The game stays 2D.
+Make {NAME}, a 2D one against one fighting game. The first fighter is {HERO}. The world is {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"duel","title":"{NAME}"}', and read its AGENTS.md. First version: 2 fighters, 1 stage, light, heavy, 1 special, throw, block, best of 3, a computer rival and local two players. Fixed 60 Hz, whole frame counts. Light starts in 5 frames, heavy in 12, input buffer 4. No endless combo. Big touch buttons. Rules stay in game/, never change kit/ or weaken a test. Test rules without a screen. The start draws its own hero and foes: change BODY in game/hero_body.gd and the other *_body.gd and bake them as its AGENTS.md says. The studio tool sprites (a 3D body becomes 2D pictures) is for further figures and things. After every step run check_game, look and film. Own names, moves and looks. The game stays 2D.
 ```
 **Read more:** 02 genre 15, 32 §2, 32 §4, 32 §6, 34 §1, 35 §1, 36 §3
 
@@ -634,7 +634,7 @@ Also called: match three, falling blocks, puzzle board, swap puzzle, gem matchin
 **Already built:** no kit has board rules. `test` checks them without a screen, `sound` gives clicks and music, `sprite` paints pieces from text lines (`SprPaint`) and letters (`SprFont`).
 **First version:** one rule only (swap or falling), 1 board, 5 piece types, 10 levels.
 **Numbers:** board 7x7 to 9x9, or 10x20 for falling. 5-6 piece types. Swap 0.15-0.2 s. Clear 0.2-0.3 s. Fall 15-25 tiles/s. Hint after 4-6 s. Level 20-40 moves. Falling: 1 row per 0.8-1.0 s down to 0.05 s, lock delay 0.5 s.
-**Pictures:** draw the pieces with `SprPaint`, each with its own shape and color. A cheering side figure: `node <studio>/studio.mjs sprites '{"file":"bodies/friend.glb","name":"friend","look":"painted","view":"front","height":200,"moves":["idle","win"]}'`. First make the body: `python3 -B <studio>/tools/painted/frog.py bodies/friend.glb` gives a frog with these moves; copy the script for your own figure (43 §9).
+**Pictures:** draw the pieces with `SprPaint`, each with its own shape and color. A cheering side figure: `node <studio>/studio.mjs sprites '{"file":"bodies/friend.glb","name":"friend","look":"painted","view":"front","height":200,"moves":["idle","win"]}'`. First make the body: `python3 -B <studio>/tools/painted/frog.py bodies/friend.glb bare` gives a frog with these moves; copy the script for your own figure (43 §9).
 **Build order:**
 1. Board as numbers, find matches. Test: rows and columns of 3 are found.
 2. Gravity and refill. Test: no holes stay.
@@ -652,14 +652,14 @@ Make {NAME}, a 2D matching puzzle, in this empty folder. {HERO} cheers beside a 
 **Read more:** 02 genre 23, 14 §6, 04 §5, 40 §4, 43 §9
 
 ## 24. City builder / management
-Also called: city builder, town builder, village sim, management game, colony builder, build and grow, city game, build a city, building a town, build houses and roads, zoo builder, theme park
+Also called: city builder, town builder, village sim, management game, colony builder, build and grow, city game, build a city, building a town, build houses and roads, zoo builder, theme park, train game, railway builder, hospital builder
 
 **In one line:** Three huts become a busy town that you understand.
 **Start from:** `start_game` kind `blank`, an empty 2D game that already runs. `town` is 3D and no 2D kind builds on a grid. Building, needs and the economy are new.
 **Already built:** no kit has city rules. `rpg` offers `MonSave`, a save with a second copy. `sprite` paints tiles from text lines, `touch` gives thumb buttons, `sound` and `test` as usual.
 **First version:** 64x64 map, roads, 5 buildings, 3 resources, 3 milestones.
 **Numbers:** map 64x64 to 128x128. 3-6 resources. First need after 2-3 min. New building every 5-10 min. One tick each 1-2 s at 1x; speeds 1x, 2x, 3x. 50-200 walkers drawn. Full refund within 5 s, then 50%. Autosave every 5 min.
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/villager.glb","name":"villager","look":"pixel","view":"above","height":24,"frames":6,"moves":["walk"]}'`. This fits a flat grid; use `iso` only for a diamond map. Draw houses, roads and overlays as tiles. First make the body: `python3 -B <studio>/tools/painted/frog.py bodies/villager.glb` gives a frog with these moves; copy the script for your own figure (43 §9).
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/villager.glb","name":"villager","look":"pixel","view":"above","height":24,"frames":6,"moves":["walk"]}'`. This fits a flat grid; use `iso` only for a diamond map. Draw houses, roads and overlays as tiles. First make the body: `python3 -B <studio>/tools/painted/frog.py bodies/villager.glb bare` gives a frog with these moves; copy the script for your own figure (43 §9).
 **Build order:**
 1. Grid, place, remove, refund. Test: the refund is right before and after 5 s.
 2. Road link. Test: a house with no road gets nothing.
@@ -684,7 +684,7 @@ Also called: visual novel, story game, choice game, dating sim, interactive stor
 **Already built:** kit `tale` plays talks from a readable `talks.txt` with choices and moods (`TalTalk`), has a talk box with letters appearing and a log, portraits (`TalFace`: drawn faces, or your own picture for each mood under "faces" in people.json) and saves. Its talk speeds are fixed (about 20, 45, 90 a second, instant), so 35 needs your own box on `TalTalk`. It has 3 save slots, so many slots, thumbnails, auto mode and skip read lines are new. It brings `action`, `rpg`, `sound` and `touch` with it. Backgrounds are new.
 **First version:** 1 chapter, 3 characters, 4 backgrounds, 5 choices, 2 endings.
 **Numbers:** text 20-60 characters/s, default 35. Auto wait 1.5-3 s plus 0.03-0.05 s per character. 2-3 rows per line. A choice every 5-15 min. 3-5 endings in a full small game. 30-60 save slots. Text 28 px at 1080p, 32+ on phones.
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/mira.glb","name":"mira","look":"painted","view":"front","height":320,"frames":4,"moves":["idle"]}'`. First `python3 -B <studio>/tools/painted/frog.py bodies/mira.glb` makes a sample body (43 §9); copy it for your figure. Per mood, change its face and cut one frame to a png. Paint backgrounds by code.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/mira.glb","name":"mira","look":"painted","view":"front","height":320,"frames":4,"moves":["idle"]}'`. First `python3 -B <studio>/tools/painted/frog.py bodies/mira.glb bare` makes a sample body (43 §9); copy it for your figure. Per mood, change its face and cut one frame to a png. Paint backgrounds by code.
 **Build order:**
 1. Branch chart and script. Test: every talk can be reached and every path ends.
 2. Box and portraits. Test: the first press shows the line, the second goes on.
@@ -734,8 +734,8 @@ Also called: party game, couch co-op, local multiplayer, four player game, mini 
 **Start from:** `start_game` kind `platform`: side view rooms of one screen as text, run and jump, nobody fights. New: joining, one device per player, a shared camera and the rounds.
 **Already built:** `action` (the hero reads its buttons through a `control` callable, so each player can get its own device; `ActMap` builds levels from text). `feel` (dust, squash, camera shake). `sound` (effects and music). `test`. The camera of the kit follows one hero, so the group camera is new. The `net` kit is built on fighting rules; do not plan online here.
 **First version:** 2 to 4 players, 1 co-op goal (carry a crate to the door), 5 one-screen levels, drop in and drop out.
-**Numbers:** 4 players at most; co-op level 3-8 min; party round 1-3 min; camera zoom 1.0 to 0.6, eased over 0.3-0.5 s; no figure under 32 px tall; off screen player pulled back after 2-3 s; respawn 2-3 s near a friend; join takes under 1 s.
-**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":72,"frames":8}'`. 72 px matches the starter hero and stays over 32 px at zoom 0.6. A first body: handbook 43 §9. Give each player a color and a shape marker drawn by code. Crates and doors are drawn by code.
+**Numbers:** 4 players at most; co-op level 3-8 min; party round 1-3 min; camera zoom 1.0 to 0.8, eased over 0.3-0.5 s; no figure under 32 px tall; off screen player pulled back after 2-3 s; respawn 2-3 s near a friend; join takes under 1 s.
+**Pictures:** `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":34,"frames":8}'`. 34 px fits the start, which wears `art/hero.tres` by itself. A first body: handbook 43 §9. Give each player a color and a shape marker drawn by code. Crates and doors are drawn by code.
 **Build order:**
 1. Dictionary from device to player, join screen; test: a fake pad 2 event moves only player 2.
 2. Four heroes with their own `control`; test: each follows its own bits.
@@ -749,7 +749,7 @@ Also called: party game, couch co-op, local multiplayer, four player game, mini 
 - Keyboard and pad 0 share device number 0; tell them apart by event type.
 **Ready prompt:**
 ```
-Build {NAME}, a 2D co-op party game. {HERO} and friends play in {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"platform","title":"{NAME}"}', and run check_game and look first. First version: 2 to 4 local players, drop in and drop out, one carry-the-crate goal, 5 one-screen levels. Give each hero its own control function for its own device. One shared camera, zoom 1.0 to 0.6. Respawn 2 s near a friend. Each player has a color and a shape. Test joining, devices and crate rules without a screen. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. Run check_game and look after every step. Own names and looks only. The game stays 2D, no online.
+Build {NAME}, a 2D co-op party game. {HERO} and friends play in {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"platform","title":"{NAME}"}', and run check_game and look first. First version: 2 to 4 local players, drop in and drop out, one carry-the-crate goal, 5 one-screen levels. Give each hero its own control function for its own device. One shared camera, zoom 1.0 to 0.8. Respawn 2 s near a friend. Each player has a color and a shape. Test joining, devices and crate rules without a screen. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. Run check_game and look after every step. Own names and looks only. The game stays 2D, no online.
 ```
 **Read more:** 02 genre 27, 35 §6, 36 §1, 15 §3, 42 A8
 
@@ -839,7 +839,7 @@ Also called: hard action game, punishing combat, boss fight game, dodge roll fig
 **Already built:** `action` (blows with weight, foes that warn, bosses as data, parry, hit stop). `feel` (blade light, dust, camera). `look` (films a move and names faults). `stage` (lit side view rooms). `sound` (effects and music that reacts). `draw` (pixel hero and foes from data). `touch`, `test`.
 **First version:** 3 rooms, 1 checkpoint, 2 foe types, 1 shortcut, 1 boss with 4 attacks and 2 phases.
 **Numbers:** stamina 100; light hit 12-18; roll cost 15-20; refill 30-45 per s after 0.4-0.8 s; roll 0.5-0.7 s with 0.2-0.3 s safe; wind-up 0.5-1.0 s; 3-5 flask charges healing 35-50%; walk back to boss under 30 s.
-**Pictures:** the starter bakes its hero with `draw`, 72 px tall. For a 3D helper body (handbook 43 §9): `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":72,"frames":12}'`. Its move names must match the ones the game asks for, or add code that maps them. Shrine and flask are drawn by code.
+**Pictures:** the start draws and bakes its own bodies, 72 px tall: change `BODY` in `game/hero_body.gd` and the other `*_body.gd`. A further figure from a 3D file: `node <studio>/studio.mjs sprites '{"file":"bodies/keeper.glb","name":"keeper","look":"pixel","view":"side","height":72}'`; a first body: `python3 -B <studio>/tools/painted/frog.py bodies/keeper.glb` (43 §9). Shrine and flask: code.
 **Build order:**
 1. Stamina for attack, roll, block; test: no action at empty stamina.
 2. Committed attacks and roll safety; test: a hit in the safe window does no harm.
@@ -853,7 +853,7 @@ Also called: hard action game, punishing combat, boss fight game, dodge roll fig
 - Hitboxes larger than the swing.
 **Ready prompt:**
 ```
-Build {NAME}, a 2D side view hard action game. {HERO} crosses {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"castle","title":"{NAME}"}', and run check_game and look first. First version: 3 rooms, 1 checkpoint, 2 foes, 1 shortcut, 1 boss with 4 attacks and a second phase at half health. Stamina 100, roll 0.6 s with 0.25 s safe, wind-ups 0.5 to 1.0 s, 4 flask charges. Currency drops on death. Test these rules without a screen, film moves with the film tool, and run check_game and look after every step. Own names and looks only. Make the figures with the studio tool sprites, which turns a 3D body into 2D pictures: node <studio>/studio.mjs help '{"tool":"sprites"}'. The game stays 2D.
+Build {NAME}, a 2D side view hard action game. {HERO} crosses {WORLD}. Start in this empty folder with: node <studio>/studio.mjs start_game '{"kind":"castle","title":"{NAME}"}', and run check_game and look first. First version: 3 rooms, 1 checkpoint, 2 foes, 1 shortcut, 1 boss with 4 attacks and a second phase at half health. Stamina 100, roll 0.6 s with 0.25 s safe, wind-ups 0.5 to 1.0 s, 4 flask charges. Currency drops on death. Test these rules without a screen, film moves with the film tool, and run check_game and look after every step. Own names and looks only. The start draws its own hero and foes: change BODY in game/hero_body.gd and the other *_body.gd and bake them as its AGENTS.md says. The studio tool sprites (a 3D body becomes 2D pictures) is for further figures and things. The game stays 2D.
 ```
 **Read more:** 02 genre 31, 36 §3, 36 §4, 36 §5, 04 §3, 41 §9
 
@@ -917,7 +917,7 @@ Also called: snake game, snake that grows, brick breaker, break the blocks, padd
 **Already built:** Kit `sound`: effects and music. Kit `touch`: thumb buttons. `test` runs rules without a screen. No kit has snake, ball or paddle rules.
 **First version:** 1 of the four games, 1 screen, a score, a saved best score, restart with one press.
 **Numbers:** starting values, not measured. Snake: 6-8 steps/s, up to 12, board 20x12. Ball: 45% of the screen height a second, +3% per 10 hits, never flatter than 20 degrees. Paddle 16% of the width. Flyer: gap 3 hero heights, a new gate every 1.6 s. Restart under 0.5 s.
-**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Balls, walls and bricks are drawn by code.
+**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Balls, walls and bricks are drawn by code.
 **Build order:**
 1. Fixed 60 Hz rules in `game/rules.gd`. Test: the same seed and presses give the same game.
 2. Moving and bouncing or turning. Test: a fast ball never passes through a brick; a snake cannot turn back onto itself.
@@ -943,7 +943,7 @@ Also called: clicker game, tapping game, idle game, incremental game, number goe
 **Already built:** Kit `sound`: coin and buy sounds, music. Kit `rpg`: `MonSave` writes a save with a second copy. Kit `touch` only for on-screen keys; big buttons take taps. `test` runs rules without a screen. No kit has an economy.
 **First version:** 1 big tap button, 5 helpers, 10 upgrades, offline earnings, autosave.
 **Numbers:** starting values, not measured. Tap gives 1. Helper price grows 1.15 times per buy. Each new helper costs about 10 times the last and earns about 7 times as much. First helper costs 15 and earns 0.5 a second. An upgrade doubles one helper. Something new every 30-90 s early on. Offline: 50% rate, at most 8 h. Autosave every 10 s.
-**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Buttons, counters and coins are drawn by code.
+**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Buttons, counters and coins are drawn by code.
 **Build order:**
 1. Money, helpers, prices as data in `game/data.gd`. Test: the tenth price is right.
 2. Income by elapsed time. Test: one big step equals many small ones.
@@ -969,7 +969,7 @@ Also called: chess, checkers, draughts, solitaire, patience card game, memory ga
 **Already built:** Kit `sound`: piece and card sounds. Kit `sprite`: small pictures from text lines (`SprPaint`) and pixel letters (`SprFont`). `test` runs rules without a screen. No kit has chess or card rules.
 **First version:** 1 game, legal moves shown, undo, restart; for checkers or chess: two players or a simple computer.
 **Numbers:** starting values, not measured. Piece slides 0.2 s. Card deals 0.05 s apart. Memory: 6x4 cards, a wrong pair stays 1.0 s. Computer looks 2-4 moves ahead and answers within 1 s. Touch targets at least 9 mm.
-**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Boards, pieces and card faces are drawn by code.
+**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Boards, pieces and card faces are drawn by code.
 **Build order:**
 1. State and legal moves. Test: known positions give the right move count, forced jumps included.
 2. Winning, drawing, ending. Test: each ending from a set position; 1000 random games all end or hit a move limit.
@@ -988,14 +988,14 @@ Make {NAME}, a 2D game of checkers seen from above. {HERO} is the opponent acros
 **Read more:** 08 §9, 12 §4, 15 §3, 41 §3
 
 ## 37. Quiz and word games
-Also called: quiz game, trivia, question game, word game, guess the word, hangman style, crossword, word search, spelling game, letter puzzle, learning game, quiz for my class
+Also called: quiz game, trivia, question game, word game, guess the word, hangman style, crossword, word search, spelling game, letter puzzle, learning game, quiz for my class, typing game, math game, maths, counting game
 
 **In one line:** Read, think, pick, and learn something on the way.
 **Start from:** `start_game` kind `blank`, an empty 2D game that already runs. This game is text and buttons; questions, word lists and scoring are new.
-**Already built:** Kit `sound`: right and wrong sounds. Kit `sprite`: pixel letters (`SprFont`). `test` runs rules without a screen. No kit has questions or word lists.
+**Already built:** Kit `sound`: `SndBox.play("coin")` for right, `"block"` for wrong. Kit `sprite`: pixel letters (`SprFont`; the node that draws them needs texture_filter nearest). `test` runs rules without a screen. No kit has questions or word lists.
 **First version:** 1 mode, 30 checked questions in a data file, rounds of 10, an explanation after each answer, a score.
 **Numbers:** starting values, not measured. Question up to 120 letters. 4 answers. No timer by default; 20 s if wanted. Feedback 1.5 s or until tapped. Points 100, plus up to 50 for speed. Word guess: 5 letters, 6 tries. Text at least 20 px on the 540 high base window.
-**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Panels and letters are drawn by code.
+**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Panels and letters are drawn by code.
 **Build order:**
 1. Questions as data. Test: each has one right answer and no double.
 2. Round, shuffle, score. Test: a seed gives the same order; no question repeats in a round.
@@ -1021,7 +1021,7 @@ Also called: point and click, escape room, hidden object game, find the things, 
 **Already built:** Kit `sound`: clicks, doors, music. Kit `sprite`: pictures from text lines and pixel letters. `test` runs rules without a screen. No kit has a point-and-click scene. Kit `tale` has talk and a bag, but its rooms are side view walking rooms.
 **First version:** 1 room with 3 walls to look at, 6 things, 4 puzzles, a bag, a hint button, a way out.
 **Numbers:** starting values, not measured. Hotspots at least 9 mm on a phone. Bag holds 8. Hint after 60 s without progress. A first room takes 10-15 min. Scene change 0.3 s. Hidden objects: 10 per scene, 3 free hints.
-**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Rooms and things are drawn by code as flat shapes.
+**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}'`. Rooms and things are drawn by code as flat shapes.
 **Build order:**
 1. Scenes, things and hotspots as data. Test: each name points to something.
 2. Look, take, use on. Test: the wrong thing changes nothing.
@@ -1046,8 +1046,8 @@ Also called: block game, digging game, mining game, building game, dig and build
 **Start from:** `start_game` kind `platform`: side view, run and jump, rooms as text, on kit `action`. New: digging, placing, a bag, a made world.
 **Already built:** Kit `action`: the hero's run and jump, and `ActMap`, tiles from text whose `change` swaps one cell at run time. Kit `sound`: digging and placing. Kit `touch`: thumb buttons. `ActMap` knows only solid, one-way, ladder, spikes and weak: the game keeps its own list of block types and draws them through `ActMap.painter`. No kit makes worlds, bags or recipes.
 **First version:** 1 world of 120x60 blocks, 5 block kinds, dig, place, a bag, save. No foes.
-**Numbers:** starting values, not measured. Block 16 px. Reach 3 blocks. Dig time: earth 0.3 s, stone 0.8 s, ore 1.2 s. Bag 8 slots of 99. Hero 12x26 px and jump 50 px, about 3 blocks (kit defaults). Ore in 3-6% of deep cells. Sky 15 rows. Autosave every 30 s.
-**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":28}'`. That fits the 16 px blocks. Blocks are drawn by code.
+**Numbers:** starting values, not measured. Block 16 px. Reach 3 blocks. Dig time: earth 0.3 s, stone 0.8 s, ore 1.2 s. Bag 8 slots of 99. Hero 12x26 px and jump 50 px, about 3 blocks (set `TILE` 16, `size` 12x26 and `jump_height` 50 in `game/data.gd`; the start has 24, 14x30 and 62). Ore in 3-6% of deep cells. Sky 15 rows. Autosave every 30 s.
+**Pictures:** Body: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` makes a frog; for your own figure change a copy of the script and run it with `PYTHONPATH=<studio>/tools/painted`. Then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":28}'`. That fits the 16 px blocks. Blocks are drawn by code.
 **Build order:**
 1. World from a seed. Test: the same seed gives the same world, with safe ground at the start.
 2. Dig with a mark on the target. Test: only cells in reach and in sight break.
@@ -1073,7 +1073,7 @@ Also called: cooking game, restaurant game, serve the customers, make burgers, p
 **Already built:** `sound`: effects and music. `sprite`: small pictures and tiles from lines of text, pixel fonts. `test`: tests without a screen. `touch` only if you add thumb buttons; the start already takes taps. No kit has kitchen rules.
 **First version:** 1 kitchen, 4 stations (ingredients, cooker, counter, bin), 3 dishes, carry one thing, 5 days.
 **Numbers:** starting values, not measured: a day 120 s; a new order every 12 s, down to 7 s; at most 4 open; patience 40 s; cooking 6 s, burnt 5 s after ready; dish pays 10, tip up to 5; day goal 60 rising by 15.
-**Pictures:** make the body with `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` (needs numpy and Pillow), then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"above","height":64}'`. The frog holds a sword: change a copy of the script, kept with the files it imports. Food and stations: `SprPaint`.
+**Pictures:** make the body with `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` (needs numpy and Pillow), then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"above","height":64}'`. The word bare leaves out his sword. Food and stations: `SprPaint`.
 **Build order:**
 1. Items and stations as data. Test: each dish comes out of its steps, a wrong order does not.
 2. Walk, take, put; a tap on a station walks beside it. Test: hands never hold two things.
@@ -1126,7 +1126,7 @@ Also called: mini golf, crazy golf, pool, billiards, pinball, flipper game, ball
 **Already built:** `sound`: hits, coins and music. `test`: tests without a screen. `sprite`: fonts and small pictures. No kit has ball physics.
 **First version:** mini golf, 6 holes: walls, slopes, one moving block. For pool: 1 table, 6 balls. For pinball: 1 table, 2 flippers, 3 bumpers.
 **Numbers:** starting values, not measured: fixed step 120 a second; ball radius 8 px; top speed 900 px/s; rolling loses 200 px/s each second; wall keeps 80% of speed; hole takes a ball under 250 px/s; pull 0-160 px for power; pinball gravity 900 px/s2.
-**Pictures:** balls, felt and walls by code. A cheering figure: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb`, then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"painted","view":"front","height":200,"moves":["idle","win"]}'`.
+**Pictures:** balls, felt and walls by code. A cheering figure: `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare`, then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"painted","view":"front","height":200,"moves":["idle","win"]}'`.
 **Build order:**
 1. One ball, friction, walls, own code in small steps. Test: at top speed it never passes a wall.
 2. Aim by drag and by keys, with a short guide line. Test: same shot, same path.
@@ -1145,14 +1145,14 @@ Make {NAME}, a 2D mini golf game seen from above (or pool or pinball, if asked).
 **Read more:** 02 genre 26, 04 §5, 05 §2, 11 §1, 41 §3
 
 ## 43. Virtual pet
-Also called: pet game, raise a pet, take care of an animal, feed my pet, baby animal game, digital pet, pet sim, grow a creature, look after a dragon, puppy game, kitten game, monster pet
+Also called: pet game, raise a pet, take care of an animal, feed my pet, baby animal game, digital pet, pet sim, grow a creature, look after a dragon, puppy game, kitten game, monster pet, cat game, dog game, horse game
 
 **In one line:** A small friend who is glad you came back.
 **Start from:** `start_game` kind `blank`, an empty 2D game that already runs. Its board goes away; the pet, its needs and time are new.
 **Already built:** `sound`: effects and music. `sprite`: fonts and small pictures. `rpg`: `MonSave` writes a save with a second copy. `test`: tests without a screen. No kit has pet needs.
 **First version:** 1 pet, 1 room, 4 needs (food, sleep, clean, fun), 1 mini game, 3 growth stages.
 **Numbers:** starting values, not measured: needs 0-100; food falls from full in 6 h, fun in 4 h, clean in 12 h; time away counts at most 12 h; no need falls below 10 while away; care action 2-4 s; new stage after day 2 and day 6; a visit 2-5 min.
-**Pictures:** make the body with `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb` or a changed copy of it, then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"painted","view":"front","height":200,"moves":["idle","jump","win","hurt"]}'`. Room, food and bars by code.
+**Pictures:** make the body with `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb bare` or a changed copy of it, then `node <studio>/studio.mjs sprites '{"file":"bodies/hero.glb","name":"hero","look":"painted","view":"front","height":200,"moves":["idle","jump","win","hurt"]}'`. Room, food and bars by code.
 **Build order:**
 1. Needs as numbers, stepped by given seconds. Test: after 6 h of play food is empty; after 6 h away it stays at 10.
 2. Save and time away. Test: load equals save; a clock set backwards changes nothing.

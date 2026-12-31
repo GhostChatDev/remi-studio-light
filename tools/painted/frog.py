@@ -7,6 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapes import Body
 from brush import Skin
 import bones, glb
+BARE = 'bare' in sys.argv                                    # without the sword: for games where nobody fights
 
 GREEN, CREAM, RED, BLUE, BROWN, STEEL, GOLD, INK = (112, 168, 74), (240, 224, 168), (214, 58, 44), (72, 122, 182), (104, 66, 44), (206, 214, 220), (232, 182, 66), (40, 28, 40)
 L = 1                                                        # his left is +x
@@ -32,6 +33,8 @@ def build():
     b.tube('scarf', [(-.23, .93, -.04), (-.22, .92, .12), (0, .87, .27), (.22, .92, .12), (.23, .93, -.06), (0, .96, -.21), (-.23, .93, -.04)], [.082, .086, .10, .086, .082, .08, .082], [('chest', 0, 1)], (.5, .66, .5, .10), 14, 26, open_=True)
     b.tube('tail', [b.at[n] for n in SCARF] + [TAIL], [.05, .075, .10, .13, .11], [(n, i / 4, i / 4 + .25) for i, n in enumerate(SCARF)], (.5, .76, .25, .12), 14, 20, flat=.34)
     r = (-.56, .55, .08)                                     # the sword stands up out of his right fist
+    if BARE:
+        return b
     b.tube('grip', [(r[0], r[1] - .14, r[2]), (r[0], r[1] + .12, r[2])], [.028, .028], [('hand_r', 0, 1)], (.75, .76, .1, .12), 10, 4, open_=True)
     b.tube('guard', [(r[0] - .13, r[1] + .13, r[2]), (r[0] - .1, r[1] + .13, r[2]), (r[0] + .1, r[1] + .13, r[2]), (r[0] + .13, r[1] + .13, r[2])], [.01, .035, .035, .01], [('hand_r', 0, 1)], (.85, .76, .15, .06), 10, 8)
     b.tube('blade', [(r[0], r[1] + .12, r[2]), (r[0], r[1] + .16, r[2]), (r[0], r[1] + .62, r[2]), (r[0], r[1] + .82, r[2]), (r[0], r[1] + .90, r[2])], [.03, .058, .062, .05, .005], [('hand_r', 0, 1)], (.5, .88, .5, .12), 12, 12, flat=.35)
@@ -56,8 +59,9 @@ def painted(b, to):
         s.spot(e, u + look, .545, .115, .185, (150, 84, 30)); s.spot(e, u + look, .575, .09, .13, (232, 160, 52)); s.spot(e, u + look, .545, .062, .125, INK); s.spot(e, u + look + .045, .47, .030, .045, (255, 255, 255)); s.spot(e, u + look - .04, .63, .014, .02, (255, 236, 200))
         s.lay(c['arm_' + side], CREAM, (214, 178, 122), strokes=220, lean=.3); s.lay(c['hand_' + side], BROWN, strokes=90); s.shade(c['arm_' + side], .5, .05, .6, .1, (150, 110, 90), .5)
         s.lay(c['leg_' + side], GREEN, strokes=220); s.shade(c['leg_' + side], .5, .08, .6, .16, (44, 70, 60), .6); s.lay(c['foot_' + side], BROWN, strokes=160); s.shade(c['foot_' + side], .5, .3, .25, .2, (170, 118, 78), .6)
-    s.lay(c['scarf'], RED, strokes=300, lean=.5); s.lay(c['tail'], RED, strokes=160); s.lay(c['grip'], BROWN, strokes=40); s.lay(c['guard'], GOLD, strokes=60)
-    s.lay(c['blade'], STEEL, (150, 168, 190), strokes=160, lean=.1); s.save(to)
+    s.lay(c['scarf'], RED, strokes=300, lean=.5); s.lay(c['tail'], RED, strokes=160); BARE or (s.lay(c['grip'], BROWN, strokes=40), s.lay(c['guard'], GOLD, strokes=60))
+    BARE or s.lay(c['blade'], STEEL, (150, 168, 190), strokes=160, lean=.1)
+    s.save(to)
 
 
 # Moves: degrees of each joint at t 0..1 (x turns forward and back), and where each foot stands. Knees and scarf are worked out by bones.py.

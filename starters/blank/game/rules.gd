@@ -6,6 +6,8 @@ extends RefCounted
 
 signal gathered(cell: Vector2i)
 
+const TRIES: int = 400                 # throws of the dice for a board; if they are not enough, SIZE is too small for LIGHTS and STONES: test_rules says so
+
 var hero: Vector2i
 var lights: Array[Vector2i] = []
 var stones: Array[Vector2i] = []
@@ -16,9 +18,12 @@ var _dice := RandomNumberGenerator.new()
 func _init(number: int) -> void:
 	_dice.seed = number
 	hero = Vector2i(0, GameData.SIZE.y / 2)
-	while lights.size() < GameData.LIGHTS:
-		_put(lights)
-	while stones.size() < GameData.STONES:
+	for i in TRIES:
+		if lights.size() < GameData.LIGHTS:
+			_put(lights)
+	for i in TRIES:
+		if stones.size() == GameData.STONES:
+			break
 		_put(stones)
 		if lights.any(func(l: Vector2i) -> bool: return way_to(l).is_empty()):
 			stones.pop_back()                              # never a light that nobody can reach
