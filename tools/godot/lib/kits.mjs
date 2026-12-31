@@ -35,6 +35,7 @@ export function hash(folder) {
   const sum = createHash('sha256');
   for (const file of walk(folder, { ignored: true })) {
     if (/\.(import|uid)$/.test(file) || basename(file) === '.DS_Store') continue;                     // Godot writes them again when it likes
+    if (/^(songs|bands)\/.+\.(wav|res)$/.test(file) && existsSync(join(folder, file.replace(/\.\w+$/, '.txt')))) continue;      // a tune made from the text beside it
     let bytes = readFileSync(join(folder, file));
     if (TEXT.includes(file.split('.').at(-1))) bytes = Buffer.from(bytes.toString('utf8').replaceAll('\r\n', '\n'));
     sum.update(`${file}\n${bytes.length}\n`).update(bytes);

@@ -33,7 +33,7 @@ func run() -> void:
 	SndBand.heat(1.0)
 	SndBand.note(1)                           # without a band nothing happens, and nothing breaks
 	SndBand.start("held_moon")
-	SndBox.music("menu")
+	SndBox.music("town")
 	check(not SndBand.on(), "another tune sends the band away")
 	SndBox.stop_music(0.0)
 	await _really()

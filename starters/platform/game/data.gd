@@ -16,6 +16,14 @@ const HERO: Dictionary = {
 	"size": Vector2i(14, 30),
 	"run_speed": 2.4,
 	"jump_height": 62.0,
+	"corner": 4,                           # px he slips round an edge above his head; the rest of these fit his size, too
+	"fall_max": 7.5,
+	"wall_slide": 1.6,
+	"wall_reach": 4,
+	"kick_height": 52.0,
+	"kick_speed": 3.2,
+	"dash_speed": 4.6,
+	"hurt_knock": Vector2(2.0, 2.8),
 	"off": ["dash", "air_dash", "wall", "air_jump", "ledge", "ladder", "parry", "gun", "crouch"],      # a move he shall have: take its name out
 	"chain": [], "air_chain": [], "specials": {},
 }
@@ -31,7 +39,7 @@ const ROOMS: Array[Array] = [
 		"#...........o......#",
 		"#.......o..........#",
 		"#..........---.....#",
-		"#......##..........#",
+		"#..................#",
 		"#......##.....#....#",
 		"#.P....##.....#..G.#",
 		"####################",

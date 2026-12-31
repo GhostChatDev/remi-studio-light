@@ -123,6 +123,13 @@ function playOf(project) {
   try { return OTHER[JSON.parse(readFileSync(join(project, 'studio.json'), 'utf8')).kind] ?? PLAY; } catch { return PLAY; }
 }
 
+/** How large the game's window is: where to click is said in its px, and the pictures of a sheet are smaller. */
+function windowOf(project) {
+  const text = readFileSync(join(project, 'project.godot'), 'utf8');
+  const [w, h] = ['width', 'height'].map((side) => new RegExp(`^window/size/window_${side}_override=(\\d+)`, 'm').exec(text)?.[1] ?? new RegExp(`^window/size/viewport_${side}=(\\d+)`, 'm').exec(text)?.[1]);
+  return w && h ? ` Places for click and touch: the window is ${w} x ${h} px, the pictures here are smaller.` : '';
+}
+
 async function look(ctx, { do: hands, count = 8, every = 20 }) {
   needGodot();
   const project = outside(ctx.project);
@@ -144,7 +151,7 @@ async function look(ctx, { do: hands, count = 8, every = 20 }) {
       got = await theirs(ctx, 'game', 'strip', { count, every, do: presses });
     }
     const picture = await small(ctx, got.pictures[0], 'look');
-    return { text: `The running game, ${count} pictures, one every ${every} steps (60 steps are a second), with: ${presses.join(', ')}.\n${got.text}\nLOOK at the picture.`, red: began.red || got.red, pictures: [picture] };
+    return { text: `The running game, ${count} pictures, one every ${every} steps (60 steps are a second), with: ${presses.join(', ')}.\n${got.text}\nLOOK at the picture.${windowOf(project)}`, red: began.red || got.red, pictures: [picture] };
   } finally { await ctx.kept.end('game'); }
 }
 
@@ -269,7 +276,7 @@ const plans = () => readFileSync(PLANS, 'utf8').split(/^(?=## \d+\. )/m).slice(1
 
 const FILLER = new Set('a an the of in on at to for from with and or is it its that this which where you your we i me my our he she they can could want wanna would like make makes making build create new some any all one lots many very really please game games gaem gmae kind type style about have has do does get go goes be are'.split(' '));
 const bare = (text) => text.toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-const root = (word) => (word.length > 4 ? word.replace(/(ings?|ers?|ed|es|s)$/, '') : word.replace(/(?<=\w{3})s$/, ''));
+const root = (word) => (word === 'boxing' ? word : word.length > 4 ? word.replace(/(ings?|ers?|ed|es|s)$/, '') : word.replace(/(?<=\w{3})s$/, ''));
 /** One typing error in a word of five letters, two in one of nine: a letter wrong, missing, too many, or two in the wrong order. */
 function near(a, b) {
   const most = Math.min(a.length, b.length) >= 9 ? 2 : Math.min(a.length, b.length) >= 5 ? 1 : 0;
@@ -346,7 +353,7 @@ export const TOOLS = [
     example: { kind: 'side-action', folder: '.', title: 'My Game' } },
   { name: 'check_game', says: 'Imports the game, reads all its code and runs all its tests. After every change.', long: true, run: checkGame, args: { project: PROJECT, words: words('only tests with one of these words in their path') }, example: {} },
   { name: 'look', says: 'Plays the game for a few seconds and gives one picture of it. After every change one can see.', long: true, run: look,
-    args: { project: PROJECT, do: { type: 'array', items: 'string', says: 'what the hands do: "hold right at 10 for 60", "tap jump at 20", "click 480 300 at 30", "touch 200 500 at 40", "drag 100 100 to 300 200 for 20"' }, count: { type: 'integer', says: 'pictures on the sheet, 8', min: 2, max: 16 }, every: { type: 'integer', says: 'steps between two, 20', min: 1, max: 600 } },
+    args: { project: PROJECT, do: { type: 'array', items: 'string', says: 'what the hands do: "hold right at 10 for 60", "tap jump at 20", "click 480 300 at 30", "touch 200 500 at 40", "drag 100 100 to 300 200 for 20"; places are px of the whole game window, not of the small pictures' }, count: { type: 'integer', says: 'pictures on the sheet, 8', min: 2, max: 16 }, every: { type: 'integer', says: 'steps between two, 20', min: 1, max: 600 } },
     example: { do: ['tap jump at 10', 'hold right at 40 for 90'] } },
   { name: 'film', says: 'Films one move step by step and names its faults. For the 2D games, with the kit look; needs a screen.', long: true, run: film,
     args: { project: PROJECT, move: { type: 'array', items: 'string', says: 'names of moves, ["moves"] lists them', required: true } }, example: { move: ['combo'] } },
@@ -356,7 +363,7 @@ export const TOOLS = [
     args: { project: PROJECT, what: { type: 'string', says: 'foe, hero or kit (foe and hero: side-action)', one_of: ['foe', 'hero', 'kit'], required: true }, name: words('the new one; kit without it lists them'), like: words('foe: walker, shooter, flyer, charger, shield, jumper; hero: a weapon'), colour: { type: 'string', says: 'foe or hero: its main colour', one_of: Object.keys(HUES) } },
     example: { what: 'foe', name: 'bat', like: 'flyer', colour: 'purple' } },
   { name: 'sprites', says: 'Turns a 3D body with its moves, or a still thing (tower, crate, tree), into flat pictures for a 2D game: pixel or painted, from the side, above, in eight directions or iso.', long: true, run: sprites,
-    args: { project: PROJECT, file: { type: 'string', says: 'the 3D file, seen from where you are', required: true }, name: { type: 'string', says: 'of the pictures: art/<name>.png, .json and .tres', required: true },
+    args: { project: PROJECT, file: { type: 'string', says: 'the 3D file, seen from where you are. None yet: python3 -B <studio>/tools/painted/frog.py bodies/hero.glb makes one (bare at the end: without his sword)', required: true }, name: { type: 'string', says: 'of the pictures: art/<name>.png, .json and .tres', required: true },
       look: { type: 'string', says: 'pixel (few colours, a line around) or painted (soft, two tones)', one_of: ['pixel', 'painted'] },
       view: { type: 'string', says: 'side; front; above (down, right, up); eight (all directions, five drawn); iso (two drawn)', one_of: ['side', 'front', 'above', 'eight', 'iso'] },
       height: { type: 'integer', says: 'px from feet to head (a still thing: its longest side): pixel 64, painted 200 if not said', min: 16, max: 320 }, frames: { type: 'integer', says: 'pictures of each move, 8', min: 2, max: 24 },

@@ -398,6 +398,17 @@ describe('the two starts stay whole when somebody changes numbers', () => {
     const file = join(game, 'game', 'data.gd');
     writeFileSync(file, readFileSync(file, 'utf8').replaceAll('#........###...D...#', '#........###.......#').replaceAll('#.P...^..###...D.G.#', '#.P...^..###.....G.#'));
   }));
+  test('a game that makes its own song and band, as the studio says, stays green', async () => {
+    const game = join(work, 'with songs');
+    mkdirSync(game);
+    assert.equal((await door(game, ['start_game', '{"kind":"blank","kits":["sound"]}'])).ok, true);
+    const made = spawnSync(process.env.GODOT || 'godot', ['--headless', '--path', game, '-s', 'kit/sound/tools/make_sounds.gd', '--', 'fight_1', 'held_moon'], { encoding: 'utf8' });
+    assert.ok(existsSync(join(game, 'kit', 'sound', 'songs', 'fight_1.wav')) && existsSync(join(game, 'kit', 'sound', 'bands', 'held_moon.res')), made.stdout + made.stderr);
+    const got = await door(game, ['check_game', '{"words":"test_band test_sound"}']);
+    assert.equal(got.ok, true, bad(got));
+    writeFileSync(join(game, 'kit', 'sound', 'songs', 'menu.txt'), 'changed');
+    assert.equal((await door(game, ['check_game', '{"words":"test_rules"}'])).ok, false, 'a changed text of the kit is still seen');
+  });
   test('blank: a small board full of stones ends its check', change('blank', 'STONES: int = 9 ', 'STONES: int = 30 ', 'tests/test_rules'));
 });
 

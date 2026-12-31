@@ -12,7 +12,7 @@ A 2D game in Godot 4.7 from the side, made from the platform start: run, jump, s
 |---|---|
 | Play | `godot` |
 | Test all | `godot --headless -s tools/studio.gd -- check` (`check rooms`: only those) |
-| See it | the studio's tool `look`: `tap jump at 10`, `hold right at 30 for 90` are the hands; `tap 3 at 20` opens room 3 |
+| See it | the studio's tool `look`: `tap jump at 10`, `hold right at 30 for 90` are the hands; `tap jump at 5`, then `tap 3 at 20` opens room 3 |
 | Godot tools | `node tools/godot/cli.mjs list` |
 | Apps | `node tools/apps/games.mjs android`, also `mac windows linux web ios`: into `build/apps` |
 

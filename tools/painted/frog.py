@@ -7,6 +7,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from shapes import Body
 from brush import Skin
 import bones, glb
+if any(word.startswith('-') for word in sys.argv[1:]):
+    sys.exit(__doc__)
 BARE = 'bare' in sys.argv                                    # without the sword: for games where nobody fights
 
 GREEN, CREAM, RED, BLUE, BROWN, STEEL, GOLD, INK = (112, 168, 74), (240, 224, 168), (214, 58, 44), (72, 122, 182), (104, 66, 44), (206, 214, 220), (232, 182, 66), (40, 28, 40)

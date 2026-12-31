@@ -517,6 +517,8 @@ func _hash(folder: String) -> String:
 	for file in _files(folder):
 		if file.get_extension() in BESIDE:
 			continue
+		if file.get_base_dir() in ["songs", "bands"] and file.get_extension() in ["wav", "res"] and FileAccess.file_exists(folder.path_join(file.get_basename() + ".txt")):
+			continue                                         # a tune made from the text beside it
 		var bytes := FileAccess.get_file_as_bytes(folder.path_join(file))
 		if file.get_extension() in TEXT:
 			bytes = bytes.get_string_from_utf8().replace("\r\n", "\n").to_utf8_buffer()
