@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
 const HERE = fileURLToPath(new URL('..', import.meta.url));
-const KINDS = ['side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz', 'adventure', 'sneak-shoot'];
+const KINDS = ['side-action', 'castle', 'duel', 'endless-run', 'run-shoot', 'jazz', 'adventure', 'sneak-shoot', 'town'];
 const work = mkdtempSync(join(tmpdir(), 'remi-light-test-'));
 const studio = join(work, 'the refs', 'studio');        // a space in the way, as on many a computer
 const run = promisify(execFile);

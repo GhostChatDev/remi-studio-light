@@ -66,6 +66,8 @@ func _ready() -> void:
 	_colours = kept.get_value("comfort", "colours", 0)
 	comfort.colours(_colours)
 	add_child(GameCamera.new())
+	if GameData.STROKES:
+		add_child(GameToon.strokes())
 	build()
 	if GameData.MUSIC != "":
 		SndBox.music(GameData.MUSIC)

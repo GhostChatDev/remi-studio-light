@@ -48,6 +48,7 @@ func _init() -> void:
 	set_feel(GameData.feel())
 	SprSkin.wear(self, SprSheet.open(GameCast.sheet()))
 	arm = GameArm.give(self, GameCast.weapon())             # what he holds: game/arms.json
+	arm.drawn = GameCast.holds()
 	FxFeel.wear(self, FxStyle.from(GameData.FEEL))         # light of the blade, sparks, dust, after-images, squash, camera
 	SndLayers.listen(self, GameArmory.voice({}))           # steps, jumps, blows, landings
 	SndBand.listen(self)                                   # the music rises with the fight
@@ -67,7 +68,7 @@ func _init() -> void:
 ## The tip is that of what he holds: the light of the blade ends there.
 func look_points() -> Dictionary:
 	var p := super()
-	if p.has("tip") and arm != null and arm.reach() > 0.0:
+	if p.has("tip") and arm != null and arm.reach() > 0.0 and not arm.drawn:
 		p.tip = arm.tip()
 	var limb: Array = GameCombos.LIMB.get(attack.name, GameArts.LIMB.get(attack.name, [])) if st == "attack" and attack != null else []
 	if not limb.is_empty() and p.has(limb[0]):                # a kick: the light goes with the foot

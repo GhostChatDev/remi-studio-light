@@ -131,6 +131,8 @@ const SKIES: Dictionary = {
 static var SKY: String = "day"
 ## true: shafts of light, a sea that mirrors, haze and a soft distance (air.gd). It costs a phone more.
 static var AIR: bool = false
+## true: brush strokes over the finished picture, 3D only, the words stay sharp (strokes.gdshader). It costs a phone more.
+static var STROKES: bool = false
 ## Who the hero is: a body made by tools/pictures/people.py of the studio. PAINT: other colours for parts of him: {"hair": Color("#4c7ad0"), "coat": ...}
 static var BODY: String = "res://art/hero.glb"
 static var PAINT: Dictionary = {}

@@ -13,6 +13,10 @@ extends SceneTree
 ##                                                                                  which lies in the game; full: the official one
 ##   godot --headless -s tools/studio.gd -- level start foe gap up wide goal         in a side-action game: a new room from words (tools/level.gd),
 ##                                                                                  its place baked, and the test player sent through it
+##   godot --headless -s tools/studio.gd -- place "a snowy village by a river"       in a town game: a new town from a sentence (its tools/place.gd): three plans,
+##                                                                                  each walked in gray boxes; the best is put in, tested, and shown as a map
+##   godot --headless -s tools/studio.gd -- hero knight comet=../knight-hero.json first      in a side-action game: a hero that Comet Kit made (tools/comet.gd);
+##                                                                                  first: he is the one who plays when the game begins
 ## `check` also works inside a game: every game gets its own copy of this file. With words only the tests with one of them in their path run.
 ## Tests that take a minute (kit.json or starter.json, "slow") run only when a word names them. Those of many seconds ("long") begin first.
 ## Code of others in addons/ is imported, but not read or tested here: it is not ours to judge.
@@ -47,11 +51,12 @@ func _initialize() -> void:
 		"check": code = _check(words.slice(1))
 		"shelf", "add": code = _shelf(words)
 		"web": code = _web(_full("."), words)
-		"foe", "hero" when words.size() in [2, 3]: code = _cast(words)
+		"foe", "hero" when words.size() in [2, 3, 4, 5]: code = _cast(words)
 		"level" when words.size() > 1: code = _level(words.slice(1))
+		"place" when words.size() > 1: code = _place(words.slice(1))
 		"read": code = _read()
 	if code == 2:
-		print("list | new <kind> <empty folder> \"Game name\" [kits=a,b] [from=remi.json] | check [folder] [words] | shelf [words] | add <item> [folder] | web [small|full] | foe <name> [kind] | hero <name> [weapon] | level <pieces...> (in a game)\nfor example:  godot --headless -s tools/studio.gd -- new side-action ../my-game \"My Game\"")
+		print("list | new <kind> <empty folder> \"Game name\" [kits=a,b] [from=remi.json] | check [folder] [words] | shelf [words] | add <item> [folder] | web [small|full] | foe <name> [kind] | hero <name> [weapon] [comet=<sheet.json>] [first] | level <pieces...> (in a game) | place \"a sentence\" (in a town)\nfor example:  godot --headless -s tools/studio.gd -- new side-action ../my-game \"My Game\"")
 	quit(code)
 
 
@@ -121,6 +126,7 @@ func _new(kind: String, folder: String, title: String, wanted: Array = [], remi:
 			_copy(layers[file].path_join(file), folder.path_join(file), blanks)
 	_copy(home.path_join("tools/studio.gd"), folder.path_join("tools/studio.gd"))
 	_copy(home.path_join("tools/cast.gd"), folder.path_join("tools/cast.gd"))
+	_copy(home.path_join("tools/comet.gd"), folder.path_join("tools/comet.gd"))
 	_copy(home.path_join("tools/level.gd"), folder.path_join("tools/level.gd"))
 	for tool: String in ["tools/godot", "tools/pictures"]:      # the Godot tools for any AI app and those that make a hero of a drawing; their own tests stay here
 		for file in _files(home.path_join(tool)):
@@ -224,18 +230,48 @@ func _level(words: PackedStringArray) -> int:
 	return code
 
 
+## A new town from a sentence: the game's own tools/place.gd throws, measures and walks it in gray boxes; here the tests go through it dressed.
+func _place(words: PackedStringArray) -> int:
+	var folder := _full(".")
+	if not FileAccess.file_exists(folder.path_join("tools/place.gd")):
+		return _no("this game has no tools/place.gd. A town has: new town ../my-town \"My Town\"")
+	var make := _job(folder, "place", ["--fixed-fps", "60", "-s", "tools/place.gd", "--"] + Array(words))
+	make["tool"] = true
+	_run([_job(folder, "import", ["--import"])])
+	_run([make])
+	for line in FileAccess.get_file_as_string(make.log).split("\n"):
+		if line.begins_with("I hear") or line.begins_with("  ") or line.begins_with("PLACE"):
+			print(line)
+	return 1 if red > 0 else _check(PackedStringArray(["test_play", "test_rules"]))
+
+
 ## Adds a foe or a hero to the game in this folder: tools/cast.gd says what, here it is painted and written down.
 func _cast(words: PackedStringArray) -> int:
 	var folder := _full(".")
 	var cast: Script = load(home.path_join("tools/cast.gd"))
 	var name := words[1]
-	var made: Dictionary = cast.plan(folder, words[0], name, words[2] if words.size() == 3 else "")
+	var sheet := "".join(Array(words).filter(func(w: String) -> bool: return w.begins_with("comet="))).trim_prefix("comet=")
+	var rest := Array(words.slice(2)).filter(func(w: String) -> bool: return not w.begins_with("comet=") and w != "first")
+	if rest.size() > 1 or words[0] == "foe" and words.size() - rest.size() > 2:
+		return 2
+	var made: Dictionary = cast.plan(folder, words[0], name, rest[0] if not rest.is_empty() else "")
 	if made.has("error"):
 		return _no(made.error)
-	var colours: Array[String] = cast.paint(folder, words[0], name)
-	if colours.is_empty():
-		return _no("art/%s.png can not be painted anew" % words[0])
-	made.entry.palette = colours
+	if sheet != "":
+		var comet: RefCounted = load(home.path_join("tools/comet.gd")).new()
+		var wrong: String = comet.bring(folder, name, _full(sheet))
+		for line: String in comet.told:
+			print("      " + line)
+		if wrong != "":
+			return _no(wrong)
+		made.entry.holds = true                              # he was drawn with a weapon in his hand
+	else:
+		var colours: Array[String] = cast.paint(folder, words[0], name)
+		if colours.is_empty():
+			return _no("art/%s.png can not be painted anew" % words[0])
+		made.entry.palette = colours
+	if "first" in words:
+		made.cast.first = name
 	var list: Dictionary = made.cast.get(made.list, {})
 	list[name] = made.entry
 	made.cast[made.list] = list

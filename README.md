@@ -4,7 +4,7 @@ Remi 2D and 3D Studio with only what makes games. About 57 MB (the full one is a
 
 **What you can do with it:** say "make me a game" to Ghost Code, Claude or another coding app. It makes a small game that plays, checks it, and shows you a picture of it.
 
-**Eight kinds:** side-action, castle, duel (fighter), endless-run, run-shoot, jazz (boss fight), adventure (3D), sneak-shoot (3D).
+**Nine kinds:** side-action, castle, duel (fighter), endless-run, run-shoot, jazz (boss fight), adventure (3D), sneak-shoot (3D), town (3D).
 
 ## How to use it
 - **Ghost Code:** pick this repository with the + menu, next to your game's repository. Then say what game you want.

@@ -7,7 +7,7 @@ How to read "Small first version": build this, let people play it, and only then
 ---
 
 ## Recipe 3D-1. Lamps along the coast (small 3D adventure)
-![Relay Yard, the light was sent on](design/proof/relay-yard-03-ending-sent.png)
+![Relay Yard, the light was sent on](design/proof/relay-yard-03-ending-sent.webp)
 
 - **Genre:** 1 in 29. **Style:** 11 in 25, or 1 for old phones. **Story level:** 2 (22).
 - **The feeling:** "I carry one small light through a big evening, and someone is waiting for it."

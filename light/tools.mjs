@@ -111,7 +111,7 @@ async function checkGame(ctx, { words }) {
 
 /** A few presses that start the game and move in it: most kinds start with jump; some have other keys. */
 const PLAY = ['tap jump at 10', 'hold right at 40 for 90', 'tap jump at 100'];
-const OTHER = { adventure: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], 'sneak-shoot': ['tap enter at 10', 'hold up at 30 for 60', 'hold right at 90 for 60'] };
+const OTHER = { town: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], adventure: ['tap jump at 30', 'hold right at 50 for 80', 'tap jump at 120'], 'sneak-shoot': ['tap enter at 10', 'hold up at 30 for 60', 'hold right at 90 for 60'] };
 function playOf(project) {
   try { return OTHER[JSON.parse(readFileSync(join(project, 'studio.json'), 'utf8')).kind] ?? PLAY; } catch { return PLAY; }
 }

@@ -7,6 +7,7 @@ const TOON: Shader = preload("res://game/toon.gdshader")
 const LINE: Shader = preload("res://game/line.gdshader")
 const MANY: Shader = preload("res://game/many.gdshader")
 const MANY_LINE: Shader = preload("res://game/many_line.gdshader")
+const PAINTED: Shader = preload("res://game/painted.gdshader")
 const MOST: int = 32                   # pieces of one body
 const EYES: Array[String] = ["white", "iris_dark", "iris", "iris_light", "pupil", "glint", "lash", "brow", "mouth"]
 const SKIN: Array[String] = ["skin", "face"]
@@ -22,10 +23,47 @@ static func dress(node: Node, line: bool = true, paint: Dictionary = {}) -> void
 	for m: MeshInstance3D in node.find_children("*", "MeshInstance3D", true, false) + ([node] if node is MeshInstance3D else []):
 		if m.has_meta("pieces"):
 			m.material_override = _table(m.get_meta("pieces"), line, paint)
+		elif _is_painted(m):
+			m.material_override = _painted(m, line)
 		elif m.mesh != null and not m.is_queued_for_deletion():
 			(groups.get_or_add([m.get_parent(), m.skeleton, m.skin], []) as Array).append(m)
 	for key: Array in groups:
 		_join(groups[key], line, paint)
+
+
+## A body with a picture for a skin keeps it: its strokes are the look, not a table of colours.
+static func _is_painted(m: MeshInstance3D) -> bool:
+	var was := m.mesh.surface_get_material(0) as BaseMaterial3D if m.mesh != null and m.mesh.get_surface_count() == 1 else null
+	return was != null and was.albedo_texture != null
+
+
+static func _painted(m: MeshInstance3D, line: bool) -> Material:
+	var skin: Texture2D = (m.mesh.surface_get_material(0) as BaseMaterial3D).albedo_texture
+	var key := "painted %d %s" % [skin.get_instance_id(), line]
+	if not _made.has(key):
+		var out := ShaderMaterial.new()
+		out.shader = PAINTED
+		out.set_shader_parameter("skin", skin)
+		if line:
+			out.next_pass = ShaderMaterial.new()
+			(out.next_pass as ShaderMaterial).shader = LINE
+			(out.next_pass as ShaderMaterial).set_shader_parameter("px", 2.2)
+		_made[key] = out
+	return _made[key]
+
+
+## Brush strokes over the finished 3D picture and under the words (GameData.STROKES).
+static func strokes() -> CanvasLayer:
+	var coat := CanvasLayer.new()
+	coat.layer = 0
+	var glass := ColorRect.new()
+	glass.set_anchors_preset(Control.PRESET_FULL_RECT)
+	glass.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var brush := ShaderMaterial.new()
+	brush.shader = load("res://game/strokes.gdshader")
+	glass.material = brush
+	coat.add_child(glass)
+	return coat
 
 
 static func _join(all: Array, line: bool, paint: Dictionary) -> void:
@@ -46,6 +84,7 @@ static func _join(all: Array, line: bool, paint: Dictionary) -> void:
 				var was := m.mesh.surface_get_material(i)
 				var a := m.mesh.surface_get_arrays(i)
 				var from := points.size()
+				var painted: bool = a[Mesh.ARRAY_COLOR] != null and (was == null or was is BaseMaterial3D and was.vertex_color_use_as_albedo)
 				var at: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 				var up: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
 				if m.skin == null:                   # what no bone carries keeps its place
@@ -57,6 +96,8 @@ static func _join(all: Array, line: bool, paint: Dictionary) -> void:
 				var mark := PackedColorArray()
 				mark.resize(at.size())
 				mark.fill(Color8(pieces.size(), 0, 0))
+				if painted:                          # its colours stand on the corners: each becomes a piece
+					mark = _corners(a[Mesh.ARRAY_COLOR], was, pieces, MOST - mini(all.size() - 1, 16))
 				who.append_array(mark)
 				if a[Mesh.ARRAY_BONES] != null:
 					bones.append_array(a[Mesh.ARRAY_BONES])
@@ -65,6 +106,14 @@ static func _join(all: Array, line: bool, paint: Dictionary) -> void:
 				for k in ends.size():
 					ends[k] += from
 				order.append_array(ends)
+				if painted:
+					continue
+				if pieces.size() >= MOST:            # more materials than the table has room for: the nearest colour serves
+					var c: Color = (was as BaseMaterial3D).albedo_color if was is BaseMaterial3D else Color.WHITE
+					var near := Color8(_nearest(pieces, c), 0, 0)
+					for k in at.size():
+						who[from + k] = near
+					continue
 				pieces.append([was.resource_name if was != null else "", (was as BaseMaterial3D).albedo_color if was is BaseMaterial3D else Color.WHITE])
 		assert(pieces.size() <= MOST, "many.gdshader has room for %d pieces" % MOST)
 		out[Mesh.ARRAY_VERTEX] = points
@@ -89,6 +138,44 @@ static func _join(all: Array, line: bool, paint: Dictionary) -> void:
 	for m: MeshInstance3D in all:
 		m.mesh = null
 		m.queue_free()
+
+
+## Colours of corners as pieces: [index in the red of each corner]. When there are too many, those that are nearly the same become one.
+static func _corners(colours: PackedColorArray, was: Material, pieces: Array[Array], most: int) -> PackedColorArray:
+	var tint: Color = (was as BaseMaterial3D).albedo_color if was is BaseMaterial3D else Color.WHITE
+	var out := PackedColorArray()
+	out.resize(colours.size())
+	for fine: int in [32, 16, 8, 5, 3]:
+		var known := {}
+		for c in colours:
+			var key := Vector3i((Vector3(c.r, c.g, c.b) * fine).round())
+			if not known.has(key):
+				known[key] = c
+		if known.size() > most - pieces.size() and fine > 3:
+			continue
+		var place := {}
+		for key: Vector3i in known:
+			var c: Color = (known[key] as Color).linear_to_srgb() * tint      # a GLB keeps them linear
+			c.a = 1.0
+			if pieces.size() >= MOST:
+				place[key] = _nearest(pieces, c)
+			else:
+				place[key] = pieces.size()
+				pieces.append(["corner", c])
+		for i in colours.size():
+			out[i] = Color8(place[Vector3i((Vector3(colours[i].r, colours[i].g, colours[i].b) * fine).round())], 0, 0)
+		break
+	return out
+
+
+static func _nearest(pieces: Array[Array], c: Color) -> int:
+	var best := 0
+	for i in pieces.size():
+		var p: Color = pieces[i][1]
+		var b: Color = pieces[best][1]
+		if Vector3(p.r - c.r, p.g - c.g, p.b - c.b).length() < Vector3(b.r - c.r, b.g - c.g, b.b - c.b).length():
+			best = i
+	return best
 
 
 ## The table of colours. rule: x white touches, y as round as a face, z 1 is flat: no light, no line.

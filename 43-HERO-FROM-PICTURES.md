@@ -132,6 +132,16 @@ kit/pic/tools/see.sh res://art/hero sword_1,run                   # single moves
 
 Open `film.png` and read the complaints it prints.
 
+### A hero of Comet Kit
+
+[Comet Kit](https://github.com/GhostChatDev/Comet-Kit) (MIT) makes moving heroes from words: `make_hero {"words":"blue knight, gold cape","for":"2d","height":160}`. In a side-action game:
+
+`godot --headless -s tools/studio.gd -- hero knight comet=../knight-hero.json first`
+
+`tools/comet.gd` lays his eight moves out for all 56 clips of the game; idle, walk and strike alone are enough. It finds wind-up and contact in the strike by itself, bends him from the hips for heavy blows, turns him for a sweep, gives all his pictures one small set of colours (24, or 16 when he is small), never mixes two, clears lonely dots, draws a thin line in his own dark colours, and measures where hand, blade and feet are, so the light follows his own weapon. `first`: he plays when the game begins; else he is chosen on the title. In 3D put the GLB (`"for":"godot"` or `"remi-adventure"`) into `art/` and its name into `BODY` in `game/data.gd` of an `adventure` or a `town`; `game/guest.gd` turns, sizes and completes him, and colours on the corners of a mesh are read too.
+
+What is not there is not invented: he has no kicks, so they are blows, and a thrust without a dash is a cut. Tried with a knight, a wizard with a staff and a robot with three moves.
+
 ## 7. When he moves and something looks wrong
 
 | You see | Do this |
@@ -164,3 +174,17 @@ Open `film.png` and read the complaints it prints.
 On the two samples, 1024 px to 2048 px: at most 0.1 % of the edge is still pink. The mean fault of the soft edge is 0.05 of full cover, hair and thin straps 0.06. The edge keeps its colour: 19 of 20 of its pixels are within 16 of 255 beside an ink line, within 25 in soft paint. Joints lie within 1.2 % of the height. A sheet of 2048 px takes about 7 seconds, way B at 1536 px about 9, four poses about 5. Every built-in fault is found, and the good sheets give no false alarm.
 
 `node --test design/source/pictures.test.js` runs its tests, or `python3 -m unittest discover -s tools/pictures/tests`. After a change of the tool, look at the pictures too.
+
+## 9. A painted 3D hero from numbers, with bones
+
+`python3 tools/painted/frog.py art/frog.glb` makes a whole hero without a drawing and without Blender: round shapes, a skin painted flat with the face on it, 20 bones, eight moves. For another hero copy `frog.py` and change shapes, colours and poses.
+
+1. **Separate pieces**, arms a little away from the body: `shapes.py`. Near a joint the skin follows two bones, so it bends softly.
+2. **A chain of joints**: the hips carry everything. What he holds hangs on the hand.
+3. **The foot first, then the knee**: a pose says where the ball of each foot stands (`toe_l`, `toe_r`); `bones.py` works out hip, knee and ankle. On the ground the foot goes back as evenly as the ground does.
+4. **Loose things get four bones** and are not posed at all: `bones.py` lets them come later than the body, blown by the wind of a run, and keeps them out of back and head.
+5. **A move is a few key poses**: back slowly, wait, hit in two or three steps, hold, return.
+
+In `adventure` and `town`: `BODY` in `game/data.gd` = `res://art/frog.glb`. A body with a picture for a skin keeps it and is lit in two tones; `STROKES = true` lays brush strokes over the finished picture. As pixels in side-action: photograph it with `tools/painted/shoot.gd`, then `studio hero frog comet=<sheet.json>` (section 6). `tools/pictures/tests/test_painted.py` measures feet, knees and scarf.
+
+Not proven: a real phone. In a pixel run a foot still glides a little, because eight pictures cannot follow sixty steps a second.

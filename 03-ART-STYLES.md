@@ -119,7 +119,7 @@ Most style pictures show the same scene (a wanderer with a lantern, a fox, a rui
 Each style lists its rules and its **style words** (the prompt prefix). The prompt templates in Part 4 use `{STYLE WORDS}`.
 
 ### 1. 16-bit pixel art
-![16-bit pixel art](design/styles/01-16-bit-pixel.png)
+![16-bit pixel art](design/styles/01-16-bit-pixel.webp)
 
 - **Look:** classic console era, chunky, bright and readable.
 - **Base:** 320x180 (6x) or 384x216 (5x). Tiles 16x16. Hero 16-32 px tall (24 is a sweet spot).
@@ -131,7 +131,7 @@ Each style lists its rules and its **style words** (the prompt prefix). The prom
 - **Example (background):** "{STYLE WORDS}. Far background layer: a cliff town at sunset, simple house silhouettes in muted purple and orange, low detail, no characters, seamless left and right edges, wide 3:1 image."
 
 ### 2. 32-bit pixel art (detailed pixel)
-![32-bit pixel art](design/styles/02-32-bit-pixel.png)
+![32-bit pixel art](design/styles/02-32-bit-pixel.webp)
 
 - **Look:** richer pixel art: more frames, light effects, bigger sprites.
 - **Base:** 480x270 (4x) or 640x360 (3x). Tiles 16-32. Hero 48-64 px.
@@ -143,7 +143,7 @@ Each style lists its rules and its **style words** (the prompt prefix). The prom
 - **Example (background):** "{STYLE WORDS}. Mid background: overgrown stone ruins in a misty forest, moss, broken arches, muted greens and blues, no characters, seamless edges."
 
 ### 3. Low-res pixel horror
-![Low-res pixel horror](design/styles/03-low-res-pixel-horror.png)
+![Low-res pixel horror](design/styles/03-low-res-pixel-horror.webp)
 
 - **Look:** few pixels, few colors, a lot of darkness. The mind fills in the rest.
 - **Base:** 256x144 or 320x180. Hero 16-24 px.
@@ -156,9 +156,9 @@ Each style lists its rules and its **style words** (the prompt prefix). The prom
 - **Example (background):** "{STYLE WORDS}. Background: an empty hallway of an old house at night, one dim lamp, peeling wallpaper, deep black corners, no characters, seamless edges."
 
 ### 4. Hand-drawn cartoon (HD)
-![Hand-drawn cartoon (HD)](design/styles/04-hand-drawn-cartoon-hd.png)
+![Hand-drawn cartoon (HD)](design/styles/04-hand-drawn-cartoon-hd.webp)
 
-![Hand-drawn cartoon: one hero, four biomes](design/styles/04-hand-drawn-cartoon-biomes.png)
+![Hand-drawn cartoon: one hero, four biomes](design/styles/04-hand-drawn-cartoon-biomes.webp)
 
 Each biome gets its own color family (cold teal stone, red grass under pink clouds, fresh greens, deep night teal), while the hero and the line work stay the same, so a long game keeps feeling new without a new art style.
 
@@ -172,7 +172,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, softer and less saturated than the characters, no outlines. Mid layer: a junkyard with stacked cars and a sunset, no characters, seamless edges."
 
 ### 5. 90s cartoon, thick outlines
-![90s cartoon, thick outlines](design/styles/05-90s-cartoon-thick-outlines.png)
+![90s cartoon, thick outlines](design/styles/05-90s-cartoon-thick-outlines.webp)
 
 - **Look:** loud Saturday-morning energy: chunky shapes, bold black lines, extreme poses.
 - **Base:** 1920x1080. Line weight 6-10 px at 1080p. Hero 300-450 px.
@@ -183,7 +183,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS} but with thinner lines and darker colors for the background: a neon city street at night, no characters, seamless edges."
 
 ### 6. Cut-out / vector puppet
-![Cut-out / vector puppet](design/styles/06-cut-out-vector-puppet.png)
+![Cut-out / vector puppet](design/styles/06-cut-out-vector-puppet.webp)
 
 - **Look:** smooth, clean, flat or soft-shaded parts moved like a puppet. Cheap to animate, very smooth motion.
 - **Base:** 1920x1080. Hero 300-450 px.
@@ -196,7 +196,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (parts sheet):** "{STYLE WORDS}. Parts sheet of the same character: head, torso, upper arms, forearms, hands, thighs, shins, feet, each part separate with space between them, joints drawn as round ends, flat solid #ff00ff background." (Check every part. Usually you must fix joints by hand or redo parts one by one.)
 
 ### 7. Silhouette
-![Silhouette](design/styles/07-silhouette.png)
+![Silhouette](design/styles/07-silhouette.webp)
 
 - **Look:** black shapes against glowing color. Mysterious, elegant, cheap to draw, strong mood.
 - **Base:** 1920x1080 (or pixel 480x270 for a pixel silhouette).
@@ -208,7 +208,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "Layered silhouette landscape, misty forest, 4 layers fading from dark to light into an orange-pink sunset gradient, no characters, seamless edges."
 
 ### 8. Neon / synthwave
-![Neon / synthwave](design/styles/08-neon-synthwave.png)
+![Neon / synthwave](design/styles/08-neon-synthwave.webp)
 
 - **Look:** dark world, glowing lines, cyan, magenta and yellow, grids and sunsets.
 - **Base:** 1920x1080, or pixel 480x270 with neon pixels.
@@ -219,7 +219,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Far layer: a huge striped sunset sun behind dark mountain shapes and a glowing grid floor going to the horizon, no characters, seamless edges."
 
 ### 9. Painterly / watercolor
-![Painterly / watercolor](design/styles/09-painterly-watercolor.png)
+![Painterly / watercolor](design/styles/09-painterly-watercolor.webp)
 
 - **Look:** soft, hand-painted, a storybook. Beautiful, but characters can get lost.
 - **Base:** 1920x1080. Paper texture overlay at 5-15% opacity on the whole screen.
@@ -231,7 +231,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Mid layer: rolling hills with a small windmill, morning fog, no characters, seamless edges."
 
 ### 10. Chibi / cute
-![Chibi / cute](design/styles/10-chibi-cute.png)
+![Chibi / cute](design/styles/10-chibi-cute.webp)
 
 - **Look:** big heads, small bodies, round shapes, happy.
 - **Proportions:** 2-3 heads tall. Eyes large, set low on the face. Hands simple (mittens).
@@ -243,7 +243,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, no outlines, softer colors. Mid layer: a candy-colored village with round houses, no characters, seamless edges."
 
 ### 11. Pre-rendered 3D sprites (Blender bake)
-![Pre-rendered 3D sprites](design/styles/11-pre-rendered-3d-sprites.png)
+![Pre-rendered 3D sprites](design/styles/11-pre-rendered-3d-sprites.webp)
 
 - **Look:** 3D models turned into 2D frames. Every frame matches, any angle is possible, smooth animation.
 - **How:** a 3D model (GLB or Blender file you own) is rendered from a fixed orthographic camera with fixed lights. The bake-kit, when offered, does this: one camera fitted over all frames, 3 fixed lights, flat 3-band shading. Note: Blender in the sandbox is not proven yet; test small first. Proven without Blender: `proof/arcade/kit/sprite` bakes sheets from 3D bodies inside Godot (40).
@@ -253,7 +253,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Prompt (for a model to build in 3D, or a reference picture):** "Character turnaround sheet for a 3D model: front, side, back views, T-pose, simple stylized proportions, flat colors, plain grey background." (The game frames come from the bake, not from the picture model.)
 
 ### 12. Ink (brush and paper)
-![Ink (brush and paper)](design/styles/12-ink-brush-and-paper.png)
+![Ink (brush and paper)](design/styles/12-ink-brush-and-paper.webp)
 
 - **Look:** black brush ink on paper, one red accent (seals, blood, banners). Calm, sharp, dramatic.
 - **Base:** 1920x1080, paper texture background.
@@ -265,7 +265,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Far layer: misty mountains and a lone pine tree, lots of empty paper, no characters, seamless edges."
 
 ### 13. 4-colour handheld pixel
-![4-colour handheld pixel](design/styles/13-4-colour-handheld-pixel.png)
+![4-colour handheld pixel](design/styles/13-4-colour-handheld-pixel.webp)
 
 - **Look:** an old monochrome handheld: four shades of one green-grey, a tiny screen, every pixel counts.
 - **Base:** 160x144 (a nearly square 10:9 screen). Tiles 8x8 (often grouped into 16x16 blocks). Hero 16x16 or 16x24. Integer scale with a border: 7x on 1920x1080 (1120x1008 picture, the rest is border), 5x on the Steam Deck (800x720).
@@ -278,7 +278,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Far layer: rolling hills and one windmill under an empty sky, the sky in the lightest shade, the hills in the two middle shades, no characters, seamless left and right edges, wide 3:1 image."
 
 ### 14. Isometric pixel art
-![Isometric pixel art](design/styles/14-isometric-pixel.png)
+![Isometric pixel art](design/styles/14-isometric-pixel.webp)
 
 - **Look:** a little diorama seen from above at an angle: blocks, stairs and rooms you feel you could pick up.
 - **Base:** 480x270 (4x) or 640x360 (3x). Floor tiles are 2:1 diamonds: 32x16 (small) or 64x32 (detailed). A block one level high adds 16 px (32x16 tiles) or 32 px (64x32 tiles), so a full block picture is 32x32 or 64x64. Hero about 1.5 blocks tall in play: 24-32 px on 32x16 tiles, 48-64 px on 64x32 (a close-up or story scene can show it up to about 3 blocks tall, as in the picture).
@@ -291,7 +291,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. A small floating island diorama on grass blocks: a ruined stone well, two round trees and a cobble path, 6x6 tiles, on a flat solid #ff00ff background, no characters." (Isometric games rarely use parallax layers: the world itself is the background. Use this as a reference picture, then build it from tiles.)
 
 ### 15. Papercraft
-![Papercraft](design/styles/15-papercraft.png)
+![Papercraft](design/styles/15-papercraft.webp)
 
 - **Look:** a world cut from colored paper and card, layered like a shoebox theatre, each layer casting a soft shadow on the one behind.
 - **Base:** 1920x1080. Hero 250-400 px. 3-6 paper layers deep.
@@ -304,7 +304,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Mid layer: rolling paper hills with folded paper trees and a little paper bridge, dusk colors, no characters, seamless edges."
 
 ### 16. Flat geometric
-![Flat geometric](design/styles/16-flat-geometric.png)
+![Flat geometric](design/styles/16-flat-geometric.webp)
 
 - **Look:** a moving poster: circles, triangles and rectangles, calm, modern and very easy to read.
 - **Base:** 1920x1080. Hero 120-250 px in play (simple shapes read well even small); up to about 350 px for a close-up, title or story picture. Shapes can be drawn by Godot itself, so they stay sharp at any size.
@@ -318,7 +318,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Far layer: stacked triangle mountains and a circle sun at dusk, three colors only, no characters, seamless edges."
 
 ### 17. Comic book / halftone
-![Comic book / halftone](design/styles/17-comic-halftone.png)
+![Comic book / halftone](design/styles/17-comic-halftone.webp)
 
 - **Look:** a printed comic page come alive: bold ink, dot shading, punchy print colors.
 - **Base:** 1920x1080. Hero 300-450 px. Ink lines vary from 2 to 10 px at 1080p: thick on the outside and the shadow side, thin inside.
@@ -331,7 +331,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, thinner ink and lighter dots than the characters. Mid layer: rooftops with water towers and laundry lines at sunset, no characters, no text, seamless edges."
 
 ### 18. Rubber-hose 1930s cartoon
-![Rubber-hose 1930s cartoon](design/styles/18-rubber-hose-1930s.png)
+![Rubber-hose 1930s cartoon](design/styles/18-rubber-hose-1930s.webp)
 
 - **Look:** an early animated short: black and white, bouncy, everything alive (even the trees dance), old film grain and scratches.
 - **Base:** 1920x1080. Hero 250-400 px. Lines 4-6 px at 1080p, even weight, round ends.
@@ -345,7 +345,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, softer greys and thinner lines. Mid layer: a crooked farmhouse and smiling trees on rolling hills, no characters, seamless edges."
 
 ### 19. Woodblock print
-![Woodblock print](design/styles/19-woodblock-print.png)
+![Woodblock print](design/styles/19-woodblock-print.webp)
 
 - **Look:** a carved and printed picture: flat areas of color, carved outlines, the grain of the wood showing through. Calm and crafted.
 - **Base:** 1920x1080. Hero 250-400 px.
@@ -358,7 +358,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Far layer: a quiet bay with gentle combed waves, a small distant island and an indigo band at the top of the sky, no characters, seamless edges."
 
 ### 20. Low-poly flat
-![Low-poly flat](design/styles/20-low-poly-flat.png)
+![Low-poly flat](design/styles/20-low-poly-flat.webp)
 
 - **Look:** a world folded from flat triangles, like cut gems or paper models in 2D. Each facet one color, crisp and calm.
 - **Base:** 1920x1080. Hero 200-350 px. Low triangle count: a hero 20-60 triangles, a rock 6-15, a mountain 10-40. Facets at least 20-30 px across at 1080p, or they turn into noise.
@@ -371,7 +371,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Far layer: faceted mountains and a pine forest at dusk, cool purples and blues, no characters, seamless edges."
 
 ### 21. Retro-modern arcade HD
-![Retro-modern arcade HD](design/styles/21-retro-modern-arcade-hd.png)
+![Retro-modern arcade HD](design/styles/21-retro-modern-arcade-hd.webp)
 
 - **Look:** "arcade revival": hand-drawn HD fighters with old arcade energy. Thick, confident black ink, bold cel shading, loud colors, big poses and big hit effects, in front of a richly painted stage. The fighting-game look; see the second picture in 02, genre 15.
 - **Base:** 1920x1080. Hero 450-650 px tall in a fighting game (a boss up to 1.3x the hero), 300-400 px in other genres. Big, readable silhouettes: fill the hero with black in your head and the move should still read.
@@ -384,7 +384,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, but painted, softer and lower in contrast, no black outlines, no characters. Fighting stage: a city street under a concrete overpass at dusk, invented shop signs, hazard stripes, road barriers, crates, a traffic light, warm sunset light through the far end, wide 16:9, room for the fighters in the middle."
 
 ### 22. 3D-to-pixel
-![3D-to-pixel](design/styles/22-3d-to-pixel.png)
+![3D-to-pixel](design/styles/22-3d-to-pixel.webp)
 
 - **Look:** pixel art whose forms look like 3D models rendered down to pixels: solid, rounded volumes, hard bands of light, crisp silhouettes, light that wraps around the edges. Every frame comes from the same model, so motion stays smooth and on-model.
 - **Base:** 480x270 (4x) or 640x360 (3x). Hero 48-80 px tall. Render at exactly the game size, one sample per pixel: no anti-aliasing and no shrinking afterwards (shrinking blurs the edges).
@@ -398,7 +398,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Mid background: a ruined round watchtower and faceted boulders on a grassy ridge at dusk, cool blue bands in the shadows, no characters, seamless edges."
 
 ### 23. Painted HD action
-![Painted HD action](design/styles/23-painted-hd-action.png)
+![Painted HD action](design/styles/23-painted-hd-action.webp)
 
 - **Look:** a hand-painted world with action-game characters on top: soft painterly backgrounds full of haze, light shafts and depth; crisper, more saturated characters that read at a glance. Moody and atmospheric, but fast.
 - **Base:** 1920x1080, hero 240 px tall (220-260), so that a jump, a launched foe and two or three attackers fit into the picture. Speeds in body heights, not in tiles (36 §1): `ActFeel.preset("painted")`. Paint the background layers at 1x or larger (4K shown at half) so the brush texture stays crisp.
@@ -411,7 +411,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, no characters. Far layer: a sunken forest temple with tall broken columns, light shafts through the canopy, drifting pollen, cool greens and warm gold light, seamless edges."
 
 ### 24. Steampunk cartoon HD
-![Steampunk cartoon HD](design/styles/24-steampunk-cartoon-hd.png)
+![Steampunk cartoon HD](design/styles/24-steampunk-cartoon-hd.webp)
 
 - **Look:** clean, chunky cartoon shapes in a world of brass, copper and steam: rivets, gears, pipes and valves worked into the buildings, the props and even the animals. Warm, toy-like and friendly.
 - **Base:** 1920x1080. Hero 250-350 px tall. Few, large details: a rivet at least 6-10 px across at 1080p, a gear tooth at least 10 px.
@@ -424,7 +424,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, no outlines, softer colors. Far layer: a hillside town of brick chimneys, water towers and a small airship at sunset, teal shadows and an amber sky, no characters, seamless edges."
 
 ### 25. Hi-bit top-down pixel
-![Hi-bit top-down pixel](design/styles/25-hi-bit-top-down-pixel.png)
+![Hi-bit top-down pixel](design/styles/25-hi-bit-top-down-pixel.webp)
 
 - **Look:** modern pixel art from a high 3/4 top-down camera: a big, richly detailed world, small characters on soft drop shadows, painterly light (sun shafts, leaf shadows, glowing windows). Not the side view of styles 1 and 2, and not the diamond grid of style 14: the ground is a flat square grid seen from above, and walls and roofs show their front face.
 - **Base:** 640x360 (3x at 1080p) or 480x270 (4x). Ground tiles 16x16; houses and trees are big multi-tile props (6-10 tiles wide). Hero 24-32 px tall (about 2 tiles): small against the world.
@@ -437,7 +437,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. A riverside market square seen from above: stone paving, three stalls with striped cloth roofs, crates of fruit, a willow tree with leaf shadows, a small canal with lily pads, warm late-afternoon light, no characters, 640x360." (Top-down games use tiles, not parallax layers: use this as a reference picture, then build it from 16x16 tiles and big props.)
 
 ### 26. Cozy chunky pixel
-![Cozy chunky pixel](design/styles/26-cozy-chunky-pixel.png)
+![Cozy chunky pixel](design/styles/26-cozy-chunky-pixel.webp)
 
 - **Look:** a bright, busy little world you want to live in. Chunky pixel shapes, a thick dark-brown outline on everything (the ground too), a saturated teal sky and leaf greens, and a small story in every corner: someone cooking, someone fishing, a grumpy giant vegetable. Side view, built from stacked grassy ledges. Unlike 16-bit pixel (1) it is daylight-bright, outlines the terrain as well as the characters, and gives people big heads and tiny bodies. Our wanderer and the fox stand on the ground in the picture.
 - **Base:** 384x216 (5x) or 320x180 (6x). Tiles 16x16. Villagers 16-20 px tall, with a head about half their height. Leave 40-50 px between ledges so 3-4 layers fit on one screen.
@@ -450,7 +450,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}. Mid layer: a cliff village on three grassy ledges joined by ladders and a rope bridge, a waterfall, round fruit trees, small round doors in the rock, no characters, seamless left and right edges, wide 3:1 image."
 
 ### 27. Stylized 3D, top-down
-![Stylized 3D, top-down](design/styles/27-stylized-3d-top-down.png)
+![Stylized 3D, top-down](design/styles/27-stylized-3d-top-down.webp)
 
 - **Look:** the soft, toy-like 3D of many mobile action games, seen from a high camera tilted 50-60 degrees down, so you see the tops of things and a little of their fronts. Models are chunky and rounded with 2-3 cel bands per surface. There is soft ambient occlusion where things meet the ground, a contact shadow under every unit, and long, cool shadows from a warm, low sun. Pre-rendered 3D (11) is a side-view bake and low-poly flat (20) has hard facets. This style has round forms, soft occlusion and a top-down view. Our wanderer is the hero in the green ring in the picture.
 - **Base:** 1920x1080, or 1080x1920 for a phone held upright. On screen: hero 70-110 px tall, common enemies 50-70 px, brutes 1.8-2.5x the hero. Hundreds of units must stay readable, so give them big heads or caps and put colored rings on the ground (green for the hero, red for elites and bosses).
@@ -464,7 +464,7 @@ Each biome gets its own color family (cold teal stone, red grass under pink clou
 - **Example (background):** "{STYLE WORDS}, no characters. Ground tile of an overgrown city crossroads seen from the same camera: cracked asphalt, faded lane lines, grass in the cracks, a toppled bus shelter, rubble, square 2048x2048, edges that tile seamlessly."
 
 ### 28. Isometric pixel diorama
-![Isometric pixel diorama](design/styles/28-isometric-pixel-diorama.png)
+![Isometric pixel diorama](design/styles/28-isometric-pixel-diorama.webp)
 
 - **Look:** a detailed cutaway room, like a doll's house built from pixels: the two front walls are cut open so you look inside, the floor sits on an isometric 2:1 grid, and every corner is full of small props (shelves, plants, books, cables) and tiny characters busy with their own jobs. Warm light falls in through the windows; shading is dithered. Unlike isometric pixel (14), which shows a wide open map, this style shows one or a few rooms up close, and the room itself is the screen.
 - **Base:** 480x270 (4x) or 640x360 (3x). Floor tiles 32x16 (2:1), walls 2-3 tiles high (about 48-64 px). Characters 16-24 px tall, small next to the furniture. One room of 8x8 to 12x12 tiles fills most of the screen.

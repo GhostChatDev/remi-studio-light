@@ -40,7 +40,7 @@ From a sentence to a running game: `SKILL.md`. Commands: `node studio.mjs` (the 
 | Art style | 24 §1-5, 03 part 2, 03 (one style) | 25 §1-3, 27 §1-2 |
 | Animation, judging motion | 04 §6, 19 §4-6, 41 §9 | 28 §1-5 |
 | Pixel heroes painted by code, 25 moves ready | 40 §7 | |
-| Pixel sprites from 3D bodies, blade smears | 40 §1-4 | |
+| Pixels or 3D files from paint | 40 §1-4, 47 §3 | 47 §2 |
 | Drawn sprites and sheets | 19 §2-3, 19 §8, 13 §3-6 | 26 §1-5 |
 | Sound and music | 05 §1-4, 05 §7, 40 §5-6, 40 §8-9 | 30 §2 |
 | Story, quests, talk; kit `tale`: also shop, crafting, levels, map | 22 §1-5, 23 §1-4 | |

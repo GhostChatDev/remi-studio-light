@@ -5,7 +5,7 @@ One Godot 4.7 project. Shared kits in `kit/`, one folder per game in `games/`. E
 ## Rules for all code
 - Typed GDScript, tabs, short `##` comment at the top of each file that says what it is. Plain words. Compatibility renderer. No addons, no downloads, no pictures or sounds from outside in the kits and examples: art and sound are made by code (a game may take those of `../../shelf`).
 - Original names, characters, moves and looks. Never the name, look or special move name of an existing game or character.
-- A kit never uses a file of a game. Games never use each other. Class names start with the prefix of their part: `Act` action, `Cmb` painted combos, `Tal` village and tale, `Fight` fighting rules, `Rig` 3D bodies, `Mon` monster RPG, `Spr` sprites, `Drw` drawn heroes, `Pnt` painted figures, `Wld` painted places, `Pic` heroes from pictures, `Stg` lit rooms, `Fx` feel, `Snd` sound, `Net` online, `Tch` touch, `Look` the motion viewer, `Front` the front page (`front/`). A game uses its own prefix.
+- A kit never uses a file of a game. Games never use each other. Class names start with the prefix of their part: `Act` action, `Cmb` painted combos, `Tal` village and tale, `Fight` fighting rules, `Rig` 3D bodies, `Mon` monster RPG, `Spr` sprites, `Drw` drawn heroes, `Pnt` painted figures, `Wld` painted places, `Pic` heroes from pictures, `Stg` lit rooms, `Fx` feel, `Snd` sound, `Net` online, `Tch` touch, `Look` the motion viewer, `Hom` houses from a plan, `Front` the front page (`front/`). A game uses its own prefix.
 - **To take a kit into a new game:** copy `kit/<name>` and every kit that its `kit.json` names under `needs` (and what these need) to the same places, then `godot --headless --import` once. `kit.json` = `{"version", "godot", "needs": [...], "says": "one line", "slow": [tests of minutes]}`. `tests/test_kits_alone*.gd` does just that for every kit in an empty project: it imports, loads every script and passes its fast tests there. No file of a kit names `games/`, `front/` or `Launcher`; version goes up when a caller must change something.
 - Rules and picture are apart: rules run without a screen, the picture only reads them.
 - 60 steps a second. Frames, not seconds, for anything that is timing in a fight or an attack. Numbers have a name and a unit.
@@ -257,6 +257,16 @@ Only if it has them: `look_smear() -> CanvasItem` (draws the smear or the effect
 `facts.json` has the numbers, `faults` (the three gravest) and `hints` (the rest): [{id, step, says, grave, also}], and `not_measured`: what nobody could know. The limits (`LookMeasure.LIMITS`) are an opinion: they say where to look, a person decides.
 
 `facts.json` also has `feel_score` (`LookScore.of`: the hit from 0 to 100 by its weight, crowd or duel, the parts and the weakest; {} without a hit of kit action) and `controls` (`LookScore.forgiving`: how early, how late, in ms). The aims and where each comes from stand at the top of `look/look_score.gd`.
+
+## Houses from a plan (`kit/home/`, prefix Hom)
+```
+HomPlan.read(text) -> HomPlan      signs seen from above: # wall, D door, W window, space floor, b t s f l things; lines name cell high thick roof wall tiles
+  .problems() -> Array[String]     in plain sentences: a gap, a room without a door, a door in a corner      .rooms()  .doors()  .room(place in signs)  .wings(): the roof as rectangles  .text()
+HomSketch.new().read(image, metres wide) -> String      a drawing as those signs, to be mended by hand; .told: what it guessed. Red is a door, blue a window, a gap of a door's width a door
+HomHouse.new(plan) -> Node3D       .watch = hero: doors open for him, roof and upper walls go when he is inside      .paint = func(colour) -> Material: the look of the game      .holds(place)
+HomBrick   box, gable, roof, quad gathered by colour, then mesh(tools, paint)
+```
+Tool: `godot --headless -s kit/home/tools/house.gd -- sketch=plan.png wide=9 out=homes/mill` (or `plan=mill.txt`) writes `homes/mill.txt` and a scene `homes/mill.tscn` (`HomHome`; the hero belongs into the group `guest`). One storey; walls straight and at right angles; a photograph must be taken from straight above.
 
 ## Shapes that several parts share
 Fixed before the parts were built; change one only with all that read it.

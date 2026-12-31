@@ -19,8 +19,8 @@ export const OWN = [
 // What is taken from the full studio. `**` is any depth, `*` is one name.
 export const TAKE = [
   'starters/**', 'proof/arcade/kit/**', 'proof/arcade/CONTRACT.md',
-  'tools/studio.gd', 'tools/studio.gd.uid', 'tools/cast.gd', 'tools/cast.gd.uid', 'tools/level.gd', 'tools/level.gd.uid', 'tools/setup.mjs', 'tools/.gdignore',
-  'tools/godot/**', 'tools/pictures/**', 'tools/apps/**', 'tools/web/**', 'tools/blender/**',
+  'tools/studio.gd', 'tools/studio.gd.uid', 'tools/cast.gd', 'tools/cast.gd.uid', 'tools/comet.gd', 'tools/comet.gd.uid', 'tools/level.gd', 'tools/level.gd.uid', 'tools/setup.mjs', 'tools/.gdignore',
+  'tools/godot/**', 'tools/pictures/**', 'tools/painted/**', 'tools/apps/**', 'tools/web/**', 'tools/blender/**',
   '[0-9][0-9]-*.md', 'CONTENTS.md', 'CLAUDE.md', 'people/**', 'things/**',
   '.mcp.json', '.cursor/mcp.json', '.vscode/mcp.json', '.codex/config.toml', '.gemini/settings.json', 'opencode.json', '.gitignore',
   'LICENSE*', 'NOTICE*',                                    // the full studio has none of its own today
@@ -56,7 +56,7 @@ const DROP_LINES = [{ files: 'starters/*/AGENTS.md', has: '-- shelf' }];
 const STAGED = ['armory', 'arts', 'base', 'combos', 'comfort', 'magic', 'rules', 'signs', 'smooth', 'thumbs'];
 const ALONE = 'GameCast.alone = true';
 export const MEND = [
-  { file: 'starters/side-action/game/cast.gd', find: 'static var playing: String = ""', put: 'static var alone: bool = false                       # a test or a film that sets up its own scene: no added foe comes into it\nstatic var playing: String = ""' },
+  { file: 'starters/side-action/game/cast.gd', find: 'static var playing: String = first()', put: 'static var alone: bool = false                       # a test or a film that sets up its own scene: no added foe comes into it\nstatic var playing: String = first()' },
   { file: 'starters/side-action/game/cast.gd', find: '\treturn all.get(list, {}) if all is Dictionary else {}', put: '\tif alone and list == "foes":\n\t\treturn {}\n\treturn all.get(list, {}) if all is Dictionary else {}' },
   ...STAGED.map((t) => ({ file: `starters/side-action/tests/test_${t}.gd`, find: 'func run() -> void:\n', put: `func run() -> void:\n\t${ALONE}\n` })),
   { file: 'starters/side-action/tools/look_stage.gd', find: 'func _ready() -> void:\n', put: `func _ready() -> void:\n\t${ALONE}\n` },

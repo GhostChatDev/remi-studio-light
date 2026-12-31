@@ -58,3 +58,37 @@ func run() -> void:
 	await frames(100)
 	check(game.mode == "lost", "without hearts the game is over")
 	game.queue_free()
+	_painted_skin()
+	await frames(3)
+	await _strokes()
+
+
+## A body with a picture for a skin keeps it; one without gets our table of colours as before.
+func _painted_skin() -> void:
+	var body := MeshInstance3D.new()
+	var ball := SphereMesh.new()
+	var skin := StandardMaterial3D.new()
+	skin.albedo_texture = ImageTexture.create_from_image(Image.create_empty(4, 4, false, Image.FORMAT_RGB8))
+	ball.material = skin
+	body.mesh = ball
+	root.add_child(body)
+	GameToon.dress(body)
+	var made := body.material_override as ShaderMaterial
+	check(made != null and made.get_shader_parameter("skin") == skin.albedo_texture, "a painted skin stays on the body")
+	check(made != null and made.next_pass != null, "and it gets its dark outline")
+	check(not GameData.STROKES, "brush strokes over the picture are off until a game asks for them")
+	body.queue_free()
+
+## The switch for brush strokes does what it says: off nothing lies over the picture, on one coat does.
+func _strokes() -> void:
+	for on: bool in [false, true]:
+		GameData.STROKES = on
+		var one: Node = load("res://game/main.tscn").instantiate()
+		root.add_child(one)
+		await frames(3)
+		var coats := one.find_children("*", "ColorRect", true, false).filter(func(c: ColorRect) -> bool:
+			return c.material is ShaderMaterial and (c.material as ShaderMaterial).shader.resource_path.ends_with("strokes.gdshader"))
+		check(coats.size() == int(on), "brush strokes %s: %d coat over the picture" % ["on" if on else "off", coats.size()])
+		one.queue_free()
+		await frames(3)
+	GameData.STROKES = false

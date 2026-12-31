@@ -79,6 +79,7 @@ static func give(who: ActBody, weapon: String) -> GameArm:
 
 ## The part that lies before him.
 var top: Node2D
+var drawn: bool = false              # his pictures show it already: only its reach and its pace count
 
 
 ## px from the fist to its tip.
@@ -211,7 +212,7 @@ func _draw_top() -> void:
 
 func _lay(on: Node2D, before: bool) -> void:
 	var held := _held()
-	if held.is_empty() or not book().arms.has(id):
+	if drawn or held.is_empty() or not book().arms.has(id):
 		return
 	on.draw_set_transform(_skin.body.position, 0.0, Vector2(-1.0 if _skin.shown.facing < 0 else 1.0, 1.0))
 	if back != "" and not before:

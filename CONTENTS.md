@@ -1,18 +1,18 @@
 # Contents: every section, its lines and its size
 
 **Do not read this whole file.** Start at AGENTS.md, then ask only for the chapter you need: `grep "^36" CONTENTS.md`. Open those lines and nothing else.
-The whole handbook is about 167,000 tokens; one job needs a small part of it. Sizes are estimates (4 characters = 1 token).
+The whole handbook is about 170,000 tokens; one job needs a small part of it. Sizes are estimates (4 characters = 1 token).
 Made by `node design/source/make-contents.js`. Do not edit by hand.
 
 ```
-00 = 00-START-HERE.md | whole file 3427 tokens | Start here: how to use the 2D and 3D Game Studio
-00 - | lines 11-61 | 1679 tokens | What is in the box
-00 - | lines 62-67 | 106 tokens | Setup, once (about 10 minutes)
-00 - | lines 68-81 | 569 tokens | Make a game (every game)
-00 - | lines 82-90 | 327 tokens | Golden rules for you
-00 - | lines 91-104 | 174 tokens | The order (short)
-00 - | lines 105-110 | 124 tokens | Reuse it for the next game
-00 - | lines 111-115 | 130 tokens | What Ghost Code cannot check for you
+00 = 00-START-HERE.md | whole file 3475 tokens | Start here: how to use the 2D and 3D Game Studio
+00 - | lines 11-62 | 1727 tokens | What is in the box
+00 - | lines 63-68 | 106 tokens | Setup, once (about 10 minutes)
+00 - | lines 69-82 | 569 tokens | Make a game (every game)
+00 - | lines 83-91 | 327 tokens | Golden rules for you
+00 - | lines 92-105 | 174 tokens | The order (short)
+00 - | lines 106-111 | 124 tokens | Reuse it for the next game
+00 - | lines 112-116 | 130 tokens | What Ghost Code cannot check for you
 
 01 = 01-GAME-BRIEF-TEMPLATE.md | whole file 3446 tokens | Game brief (template)
 01 §1 | lines 9-17 | 117 tokens | 1. Basics
@@ -40,7 +40,7 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 01 §10 | lines 173-175 | 19 tokens | 10. Must not
 01 §11 | lines 176-177 | 20 tokens | 11. Later
 
-02 = 02-GENRES.md | whole file 16871 tokens | 2D genre cookbook
+02 = 02-GENRES.md | whole file 16881 tokens | 2D genre cookbook
 02 genre 1 | lines 13-25 | 375 tokens | 1. Precision platformer
 02 genre 2 | lines 26-39 | 418 tokens | 2. Metroidvania
 02 genre 3 | lines 40-53 | 423 tokens | 3. Action roguelite
@@ -50,16 +50,16 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 02 genre 7 | lines 95-106 | 326 tokens | 7. Endless runner / auto-runner
 02 genre 8 | lines 107-119 | 437 tokens | 8. Kart or combat racing (2D: top-down or side view)
 02 genre 9 | lines 120-131 | 316 tokens | 9. Puzzle-platformer
-02 genre 10 | lines 132-143 | 355 tokens | 10. Atmospheric horror platformer
-02 genre 11 | lines 144-156 | 354 tokens | 11. Top-down action-adventure
+02 genre 10 | lines 132-143 | 356 tokens | 10. Atmospheric horror platformer
+02 genre 11 | lines 144-156 | 355 tokens | 11. Top-down action-adventure
 02 genre 12 | lines 157-168 | 318 tokens | 12. Tower defense
 02 genre 13 | lines 169-180 | 345 tokens | 13. Farming / life sim
 02 genre 14 | lines 181-192 | 324 tokens | 14. Deckbuilder roguelike
-02 genre 15 | lines 193-209 | 646 tokens | 15. Fighting game (2D, 1 vs 1)
+02 genre 15 | lines 193-209 | 647 tokens | 15. Fighting game (2D, 1 vs 1)
 02 genre 16 | lines 210-221 | 295 tokens | 16. Physics puzzle
 02 genre 17 | lines 222-233 | 347 tokens | 17. Survivors-like (bullet heaven)
 02 genre 18 | lines 234-245 | 528 tokens | 18. Twin-stick shooter
-02 genre 19 | lines 246-258 | 547 tokens | 19. Stealth
+02 genre 19 | lines 246-258 | 548 tokens | 19. Stealth
 02 genre 20 | lines 259-270 | 479 tokens | 20. Tactics RPG (grid, turn-based)
 02 genre 21 | lines 271-282 | 485 tokens | 21. Party RPG (turn-based party battles)
 02 genre 22 | lines 283-294 | 604 tokens | 22. Rhythm action
@@ -67,17 +67,17 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 02 genre 24 | lines 308-319 | 500 tokens | 24. City builder / management
 02 genre 25 | lines 320-331 | 641 tokens | 25. Visual novel / narrative adventure
 02 genre 26 | lines 332-343 | 502 tokens | 26. Arcade sports
-02 genre 27 | lines 344-356 | 654 tokens | 27. Co-op party game
+02 genre 27 | lines 344-356 | 655 tokens | 27. Co-op party game
 02 genre 28 | lines 357-369 | 645 tokens | 28. Side-view tactics shooter
 02 genre 29 | lines 370-382 | 686 tokens | 29. Creature-collecting RPG
 02 genre 30 | lines 383-394 | 663 tokens | 30. Studio / business management sim
 02 genre 31 | lines 395-407 | 751 tokens | 31. 2D soulslike
-02 genre 32 | lines 408-419 | 614 tokens | 32. Survival scavenger
-02 genre 33 | lines 420-435 | 1083 tokens | 33. Arena bomber (grid maze bombs)
+02 genre 32 | lines 408-419 | 615 tokens | 32. Survival scavenger
+02 genre 33 | lines 420-435 | 1084 tokens | 33. Arena bomber (grid maze bombs)
 02 - | lines 436-440 | 124 tokens | Mixing genres safely
 02 - | lines 441-444 | 187 tokens | Which genres are good first games
 
-03 = 03-ART-STYLES.md | whole file 18030 tokens | Art styles
+03 = 03-ART-STYLES.md | whole file 18037 tokens | Art styles
 03 part 1 | lines 9-83 | 1311 tokens | Part 1. Rules for every style
 03   - | lines 11-27 | 319 tokens | Screen size and scale
 03   - | lines 28-33 | 171 tokens | Pixel art rules (all pixel styles)
@@ -88,35 +88,35 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 03   - | lines 61-74 | 177 tokens | Background layers (parallax)
 03   - | lines 75-83 | 178 tokens | Backgrounds for cutting out
 03 part 2 | lines 84-114 | 417 tokens | Part 2. The style lock sheet
-03 part 3 | lines 115-519 | 15157 tokens | Part 3. The 28 styles
+03 part 3 | lines 115-519 | 15164 tokens | Part 3. The 28 styles
 03   style 1 | lines 121-132 | 292 tokens | 1. 16-bit pixel art
-03   style 2 | lines 133-144 | 275 tokens | 2. 32-bit pixel art (detailed pixel)
-03   style 3 | lines 145-157 | 322 tokens | 3. Low-res pixel horror
-03   style 4 | lines 158-173 | 389 tokens | 4. Hand-drawn cartoon (HD)
+03   style 2 | lines 133-144 | 276 tokens | 2. 32-bit pixel art (detailed pixel)
+03   style 3 | lines 145-157 | 323 tokens | 3. Low-res pixel horror
+03   style 4 | lines 158-173 | 390 tokens | 4. Hand-drawn cartoon (HD)
 03   style 5 | lines 174-184 | 256 tokens | 5. 90s cartoon, thick outlines
 03   style 6 | lines 185-197 | 397 tokens | 6. Cut-out / vector puppet
-03   style 7 | lines 198-209 | 295 tokens | 7. Silhouette
+03   style 7 | lines 198-209 | 296 tokens | 7. Silhouette
 03   style 8 | lines 210-220 | 303 tokens | 8. Neon / synthwave
 03   style 9 | lines 221-232 | 287 tokens | 9. Painterly / watercolor
 03   style 10 | lines 233-244 | 243 tokens | 10. Chibi / cute
 03   style 11 | lines 245-254 | 320 tokens | 11. Pre-rendered 3D sprites (Blender bake)
 03   style 12 | lines 255-266 | 273 tokens | 12. Ink (brush and paper)
 03   style 13 | lines 267-279 | 523 tokens | 13. 4-colour handheld pixel
-03   style 14 | lines 280-292 | 632 tokens | 14. Isometric pixel art
+03   style 14 | lines 280-292 | 633 tokens | 14. Isometric pixel art
 03   style 15 | lines 293-305 | 465 tokens | 15. Papercraft
 03   style 16 | lines 306-319 | 503 tokens | 16. Flat geometric
 03   style 17 | lines 320-332 | 501 tokens | 17. Comic book / halftone
 03   style 18 | lines 333-346 | 531 tokens | 18. Rubber-hose 1930s cartoon
-03   style 19 | lines 347-359 | 452 tokens | 19. Woodblock print
-03   style 20 | lines 360-372 | 426 tokens | 20. Low-poly flat
+03   style 19 | lines 347-359 | 453 tokens | 19. Woodblock print
+03   style 20 | lines 360-372 | 427 tokens | 20. Low-poly flat
 03   style 21 | lines 373-385 | 768 tokens | 21. Retro-modern arcade HD
 03   style 22 | lines 386-399 | 701 tokens | 22. 3D-to-pixel
 03   style 23 | lines 400-412 | 662 tokens | 23. Painted HD action
-03   style 24 | lines 413-425 | 513 tokens | 24. Steampunk cartoon HD
+03   style 24 | lines 413-425 | 514 tokens | 24. Steampunk cartoon HD
 03   style 25 | lines 426-438 | 811 tokens | 25. Hi-bit top-down pixel
-03   style 26 | lines 439-451 | 708 tokens | 26. Cozy chunky pixel
+03   style 26 | lines 439-451 | 709 tokens | 26. Cozy chunky pixel
 03   style 27 | lines 452-465 | 1051 tokens | 27. Stylized 3D, top-down
-03   style 28 | lines 466-478 | 844 tokens | 28. Isometric pixel diorama
+03   style 28 | lines 466-478 | 845 tokens | 28. Isometric pixel diorama
 03   - | lines 479-519 | 1281 tokens | Which style for which genre
 03 part 4 | lines 520-587 | 897 tokens | Part 4. Prompt templates (all styles)
 03 part 5 | lines 588-595 | 167 tokens | Part 5. Quick checks after each art batch
@@ -321,7 +321,7 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 17   idea 31 | lines 167-176 | 306 tokens | 31. The Long Way Dark
 17 - | lines 177-185 | 193 tokens | Ready prompt (step 0, from an idea)
 
-18 = 18-GAME-RECIPES.md | whole file 17173 tokens | Game recipes
+18 = 18-GAME-RECIPES.md | whole file 17175 tokens | Game recipes
 18 recipe 1 | lines 29-104 | 2414 tokens | Recipe 01. Gothic castle metroidvania
 18   - | lines 37-46 | 462 tokens | What makes it special
 18   - | lines 47-54 | 370 tokens | The numbers (starting targets)
@@ -368,7 +368,7 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 18   - | lines 398-408 | 462 tokens | Build order (steps in 07)
 18   - | lines 409-418 | 206 tokens | Common mistakes
 18   - | lines 419-431 | 327 tokens | Ready prompt (step 0)
-18 recipe 6 | lines 432-515 | 2740 tokens | Recipe 06. 2.5D arena bomber party game
+18 recipe 6 | lines 432-515 | 2741 tokens | Recipe 06. 2.5D arena bomber party game
 18   - | lines 440-449 | 376 tokens | What makes it special
 18   - | lines 450-458 | 315 tokens | The numbers (starting targets)
 18   - | lines 459-466 | 425 tokens | How it is built in Godot
@@ -443,9 +443,9 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 24 §9 | lines 110-136 | 619 tokens | 9. A lit room by code
 24 - | lines 137-146 | 143 tokens | Ready prompt (step 7, before the first real art)
 
-25 = 25-3D-ART-STYLES.md | whole file 1935 tokens | 25. 3D art styles: twelve looks from the same models
+25 = 25-3D-ART-STYLES.md | whole file 1938 tokens | 25. 3D art styles: twelve looks from the same models
 25 §1 | lines 9-24 | 199 tokens | 1. How a style is written down
-25 §2 | lines 25-124 | 1043 tokens | 2. The twelve styles
+25 §2 | lines 25-124 | 1046 tokens | 2. The twelve styles
 25 §3 | lines 125-138 | 134 tokens | 3. Which one?
 25 §4 | lines 139-151 | 211 tokens | 4. Mistakes seen while making these pictures
 25 - | lines 152-162 | 156 tokens | Ready prompt (step 7, 3D)
@@ -480,13 +480,13 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 28 §9 | lines 80-83 | 71 tokens | 9. Tests (tests/test_art.gd, tests/test_show.gd)
 28 - | lines 84-93 | 120 tokens | Ready prompt (step 8)
 
-29 = 29-3D-GENRES-AND-LEVELS.md | whole file 1381 tokens | 29. 3D genres and levels: twelve kinds of 3D game, and how big things are
+29 = 29-3D-GENRES-AND-LEVELS.md | whole file 1668 tokens | 29. 3D genres and levels: twelve kinds of 3D game, and how big things are
 29 §1 | lines 5-25 | 469 tokens | 1. Twelve 3D genres
 29 §2 | lines 26-43 | 209 tokens | 2. How big is everything?
 29 §3 | lines 44-55 | 243 tokens | 3. Leading people through depth
-29 §4 | lines 56-63 | 120 tokens | 4. Build a level in five passes
-29 §5 | lines 64-70 | 127 tokens | 5. Tools in Godot
-29 - | lines 71-80 | 145 tokens | Ready prompt (step 5, 3D)
+29 §4 | lines 56-67 | 407 tokens | 4. Build a level in five passes
+29 §5 | lines 68-74 | 127 tokens | 5. Tools in Godot
+29 - | lines 75-84 | 145 tokens | Ready prompt (step 5, 3D)
 
 30 = 30-3D-INTERFACE-SOUND-AND-SPEED.md | whole file 1132 tokens | 30. 3D interface, sound and speed: what to add to 12, 05 and 08 when the game has depth
 30 §1 | lines 5-15 | 264 tokens | 1. Interface
@@ -496,7 +496,7 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 30 - | lines 69-76 | 102 tokens | Ready prompt (step 14, 3D)
 
 31 = 31-3D-GAME-RECIPES.md | whole file 1738 tokens | 31. 3D game recipes: four complete plans
-31 - | lines 9-33 | 459 tokens | Recipe 3D-1. Lamps along the coast (small 3D adventure)
+31 - | lines 9-33 | 460 tokens | Recipe 3D-1. Lamps along the coast (small 3D adventure)
 31 - | lines 34-54 | 313 tokens | Recipe 3D-2. Clockwork roofs (3D platformer)
 31 - | lines 55-75 | 368 tokens | Recipe 3D-3. The quiet floor (3D horror in rooms)
 31 - | lines 76-96 | 310 tokens | Recipe 3D-4. Harbour on a tray (toy builder)
@@ -628,15 +628,16 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 42 - | lines 102-105 | 56 tokens | Not proven
 42 - | lines 106-115 | 139 tokens | Ready prompt (step 0, any arcade recipe)
 
-43 = 43-HERO-FROM-PICTURES.md | whole file 3424 tokens | 43. A hero from pictures: one picture, cut by Python, moved by the kit
+43 = 43-HERO-FROM-PICTURES.md | whole file 4125 tokens | 43. A hero from pictures: one picture, cut by Python, moved by the kit
 43 §1 | lines 9-21 | 196 tokens | 1. Which way
 43 §2 | lines 22-37 | 561 tokens | 2. Way A, step by step
 43 §3 | lines 38-49 | 334 tokens | 3. Way B: a picture that is already there
 43 §4 | lines 50-63 | 334 tokens | 4. Way C: a picture for each pose
 43 §5 | lines 64-77 | 255 tokens | 5. Faults and answers
-43 §6 | lines 78-134 | 719 tokens | 6. Moving the hero in Godot
-43 §7 | lines 135-161 | 638 tokens | 7. When he moves and something looks wrong
-43 §8 | lines 162-166 | 169 tokens | 8. What was measured
+43 §6 | lines 78-144 | 1036 tokens | 6. Moving the hero in Godot
+43 §7 | lines 145-171 | 638 tokens | 7. When he moves and something looks wrong
+43 §8 | lines 172-177 | 170 tokens | 8. What was measured
+43 §9 | lines 178-190 | 383 tokens | 9. A painted 3D hero from numbers, with bones
 
 44 = 44-GODOT-TOOLS-FOR-AI.md | whole file 1385 tokens | 44. The Godot tools: how an AI sees, plays and checks a game
 44 §1 | lines 5-11 | 137 tokens | 1. The way in
@@ -658,4 +659,13 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 45 §8 | lines 78-89 | 170 tokens | 8. In this order
 45 - | lines 90-95 | 96 tokens | Not proven
 45 - | lines 96-103 | 130 tokens | Ready prompt (steps 1 to 4)
+
+47 = 47-PAINT-TO-3D-AND-PIXEL.md | whole file 1559 tokens | 47. Paint, 3D and pixels: one figure, three looks
+47 §1 | lines 7-19 | 211 tokens | 1. The secret of the painted look
+47 §2 | lines 20-36 | 329 tokens | 2. Paint to 3D: a file with bones and moves
+47 §3 | lines 37-57 | 284 tokens | 3. Paint to pixels
+47 §4 | lines 58-66 | 96 tokens | 4. Which look for which game
+47 §5 | lines 67-88 | 362 tokens | 5. The formula of the bones, in plain words
+47 - | lines 89-95 | 79 tokens | Not proven
+47 - | lines 96-102 | 93 tokens | Ready prompt
 ```

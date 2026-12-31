@@ -13,6 +13,9 @@ func run() -> void:
 	for who: String in foes.keys() + heroes.keys():
 		var like := "foe" if foes.has(who) else "hero"
 		var art := SprSheet.open("res://art/" + who)
+		if heroes.get(who, {}).get("holds", false):
+			_drawn_elsewhere(who, art)
+			continue
 		check(art.problems.is_empty() and FileAccess.get_file_as_string("res://art/%s.json" % who) == FileAccess.get_file_as_string("res://art/%s.json" % like),
 			"%s has every picture of the %s, on the same feet (the same art/%s.json) %s" % [who, like, like, art.problems])
 		var palette: Array = (foes if like == "foe" else heroes)[who].get("palette", [])
@@ -61,3 +64,24 @@ func run() -> void:
 			struck = struck or hero.st == "attack"
 		check(hero.position.x > from and struck and hero.arm.id == heroes[who].weapon, "%s runs, strikes and holds the %s" % [who, heroes[who].weapon])
 	GameCast.playing = ""
+
+
+## He was not made from the pictures of the first hero (tools/comet.gd): so each clip and phase of that one is looked for, on the ground, of his height.
+func _drawn_elsewhere(who: String, art: SprSheet) -> void:
+	var like := SprSheet.open("res://art/hero")
+	var gone: Array[String] = []
+	var floats: Array[String] = []
+	for clip: String in like.clips:
+		for phase: String in like.clips[clip]:
+			if not art.has(clip, phase):
+				gone.append(clip + " " + phase)
+				continue
+			for n: Array in art.clips[clip][phase]:
+				if absf(n[5] - n[3]) > (10.0 if clip == "run" else 3.0) * art.grain:      # in a run both feet leave the ground
+					floats.append(clip + " " + phase)
+	check(art.problems.is_empty() and gone.is_empty(), "%s has a picture for every clip %s %s" % [who, gone, art.problems])
+	check(floats.is_empty(), "%s stands on the ground in all of them %s" % [who, floats])
+	var tall := float(art.clips.idle.loop[0][3]) / art.grain
+	check(absf(art.height_px - GameData.feel().size.y) < GameData.feel().size.y * 0.35 and tall < art.height_px * 1.45, "%s is about as tall as the rules want: %d px for %d" % [who, art.height_px, GameData.feel().size.y])
+	var reach := func(phase: String) -> float: return art.points("sword_1", phase, 0.99 if phase == "startup" else 0.0).tip.x
+	check(reach.call("active") > reach.call("startup") + art.height_px * 0.25, "%s: at the contact the blade is far ahead of the wind-up: %.0f and %.0f px" % [who, reach.call("active"), reach.call("startup")])

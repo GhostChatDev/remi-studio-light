@@ -25,7 +25,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 ## 2. The twelve styles
 
 ### 1. Low-poly flat
-![Low-poly flat](design/styles-3d/01-low-poly-flat.png)
+![Low-poly flat](design/styles-3d/01-low-poly-flat.webp)
 
 - **Look:** Every face one flat colour. Calm, clean, timeless.
 - **Good for:** Exploring, puzzle, relaxing games, and every first 3D game.
@@ -33,7 +33,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** Cheapest of all: no textures, no effects. Needs good colours, because there is nothing to hide behind.
 
 ### 2. Cel cartoon
-![Cel cartoon](design/styles-3d/02-cel-cartoon.png)
+![Cel cartoon](design/styles-3d/02-cel-cartoon.webp)
 
 - **Look:** Three steps of light, dark ink lines, bright sky.
 - **Good for:** Adventure, action, party.
@@ -41,7 +41,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** Lines are in screen pixels: test them on a phone. Too many small parts turn into scribbles.
 
 ### 3. Clay stop-motion
-![Clay stop-motion](design/styles-3d/03-clay-stop-motion.png)
+![Clay stop-motion](design/styles-3d/03-clay-stop-motion.webp)
 
 - **Look:** Soft dents, a gentle shine, a slight blur at the edges.
 - **Good for:** Funny stories, puzzle, children.
@@ -49,7 +49,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** Play the animations at 12 steps a second and it feels hand-made.
 
 ### 4. Early 3D console
-![Early 3D console](design/styles-3d/04-early-3d-console.png)
+![Early 3D console](design/styles-3d/04-early-3d-console.webp)
 
 - **Look:** Fat pixels, shaking corners, thick fog, few colours.
 - **Good for:** Horror, mystery, nostalgia.
@@ -57,7 +57,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** The fog hides the short view: use it. Offer a setting to switch the shaking and the dots off.
 
 ### 5. Toy diorama
-![Toy diorama](design/styles-3d/05-toy-diorama.png)
+![Toy diorama](design/styles-3d/05-toy-diorama.webp)
 
 - **Look:** Shiny plastic, strong colours, only the middle is sharp.
 - **Good for:** Builders, strategy, racing, a grid board.
@@ -65,7 +65,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** The blur works from a high, still camera. With a camera behind the hero it hides the way.
 
 ### 6. Painted
-![Painted](design/styles-3d/06-painted.png)
+![Painted](design/styles-3d/06-painted.webp)
 
 - **Look:** Brush strokes over everything, warm light, paper.
 - **Good for:** Story games, quiet adventures.
@@ -73,7 +73,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** The brush melts small detail: enemies and pickups need big shapes and strong contrast.
 
 ### 7. Ink wash
-![Ink wash](design/styles-3d/07-ink-wash.png)
+![Ink wash](design/styles-3d/07-ink-wash.webp)
 
 - **Look:** Grey washes, torn lines, one red sun, warm light only where people are.
 - **Good for:** Short, poetic, action with few enemies.
@@ -81,7 +81,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** Use the one colour for one meaning. Danger must differ by shape, because it can't differ by colour.
 
 ### 8. Neon night
-![Neon night](design/styles-3d/08-neon-night.png)
+![Neon night](design/styles-3d/08-neon-night.webp)
 
 - **Look:** Dark blocks, burning edges, a huge pink sun.
 - **Good for:** Racing, rhythm, arcade shooting.
@@ -89,7 +89,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** The floor is dark: mark edges and holes with light. Offer less glow in the settings (15).
 
 ### 9. Pixel 3D
-![Pixel 3D](design/styles-3d/09-pixel-3d.png)
+![Pixel 3D](design/styles-3d/09-pixel-3d.webp)
 
 - **Look:** Real 3D drawn as 320 x 180 pixels, with few colours and an outline.
 - **Good for:** Adventure, tactics, RPG.
@@ -97,7 +97,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** Move the camera in whole pixels or it shimmers. Text and HUD stay sharp, above the effect.
 
 ### 10. Papercraft
-![Papercraft](design/styles-3d/10-papercraft.png)
+![Papercraft](design/styles-3d/10-papercraft.webp)
 
 - **Look:** Folded paper with light cut edges and soft daylight.
 - **Good for:** Puzzle, story, children.
@@ -105,7 +105,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** Everything should look foldable: no thin round things.
 
 ### 11. Storybook adventure
-![Storybook adventure](design/styles-3d/11-storybook-adventure.png)
+![Storybook adventure](design/styles-3d/11-storybook-adventure.webp)
 
 - **Look:** Golden evening, soft rims of light, painted stone.
 - **Good for:** Big adventures, RPG.
@@ -113,7 +113,7 @@ Copy one entry into your game, change its numbers once, and lock it (24 section 
 - **Watch out:** The nearest to a large studio look. It lives from the light: lock the time of day for each area.
 
 ### 12. Silhouette and fog
-![Silhouette and fog](design/styles-3d/12-silhouette-fog.png)
+![Silhouette and fog](design/styles-3d/12-silhouette-fog.webp)
 
 - **Look:** Dark shapes in layers of fog. Only lamps have colour.
 - **Good for:** Scary or lonely games with a side or fixed camera.

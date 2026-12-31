@@ -11,7 +11,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 ---
 
 ## 1. Precision platformer
-![Precision platformer](design/genres/01-precision-platformer.png)
+![Precision platformer](design/genres/01-precision-platformer.webp)
 
 - **Feeling:** "I died 40 times and every time it was my fault. Then I did it, and I felt great."
 - **Core loop:** try a room (5-30 s), die, respawn at once, learn, try again, clear, next room.
@@ -24,7 +24,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 36-2D-ACTION-KIT.md (jump height that is exact, wall kick, dash).
 
 ## 2. Metroidvania
-![Metroidvania](design/genres/02-metroidvania.png)
+![Metroidvania](design/genres/02-metroidvania.webp)
 
 - **Feeling:** "This big world slowly opens up. I remember that locked door from an hour ago, and now I can open it."
 - **Core loop:** explore, find a blocked path, find a new ability, come back, open the path, find a secret.
@@ -38,7 +38,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 38-CASTLES-AND-RUNS.md (rooms, gates, the proof that nobody gets stuck) and 36-2D-ACTION-KIT.md (the hero).
 
 ## 3. Action roguelite
-![Action roguelite](design/genres/03-action-roguelite.png)
+![Action roguelite](design/genres/03-action-roguelite.webp)
 
 - **Feeling:** "One more run. I got further this time, and I unlocked something."
 - **Core loop:** start a run, fight through rooms, pick 1 of 3 upgrades, beat the boss or die, spend what you kept, start again stronger in choices (not only in numbers).
@@ -52,8 +52,8 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 38-CASTLES-AND-RUNS.md (1,000 seeds that can all be finished, synergies with a roof) and 36-2D-ACTION-KIT.md.
 
 ## 4. Run-and-gun
-![Run-and-gun](design/genres/04-run-and-gun.png)
-![Run-and-gun, arcade pixel](design/genres/04-run-and-gun-arcade-pixel.png)
+![Run-and-gun](design/genres/04-run-and-gun.webp)
+![Run-and-gun, arcade pixel](design/genres/04-run-and-gun-arcade-pixel.webp)
 
 - **Feeling:** "Bullets everywhere, I'm running, jumping and shooting at once, and I just barely made it."
 - **Core loop:** move right, shoot, dodge, pick up a weapon, beat the mini-boss, the big boss.
@@ -67,7 +67,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 37-RUN-AND-GUN-AND-BLADE-ACTION.md part A and 36-2D-ACTION-KIT.md.
 
 ## 5. Beat-'em-up
-![Beat-'em-up](design/genres/05-beat-em-up.png)
+![Beat-'em-up](design/genres/05-beat-em-up.webp)
 
 - **Feeling:** "I'm a one-person wrecking crew. Every punch lands with a crunch."
 - **Core loop:** walk right, a wave of enemies comes, fight it, the screen unlocks, walk on, boss.
@@ -81,7 +81,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 36-2D-ACTION-KIT.md (blows, cancels, freeze, foes that warn) and 34-COMPUTER-OPPONENTS.md (only two attack at once). A lane you can walk up and down isn't built.
 
 ## 6. Shoot-'em-up (shmup)
-![Shoot-'em-up (shmup)](design/genres/06-shmup.png)
+![Shoot-'em-up (shmup)](design/genres/06-shmup.webp)
 
 - **Feeling:** "I'm weaving through a storm of beautiful bullets, calm and focused."
 - **Core loop:** fly, shoot, dodge patterns, collect power, beat the stage boss.
@@ -93,7 +93,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Touhou series, DoDonPachi, Ikaruga, Sky Force.
 
 ## 7. Endless runner / auto-runner
-![Endless runner / auto-runner](design/genres/07-endless-runner.png)
+![Endless runner / auto-runner](design/genres/07-endless-runner.webp)
 
 - **Feeling:** "One thumb, quick reflexes, one more try for a better score."
 - **Core loop:** the hero runs on their own, you jump, slide or switch lanes, collect, die, see your score, try again.
@@ -105,7 +105,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Jetpack Joyride, Canabalt, Alto's Adventure.
 
 ## 8. Kart or combat racing (2D: top-down or side view)
-![Kart or combat racing](design/genres/08-kart-racing.png)
+![Kart or combat racing](design/genres/08-kart-racing.webp)
 
 - **Feeling:** "A chaotic race with friends. I'm behind, then I grab a lucky item and pass everyone at the line."
 - **Core loop:** pick a racer, race 3 laps, use items, drift, finish, unlock a cup or a racer.
@@ -118,7 +118,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Never:** a slot-machine look for items. Use a spinning box or wheel. Money never buys item rolls.
 
 ## 9. Puzzle-platformer
-![Puzzle-platformer](design/genres/09-puzzle-platformer.png)
+![Puzzle-platformer](design/genres/09-puzzle-platformer.webp)
 
 - **Feeling:** "Aha! The answer was in front of me all the time."
 - **Core loop:** enter a room, look, think, try, fail softly, find the trick, solve, a new twist on the same idea.
@@ -130,7 +130,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Braid, Limbo (puzzles), Fez, Baba Is You.
 
 ## 10. Atmospheric horror platformer
-![Atmospheric horror platformer](design/genres/10-horror-platformer.png)
+![Atmospheric horror platformer](design/genres/10-horror-platformer.webp)
 
 - **Feeling:** "I'm small and the world is big and wrong. I'm scared to walk forward, but I have to see what's next."
 - **Core loop:** walk, notice a danger, hide or solve a small puzzle, escape, a moment of calm, deeper.
@@ -142,8 +142,8 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Limbo, Inside, Little Nightmares (mood), Darkwood (top-down dread).
 
 ## 11. Top-down action-adventure
-![Top-down action-adventure](design/genres/11-top-down-adventure.png)
-![Top-down adventure, temple puzzle](design/genres/11-top-down-adventure-temple.png)
+![Top-down action-adventure](design/genres/11-top-down-adventure.webp)
+![Top-down adventure, temple puzzle](design/genres/11-top-down-adventure-temple.webp)
 
 - **Feeling:** "A world of secrets. Each new tool opens new places and new ways to fight."
 - **Core loop:** explore the overworld, find a dungeon, solve rooms, get a tool, beat the boss, use the tool to reach new places.
@@ -155,7 +155,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** The Legend of Zelda: A Link to the Past, Tunic, Hyper Light Drifter.
 
 ## 12. Tower defense
-![Tower defense](design/genres/12-tower-defense.png)
+![Tower defense](design/genres/12-tower-defense.webp)
 
 - **Feeling:** "My plan is working. Wave 30 crashes against my perfect maze."
 - **Core loop:** see the path, place towers, start the wave, watch, earn money, upgrade, survive harder waves.
@@ -167,7 +167,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Kingdom Rush, Bloons TD 6, Plants vs. Zombies.
 
 ## 13. Farming / life sim
-![Farming / life sim](design/genres/13-farming-life-sim.png)
+![Farming / life sim](design/genres/13-farming-life-sim.webp)
 
 - **Feeling:** "A slow, warm life. Small daily goals. My farm grows and the town knows my name."
 - **Core loop:** wake, water and harvest, sell, buy seeds, talk to people, a small adventure, sleep. Seasons change the plan.
@@ -179,7 +179,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Stardew Valley, Harvest Moon (classic), Spiritfarer (warmth).
 
 ## 14. Deckbuilder roguelike
-![Deckbuilder roguelike](design/genres/14-deckbuilder.png)
+![Deckbuilder roguelike](design/genres/14-deckbuilder.webp)
 
 - **Feeling:** "My deck is a machine I built. This combo just did 300 damage."
 - **Core loop:** fight with a hand of cards, win, pick 1 of 3 new cards, walk a branching map, shop, rest, boss.
@@ -191,10 +191,10 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Slay the Spire, Monster Train, Balatro (card-game juice, without the casino look).
 
 ## 15. Fighting game (2D, 1 vs 1)
-![Fighting game](design/genres/15-fighting-game.png)
-![Fighting game in the retro-modern arcade HD style](design/genres/15-fighting-game-hd.png)
-![Fighting game, classic arcade pixel](design/genres/15-fighting-game-pixel-classic.png)
-![Fighting game, mobile cartoon](design/genres/15-fighting-game-mobile-cartoon.png)
+![Fighting game](design/genres/15-fighting-game.webp)
+![Fighting game in the retro-modern arcade HD style](design/genres/15-fighting-game-hd.webp)
+![Fighting game, classic arcade pixel](design/genres/15-fighting-game-pixel-classic.webp)
+![Fighting game, mobile cartoon](design/genres/15-fighting-game-mobile-cartoon.webp)
 
 - **Feeling:** "We read each other's minds. I blocked, punished and won by a pixel."
 - **Core loop:** pick a fighter, best of 3 rounds, learn moves and matchups, rematch.
@@ -208,7 +208,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 32-FIGHTING-GAME-RULES.md, 34-COMPUTER-OPPONENTS.md, 35-ONLINE-PLAY.md, 40-BAKED-SPRITES-AND-RETRO-SOUND.md; in 3D also 33-3D-FIGHTING-GAMES.md. Plans A1 and A2 in 42-ARCADE-RECIPES.md.
 
 ## 16. Physics puzzle
-![Physics puzzle](design/genres/16-physics-puzzle.png)
+![Physics puzzle](design/genres/16-physics-puzzle.webp)
 
 - **Feeling:** "I set it up, let it go, and watched it fall exactly right. Or hilariously wrong."
 - **Core loop:** see the goal, place or aim things, release, watch the physics, retry with a better plan.
@@ -220,7 +220,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Angry Birds, Cut the Rope, World of Goo.
 
 ## 17. Survivors-like (bullet heaven)
-![Survivors-like (bullet heaven)](design/genres/17-survivors-like.png)
+![Survivors-like (bullet heaven)](design/genres/17-survivors-like.webp)
 
 - **Feeling:** "I'm weak, then 20 minutes later I'm a walking storm that melts the screen."
 - **Core loop:** move only (attacks fire by themselves), collect XP gems, level up, pick 1 of 3 upgrades, survive the timer, unlock new heroes and weapons.
@@ -232,7 +232,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Vampire Survivors, Brotato, 20 Minutes Till Dawn.
 
 ## 18. Twin-stick shooter
-![Twin-stick shooter](design/genres/18-twin-stick-shooter.png)
+![Twin-stick shooter](design/genres/18-twin-stick-shooter.webp)
 
 - **Feeling:** "I'm dancing through a crowded arena, running one way and shooting the other, and nothing touches me."
 - **Core loop:** enter an arena, a wave pours in, move with one stick, aim and fire with the other, grab pickups, clear the wave, next wave or next room.
@@ -244,8 +244,8 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Geometry Wars, Nuclear Throne, Assault Android Cactus, Robotron: 2084.
 
 ## 19. Stealth
-![Stealth](design/genres/19-stealth.png)
-![Stealth, isometric museum heist](design/genres/19-stealth-isometric-diorama.png)
+![Stealth](design/genres/19-stealth.webp)
+![Stealth, isometric museum heist](design/genres/19-stealth-isometric-diorama.webp)
 
 - **Feeling:** "My heart races in the shadows. The guard walks past one step away and never sees me."
 - **Core loop:** watch the guards, learn their routes, plan a path, sneak, hide or distract, reach the goal, slip out. If seen: run, hide, wait for the search to end.
@@ -257,7 +257,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Mark of the Ninja, Monaco, Invisible, Inc. (planning), Untitled Goose Game (playful sneaking).
 
 ## 20. Tactics RPG (grid, turn-based)
-![Tactics RPG](design/genres/20-tactics-rpg.png)
+![Tactics RPG](design/genres/20-tactics-rpg.webp)
 
 - **Feeling:** "Every turn is a little chess problem. I lost one unit, but my plan held and the win was mine."
 - **Core loop:** look at the map, move each unit, attack or use a skill, end the turn, watch the enemy turn, win the battle, level up and pick skills, next battle.
@@ -269,7 +269,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Into the Breach, Advance Wars, Fire Emblem (Game Boy Advance era), Final Fantasy Tactics.
 
 ## 21. Party RPG (turn-based party battles)
-![Party RPG](design/genres/21-party-rpg.png)
+![Party RPG](design/genres/21-party-rpg.webp)
 
 - **Feeling:** "My little band grows up together. Each fight is a puzzle of who acts when, and the story pulls me on."
 - **Core loop:** explore a town or a dungeon, meet a fight, choose each member's action, win, get XP and items, level up, the story moves on.
@@ -281,7 +281,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Chrono Trigger, Sea of Stars, Final Fantasy VI, EarthBound (tone).
 
 ## 22. Rhythm action
-![Rhythm action](design/genres/22-rhythm-action.png)
+![Rhythm action](design/genres/22-rhythm-action.webp)
 
 - **Feeling:** "The music and my hands become one. I nailed the whole chorus and it felt like I was playing the song."
 - **Core loop:** pick a song, notes arrive in time with the music, hit them on the beat, keep the combo, see the grade, try a harder chart.
@@ -293,7 +293,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Rhythm Heaven, Crypt of the NecroDancer, Melatonin, Muse Dash.
 
 ## 23. Tile-matching puzzle (match-3 / falling blocks)
-![Tile-matching puzzle](design/genres/23-tile-matching-puzzle.png)
+![Tile-matching puzzle](design/genres/23-tile-matching-puzzle.webp)
 
 - **Feeling:** "Swap, click, cascade! The board keeps tumbling into combos I didn't even plan."
 - **Core loop:** look at the board, swap or drop a piece, match 3 or more, pieces clear and fall, chains go off, reach the level goal (or survive for a high score).
@@ -306,7 +306,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Bejeweled, Puyo Puyo, Tetris Effect (flow), Lumines.
 
 ## 24. City builder / management
-![City builder / management](design/genres/24-city-builder.png)
+![City builder / management](design/genres/24-city-builder.webp)
 
 - **Feeling:** "I started with three huts. Now a busy little town hums along, and I know why every street is where it is."
 - **Core loop:** place roads and buildings, people move in, they need things (food, water, work, fun), fix what is missing, earn money, unlock new buildings, grow.
@@ -318,7 +318,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** SimCity 2000, Pharaoh, Pocket City, Factorio (production chains).
 
 ## 25. Visual novel / narrative adventure
-![Visual novel / narrative adventure](design/genres/25-visual-novel.png)
+![Visual novel / narrative adventure](design/genres/25-visual-novel.webp)
 
 - **Feeling:** "I care about these people. My choice in chapter 2 came back in chapter 5, and it hurt in a good way."
 - **Core loop:** read, look, choose, see what happens, the story branches or remembers, reach one of several endings, play again for the others.
@@ -330,7 +330,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Phoenix Wright: Ace Attorney, VA-11 Hall-A, Night in the Woods, Oxenfree.
 
 ## 26. Arcade sports
-![Arcade sports](design/genres/26-arcade-sports.png)
+![Arcade sports](design/genres/26-arcade-sports.webp)
 
 - **Feeling:** "Fast, loud and a bit silly. One match, three minutes, and we're both yelling."
 - **Core loop:** pick a team, play a short match, score, win, rematch or move up a cup.
@@ -342,7 +342,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Windjammers, Speedball 2, Lethal League, Nintendo World Cup.
 
 ## 27. Co-op party game
-![Co-op party game](design/genres/27-co-op-party.png)
+![Co-op party game](design/genres/27-co-op-party.webp)
 
 - **Feeling:** "Four of us on one couch, laughing, shouting and saving each other at the last second."
 - **Core loop:** friends join with their controllers, pick characters, play a short round (together or against each other), see the results, next round.
@@ -355,7 +355,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 35-ONLINE-PLAY.md: two to four people carry one thing, tested with several programs on one machine, not over the internet. Plan A8 in 42-ARCADE-RECIPES.md.
 
 ## 28. Side-view tactics shooter
-![Side-view tactics shooter](design/recipes/04-side-view-tactics-shooter.png)
+![Side-view tactics shooter](design/recipes/04-side-view-tactics-shooter.webp)
 
 - **Feeling:** "I aimed it myself. The shot bounced off the wall behind the crate, hit him in the head, and saved my crew. No dice, my own hands."
 - **Core loop:** pick a crew for the mission, enter the rooms, each turn move each unit and then aim and fire by hand, grab loot, reach the exit or beat the target, level up the crew, buy gear, next mission.
@@ -368,7 +368,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Full recipe:** 18-GAME-RECIPES.md, recipe 04 (the full plan: numbers, art, sound, build order, ready prompt).
 
 ## 29. Creature-collecting RPG
-![Creature-collecting RPG](design/genres/29-creature-collector-rpg.png)
+![Creature-collecting RPG](design/genres/29-creature-collector-rpg.webp)
 
 - **Feeling:** "Every patch of tall grass might hide a new friend. My team is mine: I picked them, named them and raised them, and we win together."
 - **Core loop:** explore a route, meet a wild creature, battle it, weaken it and catch it, level up and evolve, build a team of the right types, beat the next town's boss, fill the creature log.
@@ -381,7 +381,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 39-MONSTER-RPG.md (rules, balance, story scripts and the legal part: read it first). Plan A6 in 42-ARCADE-RECIPES.md.
 
 ## 30. Studio / business management sim
-![Studio / business management sim](design/genres/30-studio-management-sim.png)
+![Studio / business management sim](design/genres/30-studio-management-sim.webp)
 
 - **Feeling:** "From a garage to a busy little studio. Every launch is a bet I planned for, and my team cheers when the reviews come in."
 - **Core loop:** pick a project (topic + genre), put staff on it, watch it grow, make a choice at each milestone (more polish, more features, ship now), fix bugs, release, read reviews and sales, earn money and fans, hire and train, upgrade the office, start a bigger project.
@@ -393,7 +393,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Game Dev Story, Game Dev Tycoon, Two Point Hospital, Mad Games Tycoon.
 
 ## 31. 2D soulslike
-![2D soulslike](design/genres/31-2d-soulslike.png)
+![2D soulslike](design/genres/31-2d-soulslike.webp)
 
 - **Feeling:** "That boss killed me ten times. Each time I learned one more of its moves. Now I wait, dodge, hit twice and back off, and I win with one sip of health left."
 - **Core loop:** leave the checkpoint, fight slow and careful through a dangerous path, open a shortcut back, die, lose your carried currency where you fell, walk back and pick it up, spend it at the checkpoint to level up, face the boss, learn, try again.
@@ -406,7 +406,7 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Tested code:** 36-2D-ACTION-KIT.md for the hero and the bosses; for 3D plan A7 in 42-ARCADE-RECIPES.md.
 
 ## 32. Survival scavenger
-![Survival scavenger](design/genres/32-survival-scavenger.png)
+![Survival scavenger](design/genres/32-survival-scavenger.webp)
 
 - **Feeling:** "Three tins, half a bottle of water, and it's getting dark. One more building, or go home now?"
 - **Core loop:** leave the shelter, pick a place to loot, search shelves and boxes (it takes time and makes noise), avoid or fight what lives there, carry home what fits, eat, drink, craft, fix the shelter, sleep, start a harder day.
@@ -418,8 +418,8 @@ How to pick: choose ONE main genre. You may add one flavor from a second genre (
 - **Vibe only:** Project Zomboid, This War of Mine, Don't Starve, Darkwood.
 
 ## 33. Arena bomber (grid maze bombs)
-![Arena bomber, 2.5D](design/genres/33-arena-bomber-2-5d.png)
-![Arena bomber, retro 16-bit pixel: stage mode with enemies and an exit hatch](design/genres/33-arena-bomber-retro-pixel.png)
+![Arena bomber, 2.5D](design/genres/33-arena-bomber-2-5d.webp)
+![Arena bomber, retro 16-bit pixel: stage mode with enemies and an exit hatch](design/genres/33-arena-bomber-retro-pixel.webp)
 
 - **Feeling:** "I boxed my friend in with two bombs, ran round the corner, and then my own blast chained into a third bomb and caught me too. Everybody screamed. One more round."
 - **Core loop:** walk the grid, drop a bomb, step out of its lines, the blast breaks crates, grab the power-ups that pop out, trap the others, be the last one standing; next round in a few seconds. Stage mode: clear the enemies, find the exit door under a crate, walk out.

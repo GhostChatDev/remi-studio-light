@@ -2,8 +2,8 @@
 
 Light is the cheapest way to make a small game look expensive. The two pictures below are the same yard, the same models and the same materials. Only the light changed (`set_night` in `proof/relay-yard/art/yard_art.gd`).
 
-![Relay Yard, evening](design/proof/relay-yard-01-title.png)
-![Relay Yard, night, the light was kept](design/proof/relay-yard-04-ending-kept.png)
+![Relay Yard, evening](design/proof/relay-yard-01-title.webp)
+![Relay Yard, night, the light was kept](design/proof/relay-yard-04-ending-kept.webp)
 
 ## 1. Build the light in this order
 

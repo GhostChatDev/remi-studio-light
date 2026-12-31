@@ -61,6 +61,10 @@ These follow from the measured hero in 21 (1.8 m tall, 5 m/s, jump 1.2 m high, 0
 4. **Dress it:** real models in the same places, **collisions unchanged**. `Yard.dressed = false` still shows our boxes, and all movement tests give the same numbers with and without art.
 5. **Light** (27), then sound (30).
 
+**A town from a sentence** (`starters/town`, `studio.gd -- place "a snowy village by a river"`) does passes 1, 2 and 4 by itself: it throws 24 plans, measures each (new ways, hero in the picture, landmark in the picture, ups and bridges), sends a walker that can not jump through the best in gray boxes, and shows three that differ as a map. Learned there: measure what is **on the screen**, not what a free line of sight allows. The first camera (38 degrees down) never showed the tower that the measure called "seen"; 27 degrees does.
+
+**A house from a floor plan** (kit `home`, in every new `town`): a few lines of signs, or a small picture of a sketch (dark walls, red doors, blue windows, a gap is a door), become walls, doors that open, windows, a roof, furniture and collision, without Blender: `godot --headless -s kit/home/tools/house.gd -- sketch=plan.png wide=9 out=homes/mill`. It writes the signs it understood, so that a person mends one letter instead of the drawing. Learned there: take a drawn wall as one line and round it once, not square by square; measure gaps in px, not in squares; and an ink outline must not throw a shadow.
+
 ## 5. Tools in Godot
 
 - `CSGBox3D` and friends for gray boxes; turn them into meshes before you ship.

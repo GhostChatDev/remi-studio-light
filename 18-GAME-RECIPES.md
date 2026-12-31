@@ -27,7 +27,7 @@ Six complete plans for making **our own** game with a much-loved kind of look, f
 ---
 
 ## Recipe 01. Gothic castle metroidvania
-![Gothic castle metroidvania](design/recipes/01-gothic-castle-metroidvania.png)
+![Gothic castle metroidvania](design/recipes/01-gothic-castle-metroidvania.webp)
 
 - **Vibe only:** Castlevania: Symphony of the Night, Bloodstained: Ritual of the Night. Play them for the pace of exploring and the joy of a good drop. Copy nothing.
 - **Genre:** 2 Metroidvania in 02, with an RPG flavor (levels, stats, loot). **Art style:** 2 32-bit pixel, or 21 Retro-modern arcade HD.
@@ -103,7 +103,7 @@ Start from recipe 01 (Gothic castle metroidvania) in 18-GAME-RECIPES. My changes
 ---
 
 ## Recipe 02. Roguevania action
-![Roguevania action](design/recipes/02-roguevania-action.png)
+![Roguevania action](design/recipes/02-roguevania-action.webp)
 
 - **Vibe only:** Dead Cells. Play it for the speed of the fights and the "one more run" pull. Copy nothing.
 - **Genre:** 3 Action roguelite in 02, with metroidvania pieces from 2. **Art style:** 22 3D-to-pixel, or 11 Pre-rendered 3D sprites.
@@ -179,7 +179,7 @@ Start from recipe 02 (Roguevania action) in 18-GAME-RECIPES. My changes: {e.g. "
 ---
 
 ## Recipe 03. Painted combo action RPG
-![Painted combo action RPG](design/recipes/03-painted-combo-action-rpg.png)
+![Painted combo action RPG](design/recipes/03-painted-combo-action-rpg.webp)
 
 - **Vibe only:** Dust: An Elysian Tail. Play it for the flow of long combos and the warm, painted world. Copy nothing.
 - **Genre:** 5 Beat-'em-up combat (combos, launchers, crowds) in a side-scrolling world with light metroidvania gates from 2 and RPG levels. **Art style:** 23 Painted HD action, or 9 Painterly.
@@ -261,7 +261,7 @@ Start from recipe 03 (Painted combo action RPG) in 18-GAME-RECIPES. My changes: 
 ---
 
 ## Recipe 04. Side-view tactics shooter
-![Side-view tactics shooter](design/recipes/04-side-view-tactics-shooter.png)
+![Side-view tactics shooter](design/recipes/04-side-view-tactics-shooter.webp)
 
 - **Vibe only:** SteamWorld Heist. Play it for the pleasure of aiming by hand and the trick shots. Copy nothing.
 - **Genre:** 28 Side-view tactics shooter in 02. **Art style:** 24 Steampunk cartoon HD, or 4 Hand-drawn cartoon HD.
@@ -346,7 +346,7 @@ Start from recipe 04 (Side-view tactics shooter) in 18-GAME-RECIPES. My changes:
 ---
 
 ## Recipe 05. Arcade commando run-and-gun
-![Arcade commando run-and-gun](design/genres/04-run-and-gun-arcade-pixel.png)
+![Arcade commando run-and-gun](design/genres/04-run-and-gun-arcade-pixel.webp)
 
 - **Vibe only:** Metal Slug, Contra. Play them for the busy, funny chaos and the "just made it" feeling. Copy nothing: no heroes, enemy designs, vehicles, weapon letters, HUD words or stage layouts.
 - **Genre:** 4 Run-and-gun in 02, with 2-player co-op. **Art style:** 2 32-bit pixel (here at the chunky 384x216 size), or 5 90s cartoon, thick outlines.
@@ -430,7 +430,7 @@ Start from recipe 05 (Arcade commando run-and-gun) in 18-GAME-RECIPES. My change
 ---
 
 ## Recipe 06. 2.5D arena bomber party game
-![2.5D arena bomber party game](design/genres/33-arena-bomber-2-5d.png)
+![2.5D arena bomber party game](design/genres/33-arena-bomber-2-5d.webp)
 
 - **Vibe only:** Bomberman (the classic 4-player battle mode). Play it for the shouting, the near misses and the chain reactions. Copy nothing: no characters, helmets, bomb look, logos, title words, HUD layout or arena layouts.
 - **Genre:** 33 Arena bomber in 02, with the co-op party game rules from 27 (joining, colours, markers). **Art style:** 27 Stylized 3D top-down, or 11 Pre-rendered 3D sprites.

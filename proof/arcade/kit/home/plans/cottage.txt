@@ -1,0 +1,8 @@
+name Cottage
+roof gable
+#####W#####
+#     #   #
+W     #   W
+#   t D   #
+#     # bb#
+###D#######

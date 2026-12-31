@@ -1,0 +1,13 @@
+name Farm with a wing
+roof gable
+####W###W####
+#s    #    s#
+#     D     W
+W  t  #  t  #
+#     #     #
+##D####D#####
+      #   #
+      W   W
+      # b #
+      # b #
+      #####

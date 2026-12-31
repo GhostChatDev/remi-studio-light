@@ -1,0 +1,6 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["test"],
+	"says": "A floor plan, a few lines of signs or a small picture of a sketch, becomes a house one walks into: walls, doors that open, windows, roof, collision."
+}
