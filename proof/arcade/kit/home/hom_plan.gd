@@ -60,11 +60,11 @@ func _set_word(word: String, value: String) -> void:
 			else:
 				told.append("%s %s: a colour looks like #c8503c" % [word, value])
 		_:
-			var least: float = {"cell": 0.25, "high": 2.0, "thick": 0.05}[word]
-			if value.is_valid_float() and value.to_float() >= least:
+			var allowed: Array = {"cell": [0.25, 4.0], "high": [2.0, 12.0], "thick": [0.05, 1.0]}[word]
+			if value.is_valid_float() and value.to_float() >= allowed[0] and value.to_float() <= allowed[1]:
 				set(word, value.to_float())
 			else:
-				told.append("%s %s: a number of metres, %s or more" % [word, value, least])
+				told.append("%s %s: a number of metres, %s to %s" % [word, value, allowed[0], allowed[1]])
 
 
 func text() -> String:

@@ -5,6 +5,7 @@ extends RefCounted
 const SIZES: Array[Vector2i] = [Vector2i(24, 20), Vector2i(31, 25), Vector2i(40, 31)]
 const HOUSES: Array[int] = [6, 10, 16]
 const LETTERS: Array[int] = [3, 4, 6]
+const MOST_LETTERS: int = 8                # more names do not fit on the picture beside the thumb ring
 const KNOTS: Array[int] = [3, 5, 9]                   # places the streets have to reach
 const PEOPLE: Array[String] = ["Ada", "Bruno", "Cleo", "Dov", "Edda", "Finn", "Greta", "Hugo", "Ines", "Jory", "Kaja", "Lorenz", "Mina", "Nils", "Olga", "Pavel", "Runa", "Sven", "Tilda", "Udo"]
 const ROOFS: Array[String] = ["red", "blue", "green", "yellow", "brown"]
@@ -290,7 +291,7 @@ func _homes() -> bool:
 						hides += int(_at(floor_, Vector2i(off.x + i, off.y - k)) != ".")
 				spots.append([rnd.randf() * 5.0 + hides * 1.4 + (0.0 if face == "s" else 1.5) + Vector2(p).distance_to(square.get_center()) * 0.12, h])
 	spots.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
-	var most: int = w.houses if w.houses > 0 else HOUSES[w.size]
+	var most: int = maxi(w.houses, 2) if w.houses > 0 else HOUSES[w.size]      # the post, and at least one door for a letter
 	var doors := {}
 	for s: Array in spots:
 		var h: Dictionary = s[1]
@@ -317,12 +318,12 @@ func _homes() -> bool:
 		h.high = 2 if rnd.randf() < 0.35 else 1
 	houses[0].erase("letter")
 	var goal: Array[Vector2i] = [GameTown.door(houses[0])]
-	for i in mini(w.letters if w.letters > 0 else LETTERS[w.size], houses.size() - 1):
+	for i in mini(mini(w.letters, MOST_LETTERS) if w.letters > 0 else LETTERS[w.size], houses.size() - 1):
 		var best: Dictionary = {}
 		var far := -1.0
 		for h in houses.slice(1):
 			var near: float = goal.map(func(q: Vector2i) -> float: return Vector2(q).distance_to(GameTown.door(h))).min()
-			if not h.has("letter") and near > far:
+			if not h.has("letter") and h.who != "Somebody" and near > far:
 				far = near
 				best = h
 		best.letter = true

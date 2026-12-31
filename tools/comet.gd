@@ -100,6 +100,9 @@ func _read(from: String) -> String:
 	var about: Variant = JSON.parse_string(FileAccess.get_file_as_string(from)) if FileAccess.file_exists(from) else null
 	if not about is Dictionary or not about.has_all(["rows", "cell", "pivot"]):
 		return "%s is no sheet of Comet Kit: give the .json that lies beside its picture (make_hero with \"for\": \"2d\")" % from.get_file()
+	var damaged := _damage(about)
+	if damaged != "":
+		return "%s is damaged: %s" % [from.get_file(), damaged]
 	var sheet := Image.load_from_file(from.get_basename() + ".png") if FileAccess.file_exists(from.get_basename() + ".png") else null
 	if sheet == null or sheet.is_empty():
 		return "%s.png is not beside it" % from.get_file().get_basename()
@@ -120,6 +123,8 @@ func _read(from: String) -> String:
 	for must: String in ["idle", "strike"]:
 		if not _moves.has(must) or _moves[must].is_empty():
 			return "this sheet has no %s seen from the side. It has: %s" % [must, ", ".join(_moves.keys())]
+	if _moves.strike.size() < 3:
+		return "his strike has only %d picture%s. It needs three or more: back, hit, return" % [_moves.strike.size(), "" if _moves.strike.size() == 1 else "s"]
 	# how tall is he? From the feet to the crown, near his middle, so that a raised blade does not count
 	var first: Image = _moves.idle[0]
 	var crown := pivot.y
@@ -163,6 +168,25 @@ func _read(from: String) -> String:
 	for move: String in LACKS:                             # in this order, so that one can stand in for the next
 		if not _moves.has(move):
 			_moves[move] = _moves[LACKS[move]]
+	return ""
+
+
+## What in the numbers of a sheet cannot be, "" when all is well: a broken file is told here and not in the middle of the work.
+func _damage(about: Dictionary) -> String:
+	var number := func(n: Variant) -> bool: return (n is float or n is int) and is_finite(n)
+	for pair: String in ["cell", "pivot"]:
+		if not about[pair] is Array or about[pair].size() != 2 or not about[pair].all(number):
+			return "%s has to be two numbers" % pair
+	var cell := Vector2(about.cell[0], about.cell[1])
+	if cell.x < 16 or cell.y < 16 or cell.x > 4096 or cell.y > 4096:
+		return "a picture of %d x %d px" % [cell.x, cell.y]
+	if about.pivot[0] < cell.x * 0.1 or about.pivot[0] > cell.x * 0.9 or about.pivot[1] < 1 or about.pivot[1] > cell.y:
+		return "his feet (pivot) are not in his picture"
+	if not about.rows is Array:
+		return "rows has to be a list"
+	for row: Variant in about.rows:
+		if not row is Dictionary or not row.get("clip") is String or not number.call(row.get("frames")) or not number.call(row.get("y")) or row.frames < 1 or row.y < 0:
+			return "a row without clip, frames or y"
 	return ""
 
 

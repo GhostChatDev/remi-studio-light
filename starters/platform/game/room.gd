@@ -6,7 +6,7 @@ extends Node2D
 signal left                                # he went out
 signal fell
 
-const PICTURES: String = "res://art/hero.tres"      # made by the studio's tool sprites, name=hero, view=side: as soon as it is there he wears it
+const PICTURES: String = "art/hero.tres"       # as soon as it is there he wears it: tools/pictures/sprites.mjs makes it (AGENTS.md)
 
 var hero := ActHero.new()
 var skin: AnimatedSprite2D = null
@@ -35,9 +35,9 @@ func _init(lines: Array) -> void:
 	for key: String in GameData.HERO:
 		feel.set(key, GameData.HERO[key])
 	hero.set_feel(feel)
-	if ResourceLoader.exists(PICTURES):
+	if ResourceLoader.exists("res://".path_join(PICTURES)):
 		skin = AnimatedSprite2D.new()
-		skin.sprite_frames = load(PICTURES)
+		skin.sprite_frames = load("res://".path_join(PICTURES))
 		skin.offset.y = skin.sprite_frames.get_meta("feet", 0.0)
 		if skin.sprite_frames.get_meta("painted", false):
 			skin.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR

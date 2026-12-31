@@ -14,14 +14,6 @@ const STAMP = 'made-from.json';
 export const OWN = [
   'tools/make_light.mjs', 'studio.mjs', 'mcp.mjs', 'light/tools.mjs', 'light/sheet.gd', 'light/dye.gd', 'light/sprites.gd', 'light/2D-GAMES.md', 'light/AGENTS.head.md',
   'SKILL.md', 'README.md', 'tests/light.test.mjs',
-  'starters/platform/.gitignore', 'starters/platform/AGENTS.md', 'starters/platform/CLAUDE.md', 'starters/platform/build/.gdignore',
-  'starters/platform/export_presets.cfg', 'starters/platform/game/data.gd', 'starters/platform/game/main.gd', 'starters/platform/game/main.tscn',
-  'starters/platform/game/room.gd', 'starters/platform/icon.svg', 'starters/platform/project.godot', 'starters/platform/shots/.gdignore',
-  'starters/platform/starter.json', 'starters/platform/tests/bot.gd', 'starters/platform/tests/test_play.gd', 'starters/platform/tests/test_rooms.gd',
-  'starters/blank/.gitignore', 'starters/blank/AGENTS.md', 'starters/blank/CLAUDE.md', 'starters/blank/build/.gdignore',
-  'starters/blank/export_presets.cfg', 'starters/blank/game/data.gd', 'starters/blank/game/main.gd', 'starters/blank/game/main.tscn',
-  'starters/blank/game/rules.gd', 'starters/blank/icon.svg', 'starters/blank/project.godot', 'starters/blank/shots/.gdignore',
-  'starters/blank/starter.json', 'starters/blank/tests/test_play.gd', 'starters/blank/tests/test_rules.gd',
 ];
 
 // What is taken from the full studio. `**` is any depth, `*` is one name.
@@ -31,7 +23,7 @@ export const TAKE = [
   'tools/godot/**', 'tools/pictures/**', 'tools/painted/**', 'tools/apps/**', 'tools/web/**', 'tools/blender/**',
   '[0-9][0-9]-*.md', 'CONTENTS.md', 'CLAUDE.md', 'people/**', 'things/**',
   '.mcp.json', '.cursor/mcp.json', '.vscode/mcp.json', '.codex/config.toml', '.gemini/settings.json', 'opencode.json', '.gitignore',
-  'LICENSE*', 'NOTICE*',                                    // the full studio has none of its own today
+  'LICENSE*', 'NOTICE*',                                    // the owner's words, the same in all studios
 ];
 
 // Not taken: tests of the tools, and sounds and pictures that Godot alone makes again. The painted figures and places of the kits paint and world
@@ -74,16 +66,6 @@ export const MEND = [
 ];
 
 // Lines that send the reader to what is only in the full studio, or not to the light one's own way.
-MEND.push({ file: '43-HERO-FROM-PICTURES.md', find: '`python3 tools/painted/frog.py art/frog.glb` makes a whole hero', put: '**For a 2D game:** `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb`, then the tool `sprites` makes flat pictures of him: `{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}`. They lie in `art/hero.png` and `.tres` for an AnimatedSprite2D. The script makes a whole hero' });
-// This studio carries the songs of kit sound as text only. A game that makes one (kit/sound/tools/make_sounds.gd) has not changed the kit: a tune
-// whose text lies beside it is not counted in the kit's number.
-MEND.push({ file: 'tools/studio.gd', find: '\t\tif file.get_extension() in BESIDE:\n\t\t\tcontinue\n\t\tvar bytes', put: '\t\tif file.get_extension() in BESIDE:\n\t\t\tcontinue\n\t\tif file.get_base_dir() in ["songs", "bands"] and file.get_extension() in ["wav", "res"] and FileAccess.file_exists(folder.path_join(file.get_basename() + ".txt")):\n\t\t\tcontinue                                         # a tune made from the text beside it\n\t\tvar bytes' });
-MEND.push({ file: 'tools/godot/lib/kits.mjs', find: "    let bytes = readFileSync(join(folder, file));", put: "    if (/^(songs|bands)\\/.+\\.(wav|res)$/.test(file) && existsSync(join(folder, file.replace(/\\.\\w+$/, '.txt')))) continue;      // a tune made from the text beside it\n    let bytes = readFileSync(join(folder, file));" });
-// The band's test wants any other tune; this studio carries only town along.
-MEND.push({ file: 'proof/arcade/kit/sound/tests/test_band.gd', find: 'SndBox.music("menu")', put: 'SndBox.music("town")' });
-// A farmer or a teacher needs no sword: `frog.py bodies/hero.glb bare`.
-for (const [find, put] of [['import bones, glb\n', "import bones, glb\nif any(word.startswith('-') for word in sys.argv[1:]):\n    sys.exit(__doc__)\nBARE = 'bare' in sys.argv                                    # without the sword: for games where nobody fights\n"], ["    b.tube('grip',", "    if BARE:\n        return b\n    b.tube('grip',"],
-  ["s.lay(c['grip'], BROWN, strokes=40); s.lay(c['guard'], GOLD, strokes=60)", "BARE or (s.lay(c['grip'], BROWN, strokes=40), s.lay(c['guard'], GOLD, strokes=60))"], ["    s.lay(c['blade'], STEEL, (150, 168, 190), strokes=160, lean=.1); s.save(to)", "    BARE or s.lay(c['blade'], STEEL, (150, 168, 190), strokes=160, lean=.1)\n    s.save(to)"]]) MEND.push({ file: 'tools/painted/frog.py', find, put });
 MEND.push({ file: 'proof/arcade/kit/sprite/spr_font.gd', find: 'extends RefCounted\n', put: 'extends RefCounted\n## Sharp letters: texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST on the node that draws them, else they get soft edges.\n' });
 MEND.push({ file: 'tools/godot/README.md', find: 'from a clone', put: 'from a clone of the full studio' });
 MEND.push({ file: 'tools/studio.gd',

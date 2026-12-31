@@ -70,6 +70,7 @@ def swing(body, poses, chain, end, loop, wind, stiff=(190, 120, 80, 60), slow=11
                 aim = at[j] + r @ (rest[j + 1] - rest[j]); speed[j + 1] += ((aim - at[j + 1]) * stiff[j] - speed[j + 1] * slow + np.array([0, -2.2, 0]) + wind) * dt; p = at[j + 1] + speed[j + 1] * dt
                 for ball, wide in keep_out:                  # he has a back and a head: the cloth lies on them, not in them
                     c = o + r @ (np.array(ball) - body.at[up]); d = p - c; p = c + unit(d) * max(np.linalg.norm(d), wide)
+                p[1] = min(p[1], at[0][1] + .05)             # a scarf streams out behind, it does not stand up over his collar
                 p = at[j] + unit(p - at[j]) * long[j]; speed[j + 1] = (p - at[j + 1]) / dt; at[j + 1] = p; turned = mat(between(turned @ (rest[j + 1] - rest[j]), p - at[j])) @ turned
         r = new[1]
         for j, name in enumerate(chain):

@@ -59,6 +59,7 @@ This project turns Ghost Code into a small game studio. It makes 2D games, 2.5D 
 | 44 Godot tools for AI | Which tool in tools/godot for which moment, and the working loop. | From the first line of code on, when an AI builds the game. |
 | 45 Painted duel formula | What a finished painted duel adventure taught us: duels, crowds, two heroes, the first minute, in numbers. | Steps 1 to 4 of an action adventure with sword or staff. |
 | 47 Paint to 3D and pixel | One painted figure as a 3D file with bones and moves, or as pixel art: both formulas and their tools. | When you want a figure in another look or another program. |
+| 48 2D game plans | A plan with a ready prompt for each of 44 kinds of 2D games: what to start from, the smallest version, numbers, build order. | Step 0, whenever you know which kind of 2D game it shall be. Read one. |
 
 ## Setup, once (about 10 minutes)
 1. In Ghost Code, make a new project. Name it "Game Studio" (or any name you like).

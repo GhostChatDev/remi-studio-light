@@ -177,7 +177,7 @@ On the two samples, 1024 px to 2048 px: at most 0.1 % of the edge is still pink.
 
 ## 9. A painted 3D hero from numbers, with bones
 
-**For a 2D game:** `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb`, then the tool `sprites` makes flat pictures of him: `{"file":"bodies/hero.glb","name":"hero","look":"pixel","view":"side","height":64}`. They lie in `art/hero.png` and `.tres` for an AnimatedSprite2D. The script makes a whole hero without a drawing and without Blender: round shapes, a skin painted flat with the face on it, 20 bones, eight moves. For another hero copy `frog.py` and change shapes, colours and poses.
+**For a 2D game:** `python3 -B <studio>/tools/painted/frog.py bodies/hero.glb`, then `node tools/pictures/sprites.mjs file=bodies/hero.glb name=hero view=side height=64` makes flat pictures of him, `art/hero.png` and `.tres`, for an AnimatedSprite2D (48). `frog.py` makes a whole hero without a drawing and without Blender: round shapes, a skin painted flat with the face on it, 20 bones, eight moves. For another hero copy `frog.py` and change shapes, colours and poses.
 
 1. **Separate pieces**, arms a little away from the body: `shapes.py`. Near a joint the skin follows two bones, so it bends softly.
 2. **A chain of joints**: the hips carry everything. What he holds hangs on the hand.

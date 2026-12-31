@@ -1,6 +1,7 @@
 // The handbook of the studio: find a section, read only that section, or ask which ones a game or a job needs.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { PLANS, planFor } from '../lib/plans.mjs';
 import { chapters, lineOf, lines, nameOf, tables, wanted } from '../lib/handbook.mjs';
 import { FROM, Misread, count, distance } from '../lib/words.mjs';
 
@@ -49,7 +50,8 @@ function read(ctx, { what }) {
     const s = section ?? { from: 1, to: lines(ctx.studio, chapter, 1, Infinity).split('\n').length, title: chapter.title, label: 'all' };
     return `[${nameOf(chapter, s)}: ${chapter.file} lines ${s.from}-${s.to}]\n${lines(ctx.studio, chapter, s.from, s.to).replaceAll('\r', '').trimEnd()}`;
   });
-  return { text: [...parts, ...lists, ...problems].join('\n\n'), red: problems.length > 0 };
+  const here = ctx.studio.replaceAll('\\', '/');                                  // a command of the handbook can be typed as it stands
+  return { text: [...parts, ...lists, ...problems].join('\n\n').replace(/<studio>\/([\w./-]*\w)/g, (_, path) => (/\s/.test(here) ? `"${here}/${path}"` : `${here}/${path}`)), red: problems.length > 0 };
 }
 
 const row = (r) => Object.entries(r).map(([k, v], i) => (i === 0 ? v : v && `  ${k}: ${v.replaceAll('`', '')}`)).filter(Boolean).join('\n');
@@ -71,19 +73,26 @@ function routes(ctx, { game, job }) {
     return all.length ? all : having((name, w) => wordsOf(name).some((n) => alike(w, n)));
   };
   /** Most kinds of game have no row, but a section: say where, and which rows are for all the others. */
-  const elsewhere = (rows, column, word) => {
+  const elsewhere = (rows, column, word, planned) => {
     const need = wordsOf(word);
     const heads = (w) => hitsOf(ctx, [w]).filter((h) => h.title.toLowerCase().includes(w));
-    const hits = need.length ? hitsOf(ctx, need) : [];
-    const some = (hits.length ? hits : need.filter((w) => w.length > 3).flatMap(heads)).slice(0, 6);
+    const besides = (h) => !h.title.startsWith(PLANS.slice(0, 2));          // the plans of chapter 48 are said by themselves
+    const hits = need.length ? hitsOf(ctx, need).filter(besides) : [];
+    const some = (hits.length ? hits : need.filter((w) => w.length > 3).flatMap(heads).filter(besides)).slice(0, 6);
+    if (!some.length && planned) return rows.filter((r) => r[column].startsWith('Other 2D')).map(row);
     if (!some.length) throw new Misread(`Nothing fits "${word}". There is: ${rows.map((r) => r[column]).join('; ')}.`);
     return [`No row of its own for "${word}". Sections about it, the best first:`, ...some.map((h) => h.title), readOne(some[0]), ...rows.filter((r) => r[column].startsWith('Other ')).map(row)];
   };
+  /** Chapter 48 has a plan with a ready prompt for each kind of 2D game. Who asks for 3D does not want one. */
+  const plan = !game || /\b3d\b/i.test(game) ? {} : planFor(ctx.studio, game);
+  const id = PLANS.slice(0, 2);
+  const planned = plan.plan ? [`A plan to build from, with a ready prompt: ${plan.plan.title}. op read, what="${id} §${plan.plan.number}".`]
+    : plan.several ? [`Plans with a ready prompt that may be meant; read the one that fits, op read, what="${id} §n":`, ...plan.several.map((p) => `  ${id} §${p.number} ${p.title}: ${p.line}`)] : [];
   const out = [];
   for (const [rows, column, word] of [[games, 'Game', game], [jobs, 'Job', job]]) {
     if (!word) continue;
-    const found = pick(rows, column, word).map(row);
-    out.push(...(found.length ? [...found, 'Read them with op read; what= takes the list as it stands here.'] : elsewhere(rows, column, word)));
+    const found = pick(rows, column, word).map(row), mine = rows === games ? planned : [];
+    out.push(...(found.length ? [...found, 'Read them with op read; what= takes the list as it stands here.'] : elsewhere(rows, column, word, mine.length > 0)), ...mine);
   }
   if (out.length) return out.join('\n');
   return `Kinds of game (game=...): ${games.map((r) => r.Game).join('; ')}\nJobs (job=...): ${jobs.map((r) => r.Job).join('; ')}`;

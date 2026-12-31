@@ -1,6 +1,6 @@
 # {{title}}
 
-A Godot 4.7 game from the side: run, jump, dash, blade, guard. Make it this person's own. Numbers worth trying: `GUIDE.md`.
+A Godot 4.7 game from the side: run, jump, dash, blade, guard. Make it this person's own. Numbers to try: `GUIDE.md`.
 
 ## First: give hero and foe a look of their own
 All of it is `BODY` in `game/hero_body.gd` and `game/foe_body.gd`: colours, bones, parts.
@@ -30,7 +30,7 @@ All of it is `BODY` in `game/hero_body.gd` and `game/foe_body.gd`: colours, bone
 | Title, health, menus | `game/hud.gd`, `game/main.gd` |
 
 New blow: a line in `MOVES`, its name in `chain`, `air_chain` or `specials`; `clip`: from `kit/draw/drw_moves.gd` or `game/moves.gd`.
-New room: draw `ROOM` and bake, or `-- level foe gap`.
+New room: `ROOM`, `WAY_NEEDS`, `GOAL_SEEN`, bake; or `-- level foe gap`.
 More: `-- foe bat flyer`, `-- hero nia spear`, `-- hero sir comet=sir.json`.
 
 ## Next jobs: read only this

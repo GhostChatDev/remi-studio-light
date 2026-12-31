@@ -67,6 +67,10 @@ func _go() -> void:
 	var file := FileAccess.open("res://game/town.json", FileAccess.WRITE)
 	file.store_string(JSON.stringify(town, "\t", false) + "\n")
 	file.close()
+	var got := {"houses": town.houses.size(), "letters": town.houses.filter(func(h: Dictionary) -> bool: return h.has("letter")).size()}
+	for what: String in got:
+		if heard[what] > 0 and heard[what] != got[what]:
+			print("  you asked for %d %s, here are %d%s" % [heard[what], what, got[what], ": more do not fit" if heard[what] > got[what] else ": a town needs that many"])
 	print("PLACE: number %d, %s, is in game/town.json. The three as a map: shots/places.png. Another one: the same words and pick=2" % [mini(pick, walked.size()), town.name])
 	quit(0)
 

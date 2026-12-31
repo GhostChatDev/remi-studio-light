@@ -9,7 +9,7 @@ const KEYS: Dictionary = {                 # action -> keys, buttons of a contro
 	"down": [[KEY_DOWN, KEY_S], [JOY_BUTTON_DPAD_DOWN]],
 	"act": [[KEY_ENTER, KEY_SPACE], [JOY_BUTTON_A, JOY_BUTTON_START]],
 }
-const PICTURES: String = "res://art/hero.tres"      # made by the studio's tool sprites, name=hero, view=above: as soon as it is there he wears it
+const PICTURES: String = "art/hero.tres"       # as soon as it is there he wears it: tools/pictures/sprites.mjs makes it (AGENTS.md)
 const WAYS: Dictionary = {"left": Vector2i.LEFT, "right": Vector2i.RIGHT, "up": Vector2i.UP, "down": Vector2i.DOWN}
 
 var game: GameRules
@@ -36,9 +36,9 @@ func _ready() -> void:
 			var pushed := InputEventJoypadButton.new()
 			pushed.button_index = button
 			InputMap.action_add_event(action, pushed)
-	if ResourceLoader.exists(PICTURES):
+	if ResourceLoader.exists("res://".path_join(PICTURES)):
 		hero = AnimatedSprite2D.new()
-		hero.sprite_frames = load(PICTURES)
+		hero.sprite_frames = load("res://".path_join(PICTURES))
 		hero.offset.y = hero.sprite_frames.get_meta("feet", 0.0)
 		hero.z_index = 1
 		if hero.sprite_frames.get_meta("painted", false):
@@ -85,6 +85,15 @@ func _go(way: Vector2i) -> void:
 		_walk.clear()
 	if game.over():
 		playing = false
+
+
+## The back button of a phone: out of a game to the title, from the title out.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if playing:
+			playing = false
+		else:
+			get_tree().quit()
 
 
 func _process(delta: float) -> void:

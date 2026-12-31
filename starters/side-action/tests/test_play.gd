@@ -30,6 +30,8 @@ func run() -> void:
 	for what in GameData.WAY_NEEDS:
 		check(bot.seen.has(what), "the way needs '%s' (if it no longer shall: take that out of WAY_NEEDS in game/data.gd)" % what)
 	for sound: String in ["step", "jump", "land", "dash", "swing", "hit", "die", "level_up"]:
+		if sound == "dash" and not "dash" in GameData.WAY_NEEDS:
+			continue                                 # a way that needs no dash: nobody has to hear one
 		check(SndBox.count(sound) > 0, "heard: %s" % sound)
 
 	await frames(30)
