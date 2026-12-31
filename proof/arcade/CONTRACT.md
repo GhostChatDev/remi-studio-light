@@ -54,7 +54,8 @@ Being hit (phase "stun"): `hit_high`, `hit_mid`, `hit_low`, `hit_air`, `launched
 Sizes in px of a small picture: 320 x 180, whole-number scaling, unless the game names another: ActPixelView.new(Vector2i(480, 270)) in a window of 960 x 540 (1280 x 720 would frame it in black), or 1920 x 1080 for a painted one.
 ```
 ActPixelView.new(size)    the picture inside the window; `world` is where the game puts its nodes. Up to 539 lines sharp pixels, whole numbers; from 540 lines smooth: camera and actors
-                          also stand between two pixels (ActBody.drawn_at()), the rules never do. ActCamera in `world` takes size and smoothness from it; look-ahead, feet line, shake and sparks are the same part of any picture
+                          also stand between two pixels (ActBody.drawn_at()), the rules never do. ActCamera in `world` takes size and smoothness from it; look-ahead, feet line, shake and sparks are the same part of any picture.
+                          view.upright = 300: a phone held upright shows 300 px of the width, larger, above the thumbs; turned sideways all of it again
 ActStep                   whole-step freeze for everyone: ActStep.freeze(steps), ActStep.running() -> bool. Actors skip their step while frozen.
                           ActStep.slow(steps, speed 0..1): slow motion in whole steps with ease
 ActHero (CharacterBody2D) movement from an ActFeel resource: run, variable jump, coyote, buffer, corner help, dash, dash jump, air dash, wall slide, wall kick, double jump, ledge, ladder; each can be switched off. States with a cancel table. signals for sound

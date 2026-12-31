@@ -5,6 +5,8 @@ extends Node
 ##   ActPixelView.new(Vector2i(480, 270))                 more room, still pixels; fills a window of 960 x 540, not 1280 x 720
 ##   view.fills = true                                    pixels that fill every window all the same: where a number of them does not fit, a
 ##                                                        window pixel between two of them is a mix of both. Take it for 480 x 270
+##   view.upright = 300                                   a phone held upright shows only so many px of the width, all the larger, and the
+##                                                        picture stands higher, so that thumbs have room under it. 0: the whole width
 ##   ActPixelView.new(Vector2i(1920, 1080))                                                 painted: smooth
 ## Pixels: each one becomes a square of n x n window pixels, the rest is a dark edge, everything stands on whole pixels.
 ## Smooth (from 540 lines on, or the second value): it fills the window, and camera and actors also stand between two pixels.
@@ -18,10 +20,12 @@ const FILL: Shader = preload("act_fill.gdshader")
 var size: Vector2i
 var smooth: bool
 var fills: bool = false: set = _set_fills
+var upright: int = 0: set = _set_upright
 var world: Node2D
 var hud: CanvasLayer
 var small: SubViewport
 var edge: Color = Color("#07070c")
+var _wide: int                       # px of the whole width
 var _layer: CanvasLayer
 var _back: ColorRect
 var _picture: TextureRect
@@ -29,6 +33,7 @@ var _picture: TextureRect
 
 func _init(picture: Vector2i = SIZE, is_smooth: bool = picture.y >= SMOOTH_LINES) -> void:
 	size = picture
+	_wide = size.x
 	smooth = is_smooth
 	small = SubViewport.new()
 	small.size = size
@@ -71,6 +76,12 @@ func _set_fills(on: bool) -> void:
 		fit()
 
 
+func _set_upright(px: int) -> void:
+	upright = px
+	if is_inside_tree():
+		fit()
+
+
 func _ready() -> void:
 	get_viewport().size_changed.connect(fit)
 	fit()
@@ -90,11 +101,17 @@ static func scale_for(window: Vector2i, picture: Vector2i = SIZE) -> int:
 
 func fit() -> void:
 	var win := get_window().size
+	var stands := win.y > win.x and upright > 0 and upright < _wide
+	if upright > 0 and size.x != (upright if stands else _wide):
+		size.x = upright if stands else _wide
+		small.size = size
+		if is_instance_valid(ActWorld.camera) and of(ActWorld.camera) == self:
+			ActWorld.camera.size = size
 	var stretch := get_viewport().get_screen_transform().get_scale()   # the project stretches its canvas; take that back
 	if stretch.x <= 0.0:
 		stretch = Vector2.ONE
 	var px := Vector2(size) * (minf(float(win.x) / size.x, float(win.y) / size.y) if smooth or fills else float(scale_for(win, size)))
-	var at := ((Vector2(win) - px) * 0.5).floor()
+	var at := ((Vector2(win) - px) * Vector2(0.5, 0.3 if stands else 0.5)).floor()
 	_picture.size = px / stretch
 	_picture.position = at / stretch
 

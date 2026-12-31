@@ -83,6 +83,8 @@ func _ready() -> void:
 	hud.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hud.draw.connect(_draw_hud)
+	get_window().size_changed.connect(_turned)
+	_turned()
 	c.add_child(hud)
 	for n: String in ["shot", "foe", "boom", "hit", "load", "flash", "med", "core", "win", "lost", "huh", "sure", "step", "strike"]:
 		if ResourceLoader.exists("res://sound/%s.wav" % n):
@@ -472,6 +474,14 @@ func _boom(at: Vector2, big: float) -> void:
 
 # --- hands
 
+## A phone held upright: everything drawn over the game is larger, or no thumb finds it.
+func _turned() -> void:
+	var window := get_window()
+	var wants := Vector2i(540, 960) if window.size.y > window.size.x else Vector2i(960, 540)
+	if window.content_scale_size != wants:
+		window.content_scale_size = wants
+
+
 func _buttons() -> Dictionary:
 	var s := hud.size
 	return {"sneak": [s + Vector2(-52, -196), 27.0], "flask": [s + Vector2(-190, -44), 27.0], "load": [s + Vector2(-214, -104), 22.0], "pause": [Vector2(s.x - 122, 27), 14.0]}
@@ -771,6 +781,8 @@ func _flies() -> void:
 # --- what one reads
 
 func text(at: Vector2, what: String, size: int, c: Color, how := HORIZONTAL_ALIGNMENT_LEFT, wide := 400.0) -> void:
+	while size > 8 and font.get_string_size(what, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > wide:
+		size -= 1                              # a long name gets smaller letters
 	var p := at - Vector2(wide / 2.0 if how == HORIZONTAL_ALIGNMENT_CENTER else wide if how == HORIZONTAL_ALIGNMENT_RIGHT else 0.0, 0)
 	hud.draw_string_outline(font, p, what, how, wide, size, maxi(size / 3, 5), Color(0.10, 0.05, 0.09, c.a))
 	hud.draw_string(font, p, what, how, wide, size, c)

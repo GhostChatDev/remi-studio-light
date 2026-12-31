@@ -1,5 +1,5 @@
 {
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"godot": "4.7",
 	"needs": ["test"],
 	"says": "Buttons for thumbs that press the same actions as keys and pads."

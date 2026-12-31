@@ -117,6 +117,8 @@ func _physics_process(delta: float) -> void:
 func _draw() -> void:
 	var wide := float(map.cols * GameData.TILE)
 	var high := float(map.rows * GameData.TILE)
+	draw_rect(Rect2(-400, -1200, wide + 800, 1001), GameData.SKY)              # an upright phone sees far above and below the room
+	draw_rect(Rect2(-400, high + 199, wide + 800, 1001), GameData.SKY_LOW)
 	draw_polygon([Vector2(-400, -200), Vector2(wide + 400, -200), Vector2(wide + 400, high + 200), Vector2(-400, high + 200)], [GameData.SKY, GameData.SKY, GameData.SKY_LOW, GameData.SKY_LOW])
 	for hill: Array in [[90, 250, 120], [280, 265, 150], [430, 255, 110]]:
 		draw_circle(Vector2(hill[0], hill[1]), hill[2], GameData.HILL)

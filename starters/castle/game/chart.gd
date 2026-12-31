@@ -30,7 +30,7 @@ func _draw() -> void:
 	var size := spot(Vector2(all))
 	if castle.camera.rooms.size() < 2:                      # one room needs no map
 		return
-	var corner := (Vector2(GameData.PICTURE.x - size.x - EDGE.x, EDGE.y)).round()
+	var corner := (Vector2(castle.camera.size.x - size.x - EDGE.x, EDGE.y)).round()
 	var col := GameData.COLOURS
 	draw_rect(Rect2(corner - Vector2(3, 3), size + Vector2(6, 6)), Color(col.line, 0.55))
 	for i: int in castle.seen:
