@@ -323,6 +323,16 @@ async function paintPlace(ctx, { what, name, text, level }) {
   });
 }
 
+/** A painted figure is posed from a 3D body, which the small 2D web engine lacks: a game on it takes the small 3D one. */
+async function webFor3d(ctx, project) {
+  const preset = join(project, 'export_presets.cfg');
+  if (!existsSync(preset) || !readFileSync(preset, 'utf8').includes('web_2d.zip')) return [];
+  const own = join(project, 'tools', 'studio.gd');
+  await ctx.godot(['-s', existsSync(own) ? own : join(HOME, 'tools', 'studio.gd'), '--', 'web', '3d'], { project, limit: 300_000 });
+  return readFileSync(preset, 'utf8').includes('web_2d.zip') ? ['For the web, this game still takes the small 2D engine, which can not show this figure: run `godot --headless -s tools/studio.gd -- web full` in it.']
+    : ['For the web, this game now takes the small 3D engine (about 1 MB more): a painted figure needs it.'];
+}
+
 async function paintFigure(ctx, { what, name, text }) {
   needGodot();
   const project = outside(ctx.project);
@@ -338,10 +348,12 @@ async function paintFigure(ctx, { what, name, text }) {
     const picture = join(cache('light-pictures'), `figure-${process.pid}-${Date.now().toString(36)}.png`);
     await python(ctx, HOME, 'pnt_make.py', [file, '--sheet', picture], 600_000);
     await ctx.godot(['--import'], { project, limit: 300_000 });
+    const web = await webFor3d(ctx, project);
     const res = `res://art/figures/${id}`;
     return { text: [`A painted figure is in art/figures/${id}, ready for Godot.`,
       `A hero, foe or villager of kit action wears it in one line, and it moves: PntSkin.wear(hero, "${res}"). The walk scene of paint_place wears it by itself.`,
       `Change it: a line in art/figures/${id}/figure.txt, then paint_figure name="${id}" again (every word: ${PYTHON} tools/pictures/pnt_make.py words, in the studio).`,
+      ...web,
       ...(made.lost.length && what && !text ? [`Words I did not use: ${made.lost.join(', ')}. Write them into figure.txt if they matter.`] : []),
       'LOOK at the picture: four sides, the face, the paint.', COMMIT].join('\n'), pictures: [await small(ctx, picture, 'figure')] };
   });
