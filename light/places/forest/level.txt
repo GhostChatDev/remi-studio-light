@@ -1,0 +1,17 @@
+wide: 5760
+start: 360
+ground: 0 30 grass, 900 0 path, 1900 0, 2300 40 grass, 3300 40, 3700 0 path, 4600 20, 5760 60 grass
+ledge: 2500 300 2900 wood
+thing: pine 150 back
+thing: oak 760 back
+thing: fern 1100 back
+thing: birch 1450 back
+thing: mushrooms 1620 front
+thing: rock 2050 back
+thing: oak 2700 back flip
+thing: stump 3150 back
+thing: bush 3500 back
+thing: pine 3900 back flip
+thing: birch 4350 back flip
+thing: fern 4700 back
+thing: oak 5200 back

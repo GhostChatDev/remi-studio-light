@@ -1,0 +1,27 @@
+name: Deep Wood
+says: Old trees, shafts of evening light and fireflies.
+seed: 11
+hour: golden
+light: left
+sun: 0.30
+sky: heaps veil
+veil: 1.2
+wind: 0.4
+weather: fireflies
+layer hills: tone=blue leaf=dark
+layer shore: leaf=dark trees=16
+layer woods: leaf=green bark=brown
+layer grove: trees=oak pine birch leaf=green grass=lush
+layer near: kind=fern reed=green
+ground: lush path wood grass
+earth: dark
+grass: lush
+flowers: bell foxglove
+thing oak: kind=oak high=720 wide=780
+thing pine: kind=pine high=760 wide=560
+thing birch: kind=birch high=640
+thing bush: kind=bush high=150 wide=260
+thing fern: kind=fern high=150
+thing mushrooms: kind=mushrooms high=80 wide=150
+thing rock: kind=rock high=150 wide=240 moss=0.8
+thing stump: kind=roots high=170 wide=380
