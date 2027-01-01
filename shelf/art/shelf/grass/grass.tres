@@ -1,0 +1,26 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="grass.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="n1"]
+noise_type = 1
+frequency = 0.018
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="t1"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("n1")
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/root_color = Color(0.07, 0.2, 0.09, 1)
+shader_parameter/tip_color = Color(0.56, 0.76, 0.24, 1)
+shader_parameter/dry_color = Color(0.85, 0.75, 0.32, 1)
+shader_parameter/dry = 0.35
+shader_parameter/wind = Vector2(1, 0.45)
+shader_parameter/wind_speed = 0.9
+shader_parameter/strength = 0.55
+shader_parameter/gust = 9.0
+shader_parameter/noise = SubResource("t1")

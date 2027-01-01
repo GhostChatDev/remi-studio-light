@@ -148,8 +148,11 @@ func _new(kind: String, folder: String, title: String, wanted: Array = [], remi:
 		if file.begins_with("games") or file == ".gdignore":
 			_copy(home.path_join("tools/apps").path_join(file), folder.path_join("tools/apps").path_join(file))
 	for file in APPS:
-		if FileAccess.file_exists(home.path_join("light/game").path_join(file)) and not FileAccess.file_exists(folder.path_join(file)):
-			_copy(home.path_join("light/game").path_join(file), folder.path_join(file))
+		var app := home.path_join("light/game").path_join(file)         # a game starts its own copy of the tools; light/game has those files
+		if not FileAccess.file_exists(app):
+			app = home.path_join(file)
+		if FileAccess.file_exists(app) and not FileAccess.file_exists(folder.path_join(file)):
+			_copy(app, folder.path_join(file))
 	var facts := {"kind": kind, "godot": "%d.%d" % [Engine.get_version_info().major, Engine.get_version_info().minor], "kits": {}, "slow": starter.get("slow", []), "long": starter.get("long", []), "alone": starter.get("alone", [])}
 	for kit in kits:
 		for file in _files(home.path_join(KITS).path_join(kit)):
@@ -224,7 +227,7 @@ func _fetch(way: String, to: String, gone: Array) -> String:
 	var note := RegEx.create_from_string("(?m)^commit: ([0-9a-f]{40})$").search(FileAccess.get_file_as_string(home.path_join("design/source/copy-of.txt")))
 	if note == null:
 		return "%d pictures and sounds of %s are missing, for example %s, and this copy does not know its commit. Get the studio anew" % [gone.size(), way, gone[0]]
-	var from := OS.get_environment("STUDIO_FILES") if OS.get_environment("STUDIO_FILES") != "" else "https://raw.githubusercontent.com/GhostChatDev/remi-2d-and-3d-studio"
+	var from := OS.get_environment("STUDIO_FILES") if OS.get_environment("STUDIO_FILES") != "" else "https://raw.githubusercontent.com/GhostChatDev/remi-studio-light"
 	print("fetching %d pictures and sounds of this template from %s" % [gone.size(), from])
 	var box := logs.get_current_dir().path_join("fetched")
 	var ask: Array = ["-fsS", "--retry", "3", "--max-time", "300", "--create-dirs"]

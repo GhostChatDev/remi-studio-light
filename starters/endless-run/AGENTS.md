@@ -27,6 +27,7 @@ All of it is `BODY` in `game/hero_body.gd` and `game/foe_body.gd`: colours, bone
 | Glue of the pieces, posts, flag, hearts | `game/track.gd`, `game/run.gd` |
 | The wood behind: colours, sun, trees | `game/place.gd`; see and bake: its first lines |
 | Title, health, menus | `game/hud.gd`, `game/main.gd` |
+| Free bodies, moves, shaders, add-ons | `godot --headless -s tools/studio.gd -- shelf`, then `-- add <name>`. Never change `addons/` |
 
 New blow: a line in `MOVES`, its name in `chain`, `air_chain` or `specials`; `clip` is a move of `kit/draw/drw_moves.gd` or one of `own_moves` in the body.
 New piece: draw it in `PIECES`, then `check rules`: a bot runs it, slow and fast, and says where he falls.

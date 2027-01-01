@@ -1,0 +1,30 @@
+~ start
+if met_miller
+	Miller: Back again, {{hero_name}}?
+else
+	Miller: A new face. Mind the wheel.
+	do met_miller = true
+=> ask
+
+~ ask
+Miller: What do you want?
+- Flour, please. [if coins >= 3 /]
+	do coins -= 3
+	do give("flour")
+	Miller: Three coins. Here you are, [b]careful[/b], it dusts.
+	=> ask
+- Tell me about the wheel.
+	Miller: It has turned since my grandmother's day.
+	=> ask
+- Nothing.
+	=> bye
+
+~ bye
+Miller: Go well.
+=> END
+
+~ luck
+% Miller: Red.
+% Miller: Green.
+% Miller: Blue.
+=> END

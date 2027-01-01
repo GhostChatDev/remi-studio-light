@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="flag.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="n1"]
+noise_type = 1
+frequency = 0.02
+
+[sub_resource type="NoiseTexture2D" id="t1"]
+width = 128
+height = 128
+seamless = true
+noise = SubResource("n1")
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color = Color(0.75, 0.1, 0.13, 1)
+shader_parameter/border = Color(0.95, 0.75, 0.3, 1)
+shader_parameter/border_width = 0.07
+shader_parameter/sign_size = 0.6
+shader_parameter/size = Vector2(2.4, 1.5)
+shader_parameter/wave = 0.4
+shader_parameter/speed = 0.45
+shader_parameter/droop = 0.16
+shader_parameter/noise = SubResource("t1")

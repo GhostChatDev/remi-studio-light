@@ -1,0 +1,24 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="dissolve_2d.gdshader" id="1"]
+
+[sub_resource type="FastNoiseLite" id="n1"]
+noise_type = 3
+frequency = 0.09
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="t1"]
+width = 64
+height = 64
+seamless = true
+noise = SubResource("n1")
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/amount = 0.0
+shader_parameter/noise = SubResource("t1")
+shader_parameter/grain = 1.0
+shader_parameter/upward = 0.35
+shader_parameter/edge = 0.13
+shader_parameter/hot = Color(1, 0.95, 0.6, 1)
+shader_parameter/ember = Color(0.95, 0.3, 0.1, 1)

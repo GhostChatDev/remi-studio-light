@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="outline_3d.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/line_color = Color(0.05, 0.03, 0.09, 1)
+shader_parameter/width = 3.0
+shader_parameter/thickest = 0.03

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ccellaroneab"]
+
+[ext_resource type="PackedScene" path="res://addons/MetroidvaniaSystem/Nodes/RoomInstance.tscn" id="1"]
+[ext_resource type="Script" path="res://game/metroidvania_system/once.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(320, 30)
+
+[node name="Cellar" type="Node2D"]
+
+[node name="RoomInstance" parent="." instance=ExtResource("1")]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(160, 165)
+
+[node name="Shape" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("1")
+
+[node name="Coin" type="Area2D" parent="."]
+position = Vector2(250, 140)
+script = ExtResource("2")

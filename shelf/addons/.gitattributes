@@ -1,0 +1,3 @@
+# Code of others stays byte for byte as it came: git must not touch its line ends, or the checksums are wrong.
+* -text
+*/addons/** linguist-vendored

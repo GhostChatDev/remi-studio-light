@@ -1,0 +1,11 @@
+~ start
+if coins < 3
+	Keeper: Come back with three coins.
+	=> END
+Keeper: The lamp? Three coins.
+- Buy it.
+	do coins -= 3
+	Keeper: It is [b]yours[/b]. {{coins}} left.
+- Not today.
+	Keeper: Mind the step.
+=> END
