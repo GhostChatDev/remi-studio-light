@@ -1,3 +1,54 @@
-# A copy as one file leaves out what only a person looks at.
+# A copy of the studio as one file (GitHub's "Download ZIP", Ghost Code, which opens nothing above 60 MB) leaves these out.
+# A git clone still has everything. Only pictures and sounds, never code. Guard: design/source/archive.test.js
+design/**/*.png export-ignore
+design/**/*.webp export-ignore
 shelf/demo/*.png export-ignore
+proof/arcade/games/**/*.png export-ignore
+proof/arcade/games/**/*.wav export-ignore
+proof/arcade/games/**/*.ogg export-ignore
+proof/arcade/games/**/*.res export-ignore
+proof/arcade/games/**/*.glb export-ignore
+# Pictures and sounds that a command makes anew from the text or code beside them (place.txt, held_moon.txt, make_sounds.gd):
+#   python3 tools/pictures/place.py paint proof/arcade/kit/world/places/meadow      godot --headless -s kit/sound/tools/make_sounds.gd -- held_moon   (in proof/arcade)
+#   python3 tools/pictures/pnt_make.py showcase/drowned-map/art/remi/figure.txt      (and each figure.txt in proof/arcade/kit/paint/cast)
+#   godot --headless -s sound/make_sounds.gd   (in proof/relay-yard; the music of proof/ember-post is the same file)
+proof/arcade/kit/world/places/**/*.webp export-ignore
+showcase/*/places/**/*.webp export-ignore
+tools/pictures/tests/data/skies/**/*.webp export-ignore
+showcase/*/art/*/figure.json export-ignore
+showcase/*/art/*/paint.webp export-ignore
+proof/arcade/kit/paint/cast/*/figure.json export-ignore
+proof/arcade/kit/paint/cast/*/paint.webp export-ignore
+proof/arcade/kit/sound/bands/*.res export-ignore
+proof/arcade/kit/sound/songs/*.wav export-ignore
+proof/arcade/kit/sound/songs/*.wav.import export-ignore
+#   python3 tools/pictures/art_grain.py proof/arcade/kit/art
+proof/arcade/kit/art/grain_a.png export-ignore
+proof/arcade/kit/art/grain_b.png export-ignore
+# the start `adventure` plays this one
+proof/arcade/kit/sound/songs/town.wav -export-ignore
+proof/arcade/kit/sound/songs/town.wav.import -export-ignore
+proof/relay-yard/sound/*.wav export-ignore
+proof/ember-post/sound/music.wav export-ignore
+# The heroes of the page: python3 bake.py, sheet.py (tools/pictures/arcade) and web/remi/tools/heroes.py paint them anew from cast.py. The page is built from a clone.
+web/remi/heroes/*.png export-ignore
+web/remi/heroes/*.json export-ignore
+web/remi/heroes/*.ramps.json -export-ignore
+# The hero of Ice Blade and its picture: web/blade/tools/bake.gd and pack.py bake the hero from the figure Kesra (web/blade/README.md). A git clone has both.
+web/blade/hero.webp export-ignore
+web/blade/cut.webp export-ignore
+# The other bodies of the 3D page: tools/pictures/people.py people/bram.json game=<a game> glb=bram.glb, then tools/pictures/figure/lighten.py bram.glb <out> 9800. The one of the start `adventure` stays.
+web/remi/godot3d/people/*.glb export-ignore
+# The film on /connect: node web/remi/tools/connect_film/make.mjs <a new folder>. The page is built from a clone.
+web/remi/page/connect/film.* export-ignore
+# git writes the commit into it when it makes such a copy.
 design/source/copy-of.txt export-subst
+proof/arcade/front/*.jpg export-ignore
+# The tune of the boss fight: tools/studio.gd makes it from starters/jazz/game/tune.txt when it is not there
+starters/jazz/game/tune.res export-ignore
+# The musician of the boss fight: tools/studio.gd paints him from starters/jazz/game/boss_body.gd when the picture is not there
+starters/jazz/art/boss.png export-ignore
+starters/jazz/art/boss.json export-ignore
+# The figures, things and sounds of the start `sneak-shoot`: tools/studio.gd makes them with its tools/sculpt/make.py (python3 with numpy) when they are not there
+starters/sneak-shoot/art/*.glb export-ignore
+starters/sneak-shoot/sound/*.wav export-ignore
