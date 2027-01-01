@@ -227,7 +227,7 @@ func _fetch(way: String, to: String, gone: Array) -> String:
 	var note := RegEx.create_from_string("(?m)^commit: ([0-9a-f]{40})$").search(FileAccess.get_file_as_string(home.path_join("design/source/copy-of.txt")))
 	if note == null:
 		return "%d pictures and sounds of %s are missing, for example %s, and this copy does not know its commit. Get the studio anew" % [gone.size(), way, gone[0]]
-	var from := OS.get_environment("STUDIO_FILES") if OS.get_environment("STUDIO_FILES") != "" else "https://raw.githubusercontent.com/GhostChatDev/remi-2d-and-3d-studio"
+	var from := OS.get_environment("STUDIO_FILES") if OS.get_environment("STUDIO_FILES") != "" else "https://raw.githubusercontent.com/GhostChatDev/remi-studio-light"
 	print("fetching %d pictures and sounds of this template from %s" % [gone.size(), from])
 	var box := logs.get_current_dir().path_join("fetched")
 	var ask: Array = ["-fsS", "--retry", "3", "--max-time", "300", "--create-dirs"]

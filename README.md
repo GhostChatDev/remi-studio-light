@@ -18,7 +18,7 @@ Remi 2D and 3D Studio with only what makes games. About 80 MB.
 You need Godot 4.7 and Node 18 or newer. `node tools/setup.mjs godot` fetches Godot.
 
 ## What is not here
-The web page, the design pictures, the example games and the game templates made of them (they stay in GhostChatDev/remi-2d-and-3d-studio), and some songs that a command can make again.
+The web page, the design pictures, the example games and the game templates made of them (they stay in GhostChatDev/remi-2d-and-3d-studio). A download as one file also leaves out some songs that a command can make again.
 
 ## Changing this studio
 This is the source of the tools, kits, starters and handbook: change them here. All tests:
