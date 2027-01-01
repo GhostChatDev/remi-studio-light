@@ -4,7 +4,7 @@
 //   hash(folder)                      the number that studio.json keeps, the same as tools/studio.gd counts (_hash there)
 //   copyIn(from, to)                  a whole folder or nothing
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 import { walk } from './files.mjs';
 import { Refusal } from './words.mjs';
@@ -43,12 +43,20 @@ export function hash(folder) {
   return sum.digest('hex');
 }
 
+/** A copy is the game's own: a studio that is locked against writing does not hand its lock on. */
+function unlock(path) {
+  const about = statSync(path);
+  if (!(about.mode & 0o200)) chmodSync(path, (about.mode & 0o777) | 0o200);
+  if (about.isDirectory()) for (const name of readdirSync(path)) unlock(join(path, name));
+}
+
 export function copyIn(from, to) {
   const beside = join(dirname(to), `.new-${basename(to)}`);
   mkdirSync(dirname(to), { recursive: true });
   rmSync(beside, { recursive: true, force: true });
   try {
     cpSync(from, beside, { recursive: true, filter: (path) => ![...['.godot', '.git'], '.DS_Store'].includes(basename(path)) });
+    unlock(beside);
     renameSync(beside, to);
   } catch (error) {
     rmSync(beside, { recursive: true, force: true });

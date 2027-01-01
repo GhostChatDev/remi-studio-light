@@ -1,6 +1,6 @@
 // The tool studio, on a tiny made-up studio in a throw-away folder: new, check, kits, the shelf.
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync } from 'node:fs';
+import { chmodSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { STUDIO, cli, folder, inStudio, put, read, withTools } from './helper.mjs';
@@ -73,6 +73,14 @@ test('kit_add never writes over a folder, and check is red for a changed kit', o
   put(join(game, 'kit', 'low', 'low.gd'), 'class_name Low\nextends RefCounted\n\nvar n: int = 8\n');
   const check = ask(['check', 'mini'], game);
   assert.deepEqual([check.code, /RED +kit\/low was changed/.test(check.text)], [1, true]);
+});
+
+test('a kit out of a studio that is locked against writing can be changed in the game', only, () => {
+  const low = join(home, 'proof', 'arcade', 'kit', 'low'), other = folder({ 'project.godot': 'config_version=5\n' });
+  const lock = (write) => { for (const path of [join(low, 'low.gd'), join(low, 'kit.json'), low]) chmodSync(path, (statSync(path).mode & 0o555) | (write ? 0o200 : 0)); };
+  lock(false);
+  try { assert.equal(ask(['kit_add', 'low'], other).code, 0); } finally { lock(true); }
+  for (const path of ['', 'low.gd', 'kit.json']) assert.ok(statSync(join(other, 'kit', 'low', path)).mode & 0o200, `kit/low/${path} is locked`);
 });
 
 test('the shelf: empty is said, a thing on it is put in with licence and settings, never from outside', only, () => {
