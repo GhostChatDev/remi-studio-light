@@ -3,13 +3,14 @@ extends RefCounted
 ## Makes a body from elsewhere fit for this game: one of Comet Kit (make_hero), of another program, of your own. Ours pass through unchanged.
 ##   var model := GameGuest.fit(scene.instantiate(), 1.6)
 ## It looks to +x afterwards and is so many metres tall, and every move the game asks for is there: idle, walk and strike are enough, LACKS says what stands in.
+## One who can fight (jab, cross, kick, hit: a low poly person of Comet Kit) does his three blows with those and is hurt with his own hit.
 ## Colours painted on the corners of a mesh instead of in materials are read by toon.gd.
 
 ## move -> what stands in for it, the first that is there. ":up" plays it backwards.
 const LACKS: Dictionary = {
 	"idle": ["stand", "walk"], "walk": ["run", "idle"], "run": ["walk", "idle"], "strike": ["attack", "sword_1", "idle"], "jump": ["walk", "idle"], "fall": ["jump", "idle"], "land": ["idle"],
-	"dash": ["run"], "hurt": ["idle"], "flung_down": ["die", "death", "hurt"], "lift_light": ["win", "cheer", "idle"],
-	"sword_1": ["strike"], "sword_2": ["strike:up", "strike"], "sword_3": ["strike"]}
+	"dash": ["run"], "hurt": ["hit", "idle"], "flung_down": ["die", "death", "hurt"], "lift_light": ["win", "cheer", "idle"],
+	"sword_1": ["jab", "strike"], "sword_2": ["cross", "strike:up", "strike"], "sword_3": ["kick", "strike"]}
 const LONG: Dictionary = {"sword_1": 0.42, "sword_2": 0.42, "sword_3": 0.62, "land": 0.2, "jump": 0.4, "fall": 0.5}      # seconds
 const CONTACT: Dictionary = {"sword_1": 0.30, "sword_2": 0.30, "sword_3": 0.42}      # where in the move the blow has to land: just behind `hit` of BLOWS
 const LOOPS: Array[String] = ["idle", "walk", "run", "fall", "crouch"]
