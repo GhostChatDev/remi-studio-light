@@ -17,10 +17,12 @@ func run() -> void:
 	await _again()
 	_drawn()
 	_place()
+	TestYard.enter()                                   # the blows are the same in every room, so they are not asked in his
 	await _answers()
 	await _blows()
 	await _look()
 	await _pause()
+	TestYard.leave()
 	DirAccess.remove_absolute(GameMain.settings_file)
 
 

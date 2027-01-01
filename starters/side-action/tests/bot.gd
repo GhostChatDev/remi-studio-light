@@ -83,8 +83,9 @@ func _fight(hero: GameHero, foe: GameFoe) -> int:
 		return ActInput.JUMP
 	if hero.connected and hero.attack != null and hero.attack.name == hero.feel.chain[-1] and hero.feel.specials.has("up"):
 		return ActInput.UP | (ActInput.ATTACK if steps % 4 < 2 else 0)
-	if absf(dx) > tall * 1.1 and hero.st != "attack":
-		return side
+	if absf(dx) > tall * 1.1 and hero.st != "attack":                                      # a step or a crate between them: over it, or it would walk against it for ever
+		var low: bool = hero.on_floor and hero.wall_near(signi(roundi(dx)), int(tall * 0.2))
+		return side | (ActInput.JUMP if (low and steps % 40 < 2) or (hero.vel.y < 0.0 and hero.st == "air") else 0)
 	if hero.facing * dx < 0.0 and hero.st == "stand":
 		return side
 	return (ActInput.JUMP if hero.vel.y < 0.0 and hero.st == "air" else 0) | (ActInput.ATTACK if steps % 6 < 2 else 0)
