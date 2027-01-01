@@ -115,11 +115,16 @@ func pace() -> float:
 	return deg_to_rad(float(book().arms.get(id, {}).get("pace", 45)))
 
 
-## [fist, direction] in the picture that is shown, from the feet, looking right.
+## Where a weapon of his picture turns: in his fist. A painted hero whose own pencil is longer than a grip says for it, as "shaft", where on it that point lies.
+static func turns_on(p: Dictionary, weapon: String) -> Vector2:
+	return p.shaft if weapon == "pencil" and p.has("shaft") else p.hand
+
+
+## [where it turns, direction] in the picture that is shown, from the feet, looking right.
 func _held() -> Array:
 	var s := _skin.shown
 	var p := _skin.sheet.points(s.clip, s.phase, s.t)
-	return [p.hand, Vector2.from_angle(_turn)] if p.has("hand") and _known else []
+	return [turns_on(p, id), Vector2.from_angle(_turn)] if p.has("hand") and _known else []
 
 
 ## Where it points in the world.
@@ -179,7 +184,7 @@ static func stamp(his: Image, feet: Vector2i, p: Dictionary, weapon: String, ink
 	var way: Vector2 = p.tip - p.base
 	var g := grain()
 	var laid := []                                 # [picture, where its corner is, from the feet]
-	for one: Array in [[weapon, p.hand, way.angle()]] + ([[book().arms[weapon].other, p.hand_l, way.angle() + (0.55 if way.x >= 0.0 else -0.55)]] if book().arms[weapon].has("other") and p.has("hand_l") else []):
+	for one: Array in [[weapon, turns_on(p, weapon), way.angle()]] + ([[book().arms[weapon].other, p.hand_l, way.angle() + (0.55 if way.x >= 0.0 else -0.55)]] if book().arms[weapon].has("other") and p.has("hand_l") else []):
 		var n: Array = book().arms[one[0]].at[posmod(roundi(one[2] / TAU * float(book().ways)), int(book().ways))]
 		laid.append([Rect2i(n[0], n[1], n[2], n[3]), Vector2i(((one[1] as Vector2) * g).round()) - Vector2i(n[4], n[5])])
 	var all := Rect2i(-feet, his.get_size())
@@ -227,7 +232,7 @@ func _lay(on: Node2D, before: bool) -> void:
 	if _behind != before:
 		_one(on, id, held[0], held[1])
 	if before:
-		_fist(on, held[0])
+		_fist(on, _skin.sheet.points(_skin.shown.clip, _skin.shown.phase, _skin.shown.t).hand)
 
 
 func _one(on: Node2D, which: String, fist: Vector2, way: Vector2) -> void:
