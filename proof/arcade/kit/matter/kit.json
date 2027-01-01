@@ -1,0 +1,7 @@
+{
+	"version": "1.0.0",
+	"godot": "4.7",
+	"needs": ["action", "test"],
+	"says": "A hand and forearm that turn into ice, water, fire, earth, wind or light, a blade that grows out of the fist in one piece with the arm, and the matter that breaks on the foe: each in one line, for painted figures, sprites and cut-out heroes.",
+	"slow": []
+}

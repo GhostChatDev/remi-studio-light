@@ -1,0 +1,98 @@
+// Three blows for a hand of matter, for a figure of kit paint: a thrust, a cut from below, a chop. In all of them the near arm stays before the body, where one sees what it is made of;
+// the blows of kit paint are made for a weapon in both hands, and there it goes behind him. Lay this file into the folder of the figure as  poses.txt  (or add it to the one that is there).
+
+pose reed_1.wind
+hips -0.07 0.455 0
+yaw 78
+twist 22
+lean -3
+bend 4
+look 16
+hand_r -0.25 -0.06 0.17
+elbow_r -0.9 0.1 0.45
+hand_l 0.28 0.00 -0.08
+elbow_l -0.3 -0.9 -0.5
+fist_r 1
+fist_l 0.5
+foot_r -0.17 0 0.08 4 66
+foot_l 0.17 0 -0.06 -8 12
+face effort
+
+pose reed_1.hit
+hips 0.07 0.438 0
+yaw 30
+twist -14
+lean 10
+bend 6
+look 12
+hand_r 0.40 0.01 0.06
+elbow_r -0.4 -0.8 0.3
+hand_l -0.12 -0.16 -0.13
+elbow_l -0.8 -0.5 -0.4
+fist_r 1
+fist_l 1
+foot_r -0.25 0 0.08 36 46
+foot_l 0.24 0 -0.06 0 8
+face effort
+
+pose reed_1.end
+like reed_1.hit
+hips 0.05 0.446 0
+bend 10
+hand_r 0.36 -0.05 0.09
+face calm
+
+pose reed_2.wind
+like reed_1.hit
+hips 0.00 0.425 0
+yaw 58
+twist 10
+lean 12
+bend 14
+look 20
+hand_r -0.06 -0.34 0.17
+elbow_r -0.9 0.1 0.4
+hand_l 0.20 -0.08 -0.12
+elbow_l -0.3 -0.9 -0.5
+
+pose reed_2.hit
+like reed_1.hit
+hips 0.06 0.480 0
+yaw 34
+lean -2
+bend -4
+look 14
+nod -6
+hand_r 0.35 0.13 0.10
+elbow_r 0.1 -0.95 0.3
+
+pose reed_2.end
+like reed_2.hit
+hips 0.05 0.485 0
+lean -5
+hand_r 0.25 0.27 0.14
+elbow_r 0.5 -0.8 0.3
+
+pose reed_3.wind
+like reed_1.wind
+hips -0.04 0.490 0
+yaw 64
+twist 12
+lean -8
+bend -4
+hand_r -0.10 0.27 0.20
+elbow_r -0.2 0.5 0.8
+
+pose reed_3.hit
+like reed_1.hit
+hips 0.10 0.420 0
+lean 16
+bend 14
+hand_r 0.39 -0.06 0.08
+
+pose reed_3.end
+like reed_3.hit
+hips 0.10 0.405 0
+bend 20
+hand_r 0.28 -0.27 0.12
+face calm

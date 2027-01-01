@@ -5,7 +5,7 @@ One Godot 4.7 project. Shared kits in `kit/`, one folder per game in `games/`. E
 ## Rules for all code
 - Typed GDScript, tabs, short `##` comment at the top of each file that says what it is. Plain words. Compatibility renderer. No addons, no downloads, no pictures or sounds from outside in the kits and examples: art and sound are made by code (a game may take those of `../../shelf`).
 - Original names, characters, moves and looks. Never the name, look or special move name of an existing game or character.
-- A kit never uses a file of a game. Games never use each other. Class names start with the prefix of their part: `Act` action, `Cmb` painted combos, `Tal` village and tale, `Fight` fighting rules, `Rig` 3D bodies, `Mon` monster RPG, `Spr` sprites, `Drw` drawn heroes, `Pnt` painted figures, `Wld` painted places, `Pic` heroes from pictures, `Stg` lit rooms, `Fx` feel, `Snd` sound, `Net` online, `Tch` touch, `Look` the motion viewer, `Hom` houses from a plan, `Front` the front page (`front/`). A game uses its own prefix.
+- A kit never uses a file of a game. Games never use each other. Class names start with the prefix of their part: `Act` action, `Cmb` painted combos, `Tal` village and tale, `Fight` fighting rules, `Rig` 3D bodies, `Mon` monster RPG, `Spr` sprites, `Drw` drawn heroes, `Pnt` painted figures, `Wld` painted places, `Mtr` hands of ice, water, fire, earth, wind and light, `Pic` heroes from pictures, `Stg` lit rooms, `Fx` feel, `Snd` sound, `Net` online, `Tch` touch, `Look` the motion viewer, `Hom` houses from a plan, `Front` the front page (`front/`). A game uses its own prefix.
 - **To take a kit into a new game:** copy `kit/<name>` and every kit that its `kit.json` names under `needs` (and what these need) to the same places, then `godot --headless --import` once. `kit.json` = `{"version", "godot", "needs": [...], "says": "one line", "slow": [tests of minutes]}`. `tests/test_kits_alone*.gd` does just that for every kit in an empty project: it imports, loads every script and passes its fast tests there. No file of a kit names `games/`, `front/` or `Launcher`; version goes up when a caller must change something.
 - Rules and picture are apart: rules run without a screen, the picture only reads them.
 - 60 steps a second. Frames, not seconds, for anything that is timing in a fight or an attack. Numbers have a name and a unit.
@@ -290,6 +290,22 @@ Fixed before the parts were built; change one only with all that read it.
 **Face shapes** (blend shapes of a person, moved by `RigFace`), 0 to 1: `blink_l`, `blink_r`, `brow_down`, `brow_up`, `squint`, `jaw_open`, `grit`, `pain`, `shout`, `smile`. `_l` and `_r` are the person's own left and right.
 
 **Blasts** (kinds of `kit/bang`, sound ids `blast_<kind>`): `ground`, `air`, `fuel`, `metal`, `water`, `small`.
+
+## Hands of matter (`kit/matter/`, prefix Mtr)
+A hand and forearm that turn into ice, water, fire, earth, wind or light, the blade that grows out of the fist, and how the matter breaks on a foe. On top of `kit/action` (ActStep, ActJuice.calm). Chapter 49. See it: `kit/matter/demo/show.tscn`.
+```
+MtrHand.wear(who, "ice", how) -> MtrHand      who: one in a painted figure (kit paint) or a baked sheet (SprSkin), both found at run time, this kit needs neither; any other sprite: how = {"points": Callable, "tall": px};
+                                              more words on top of mtr_hand.gd. turns(share)  becomes(name)  strikes(steps)  breaks_on(foe)  tip()  blade  lit(room colour)
+                                              how: stays (steps the blade is there after a blow), breaks (from this weight on it breaks by itself), with (which blows): heard from ActBody.moved
+MtrArm                                        where elbow, wrist and fist are: of_figure(body, side, tall), of_sheet(skin). A sheet without "elbow" among its points: found from neck, hip and hand
+MtrBreak.strike(foe, at, way, "ice", how)     the breaking alone, for any blow. foe.box() -> Rect2 says how large he is. Takes no health
+MtrRules                                      the sums without a screen: blade, border, face, lag, and BLOW, CRACKS, HOLDS, LASTS: one row for all six. harm(plain, others)
+MtrMatter.open(name) / names()                sheets and numbers. FEEL: one row for each of the six. A game's own in res://art/matter win over those of the kit
+```
+- One list of triangles for a hand, its blade and what falls (a second one behind the hero), one for each breaking (MtrBurst). All of it stands still while ActStep holds the world; only the crack opens then.
+- The hero's picture keeps its own material; the arm is a second picture over it. A hero with the signal `moved` stops the world by himself, so `breaks_on` does not.
+- Sheets: `tools/pictures/mtr_make.py` (`all`, a name, `--tones --seed --size --like --brush`). `<name>.webp` pictures, `<name>.json` where each is, `<name>_skin.webp` the arm: its fourth number is how high it stands, and it closes up both ways.
+- `tools/bake.gd` makes a sheet, a mask of the arm and a table of points from a painted figure, for a sprite hero; `demo/plain` and `demo/other` are made so. `demo/blows.txt`: three blows for a hand alone, for the `poses.txt` of a figure.
 
 ## The shelf (`../../shelf`, prefix Shf)
 Art and add-ons of other people, checked, with licence and credit: `tools/studio.gd -- shelf [words]`, `-- add <item> [game]`. Moves of an animator on RigBody3: `RigClips.add(ShfCarry.rig_clips([...]))`. `shelf/kit/test` is a copy of `kit/test`; a test compares them. `proof/run-tests.sh` runs the tests of the shelf too.
