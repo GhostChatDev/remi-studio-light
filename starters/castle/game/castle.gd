@@ -205,10 +205,11 @@ func _draw_front(c: Node2D) -> void:
 		_skill(c, letter, lies[letter])
 	if not says.is_empty():
 		var shown := clampf(mini(says[3], GameHalls.SAYS - says[3]) / 14.0, 0.0, 1.0)
-		var wide := maxf(ActText.width(says[1]) * 2.0, 200.0) + 28.0
-		var at := Vector2(camera.corner) + Vector2(GameData.PICTURE.x * 0.5, 14)
+		var small := 2.0 if ActText.width(says[1]) * 2.0 < camera.size.x - 16.0 else 1.0      # an upright phone
+		var wide := maxf(ActText.width(says[1]) * small, 200.0) + 28.0
+		var at := Vector2(camera.corner) + Vector2(camera.size.x * 0.5, 14)
 		c.draw_rect(Rect2(at - Vector2(wide * 0.5, 8), Vector2(wide, 54)), Color(GameData.COLOURS.line, 0.8 * shown))
-		for line: Array in [[says[0], 0, 3.0, says[2]], [says[1], 25, 2.0, GameData.COLOURS.ink]]:      # large enough for a phone
+		for line: Array in [[says[0], 0, 3.0, says[2]], [says[1], 25, small, GameData.COLOURS.ink]]:      # large enough for a phone
 			c.draw_set_transform(at + Vector2(0, line[1]), 0.0, Vector2(line[2], line[2]))
 			ActText.write(c, Vector2.ZERO, line[0], Color(line[3], shown), true)
 		c.draw_set_transform(Vector2.ZERO)

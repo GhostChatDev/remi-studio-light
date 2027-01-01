@@ -20,8 +20,12 @@ func _draw() -> void:
 				_big(Vector2(middle.x, 33), game.word("begin"), 1.0, col.goal if game.clock / 30 % 2 == 0 else col.ink)
 				ActText.write(self, Vector2(middle.x, 47), game.word("keys"), col.ink, true)
 				return
-			draw_rect(Rect2(0, 36, picture.x, 88), Color(col.line, 0.7))
-			_big(Vector2(middle.x, 46), ProjectSettings.get_setting("application/config/name"), 5.0, col.ink)
+			var name_: String = ProjectSettings.get_setting("application/config/name")
+			var two := _in_two(name_) if picture.x < GameData.PICTURE.x else PackedStringArray([name_])
+			var top := 36 if two.size() == 1 else 8
+			draw_rect(Rect2(0, top, picture.x, 124 - top), Color(col.line, 0.7))
+			for i in two.size():
+				_big(Vector2(middle.x, top + 10 + i * 34), two[i], 5.0 if two.size() == 1 else 3.0, col.ink)
 			_big(Vector2(middle.x, 86), game.word("begin"), 2.0, col.goal if game.clock / 30 % 2 == 0 else col.ink)
 			ActText.write(self, Vector2(middle.x, 108), game.word("keys"), col.soft, true)
 			if not GameCast.of("heroes").is_empty():
@@ -35,14 +39,14 @@ func _draw() -> void:
 			draw_rect(menu_box(), Color(col.line, 0.92))
 			for i in game.menu.size():
 				var word := game.menu_word(i)
-				_big(Vector2(middle.x, menu_box().position.y + 14 + i * LINE), "> %s <" % word if i == game.menu_at else word, 2.0, col.goal if i == game.menu_at else col.ink)
+				_big(Vector2(middle.x, menu_box().position.y + 14 + i * line()), "> %s <" % word if i == game.menu_at else word, 2.0, col.goal if i == game.menu_at else col.ink)
 	if game.room.shows_health(self):
 		return
 	var hero := game.room.hero
 	for i in ceili(hero.feel.max_hp / 2.0):              # one pip is two points
 		draw_rect(Rect2(10 + i * 14, 10, 12, 9), col.line)
 		draw_rect(Rect2(11 + i * 14, 11, 5 * clampi(hero.hp - i * 2, 0, 2), 7), col.health if hero.hp > 3 or game.clock / 8 % 2 == 0 else Color.WHITE)
-	_big(Vector2(middle.x, 10), game.room.tells(), 2.0, col.ink)
+	_big(Vector2(middle.x, tells_y(game.room.tells(), picture.x)), game.room.tells(), 2.0, col.ink)
 	if game.room.coins.all > 0:
 		GameCoins.coin(self, Vector2(picture.x - 18, 16), 6.0)
 		var many := game.room.coins.tells()
@@ -52,9 +56,30 @@ func _draw() -> void:
 		_big(Vector2(picture.x - 44, 78), "HITS", 2.0, col.goal)
 
 
+## The words of the room stand between health and coins; where they do not fit there, below.
+func tells_y(text: String, wide: float) -> float:
+	return 10.0 if (wide - ActText.width(text) * 2.0) * 0.5 > 16.0 + ceili(game.room.hero.feel.max_hp / 2.0) * 14 else 26.0
+
+
+## A low picture has its lines nearer to each other, or the first one is cut.
+func line() -> int:
+	return mini(LINE, (int(get_viewport_rect().size.y) - 18) / game.menu.size())
+
+
 func menu_box() -> Rect2:
-	var size := Vector2(240, 24 + LINE * game.menu.size())
+	var size := Vector2(240, 18 + line() * game.menu.size() + (6 if line() == LINE else 0))
 	return Rect2(((get_viewport_rect().size - size) * 0.5).floor(), size)
+
+
+## A long name on an upright phone: two lines of large letters are better than one of small ones.
+static func _in_two(text: String) -> PackedStringArray:
+	var best := PackedStringArray([text])
+	for i in text.length():
+		if text[i] == " " and ActText.width(text) > 80.0:
+			var two := PackedStringArray([text.left(i), text.substr(i + 1)])
+			if maxf(ActText.width(two[0]), ActText.width(two[1])) < Array(best).map(func(t: String) -> float: return ActText.width(t)).max():
+				best = two
+	return best
 
 
 ## Down: it gets dark, last of all round him.

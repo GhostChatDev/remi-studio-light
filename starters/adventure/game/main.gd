@@ -236,16 +236,23 @@ func _end(how: String) -> void:
 	TchPad.use("off")
 
 
+## Letters of this size, or smaller ones if the words would not fit: on a narrow screen nothing is cut.
+static func letters(text: String, size: float, room: float) -> int:
+	var wide := ThemeDB.fallback_font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(size)).x
+	return int(size * minf(1.0, room / maxf(wide, 1.0)))
+
+
 ## Drawn like everything else: flat, with the thin dark line.
 func _draw_hud() -> void:
 	var font := ThemeDB.fallback_font
 	var view := hud.size
-	var k := maxf(view.y / 720.0, 0.6)
+	var k := maxf(minf(view.y / 720.0, view.x / 640.0), 0.6)
 	var ink: Color = GameData.COLOURS.ink
-	var write := func(at: Vector2, text: String, size: int, colour: Color) -> void:
-		var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(size * k)).x
-		hud.draw_string_outline(font, at - Vector2(wide * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(size * k), int(maxf(size * 0.16, 5) * k), ink)
-		hud.draw_string(font, at - Vector2(wide * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, int(size * k), colour)
+	var write := func(at: Vector2, text: String, size: int, colour: Color, part: float = 0.94) -> void:
+		var big := letters(text, size * k, view.x * part)
+		var wide := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, big).x
+		hud.draw_string_outline(font, at - Vector2(wide * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, big, int(maxf(size * 0.16, 5) * k), ink)
+		hud.draw_string(font, at - Vector2(wide * 0.5, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, big, colour)
 	if mode == "show":
 		return
 	if mode == "title":
@@ -256,8 +263,8 @@ func _draw_hud() -> void:
 		if not TchPad.on_a_phone():
 			write.call(Vector2(view.x * 0.5, view.y * 0.93), GameData.WORDS.keys, 20, GameData.COLOURS.paper)
 		var ways := ["DOWN: ", "UP: "] if not TchPad.on_a_phone() else ["", ""]
-		write.call(Vector2(view.x * 0.25, view.y * 0.09), "%sEASY %s" % [ways[0], "ON" if GameComfort.easy else "OFF"], 26, GameData.COLOURS.paper)
-		write.call(Vector2(view.x * 0.75, view.y * 0.09), "%sCOLOURS %s" % [ways[1], GameComfort.COLOURS[_colours]], 26, GameData.COLOURS.paper)
+		write.call(Vector2(view.x * 0.25, view.y * 0.09), "%sEASY %s" % [ways[0], "ON" if GameComfort.easy else "OFF"], 26, GameData.COLOURS.paper, 0.46)
+		write.call(Vector2(view.x * 0.75, view.y * 0.09), "%sCOLOURS %s" % [ways[1], GameComfort.COLOURS[_colours]], 26, GameData.COLOURS.paper, 0.46)
 		if on_a_pc():
 			var next: String = " (next start)" if sharper() != (RenderingServer.get_current_rendering_method() == "forward_plus") else ""
 			write.call(Vector2(view.x * 0.5, view.y * 0.18), "LEFT: FSR 2.2 %s%s" % ["ON" if sharper() else "OFF", next], 22, GameData.COLOURS.paper)

@@ -30,7 +30,8 @@ func _physics_process(delta: float) -> void:
 	var hero := GameMain.hero
 	if hero == null:
 		return
-	fov = c.wide * (0.62 if GameMain.showing() else 1.0)
+	var view := get_viewport().get_visible_rect().size
+	fov = c.wide * (0.62 if GameMain.showing() else 1.0 if view.x >= view.y else 1.35)      # an upright phone sees more to the sides
 	var turn := Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
 	turn = (turn if absf(turn) > 0.2 else 0.0) + float(Input.is_physical_key_pressed(KEY_E)) - float(Input.is_physical_key_pressed(KEY_Q))
 	yaw -= deg_to_rad(turn * c.turn * delta)

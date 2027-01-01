@@ -5,6 +5,7 @@ extends RefCounted
 
 ## How much of the world one sees. A runner has to see far ahead, so it is larger than that of a room. The window (project.godot) follows by itself.
 const PICTURE: Vector2i = Vector2i(640, 360)        # after a change bake the place again: the first lines of place.gd
+const UPRIGHT: int = 480                             # px of its width on a phone held upright, enough to see what comes
 
 ## Of the words and the goal. Those of the hero, the foe and the place stand in hero_body.gd, foe_body.gd and place.gd.
 const COLOURS: Dictionary = {

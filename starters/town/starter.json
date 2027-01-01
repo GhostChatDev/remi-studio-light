@@ -1,7 +1,7 @@
 {
 	"says": "A 3D town to walk, made from a sentence: streets, stairs, bridges, letters to bring to the right doors before night. No fighting. Drawn like anime.",
 	"from": "adventure",
-	"without": ["AGENTS.md", "GUIDE.md", "game/foe.gd", "game/air.gd", "game/beam.gdshader", "game/lens.gdshader", "game/mirror.gdshader", "art/chest.glb", "tests/bot.gd", "tests/test_play.gd", "tests/test_rules.gd", "tools/film.gd"],
+	"without": ["AGENTS.md", "GUIDE.md", "game/foe.gd", "game/air.gd", "game/beam.gdshader", "game/lens.gdshader", "game/mirror.gdshader", "art/chest.glb", "tests/bot.gd", "tests/test_play.gd", "tests/test_rules.gd", "tests/test_upright.gd", "tools/film.gd"],
 	"kits": ["action", "home", "sound", "test", "touch"],
 	"slow": [],
 	"long": ["test_play"]

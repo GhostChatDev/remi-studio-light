@@ -5,6 +5,7 @@ extends RefCounted
 
 ## How much of the world one sees. The window (project.godot) is a whole multiple of it. ROOM must be at least as large.
 const PICTURE: Vector2i = Vector2i(480, 270)        # after a change bake the place again: the first lines of place.gd
+const UPRIGHT: int = 300                             # px of its width on a phone held upright
 
 ## Of the words and the goal. Those of the hero, the foe and the place stand in hero_body.gd, foe_body.gd and place.gd.
 const COLOURS: Dictionary = {

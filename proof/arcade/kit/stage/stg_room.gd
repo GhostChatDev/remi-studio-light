@@ -180,7 +180,8 @@ func _physics_process(_delta: float) -> void:
 	if not _by_hand:
 		var cam := get_viewport().get_camera_2d()
 		if cam != null:
-			_stand(Rect2(cam.get_screen_center_position() - Vector2(view.size) * 0.5, view.size))
+			var seen := minf(get_viewport().size.x, view.size.x) if get_viewport() is SubViewport else float(view.size.x)
+			_stand(Rect2(cam.get_screen_center_position() - Vector2(seen, view.size.y) * 0.5, view.size))      # an upright phone sees less of the width
 	_answer_step()
 	_tell()
 	for l in layers:

@@ -49,6 +49,7 @@ func _ready() -> void:
 	if not OS.has_feature("web") or JavaScriptBridge.get_interface("window").RemiPage == null:      # the page of Remi Studio has its own buttons for thumbs
 		TchPad.begin({"play": {"move": "cross", "buttons": GameData.THUMBS}, "menu": {"move": "cross", "buttons": [["A", "OK"]]}})
 		TchPad.use("off")
+		view.upright = GameData.UPRIGHT
 	add_child(comfort)
 	build()
 	if GameData.MUSIC != "":

@@ -44,7 +44,17 @@ func _ready() -> void:
 		if hero.sprite_frames.get_meta("painted", false):
 			hero.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		add_child(hero)
+	get_window().size_changed.connect(_turned)
+	_turned()
 	_new()
+
+
+## A phone held upright: larger words.
+func _turned() -> void:
+	var window := get_window()
+	var wants := Vector2i(540, 960) if window.size.y > window.size.x else Vector2i(960, 540)
+	if window.content_scale_size != wants:
+		window.content_scale_size = wants
 
 
 func _new() -> void:

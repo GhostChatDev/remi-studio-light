@@ -342,7 +342,7 @@ func _draw_face() -> void:
 	var view := _face.size
 	if view.y > view.x and _clock < TURN_STEPS:
 		var seen := clampf((TURN_STEPS - _clock) / 40.0, 0.0, 0.95)
-		var at := Vector2(view.x * 0.5, view.y * 0.24)                    # below hearts and coins, which stand along the top
+		var at := Vector2(view.x * 0.5, view.y * 0.66)                    # between the picture or the title above and the thumbs below
 		_plate(TURN, at, 15.0 * point, seen)
 		_write(TURN, at, 15.0 * point, seen)
 

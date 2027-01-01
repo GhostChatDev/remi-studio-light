@@ -17,6 +17,7 @@ func run() -> void:
 	await _test_smooth()
 	await _test_rooms()
 	await _test_fills()
+	await _test_upright()
 
 
 func _open(size: Vector2i) -> void:
@@ -126,6 +127,27 @@ func _test_fills() -> void:
 		view.fills = false
 		check(is_equal_approx(_part(), one) and view._picture.material == null, "%s: and back" % window)
 		await _close()
+	root.size = Vector2i(1366, 768)
+
+
+## A phone held upright: less of the width, all of it larger, and the hero stays in sight.
+func _test_upright() -> void:
+	root.size = Vector2i(390, 844)
+	await _open(Vector2i(480, 270))
+	view.fills = true
+	await frames(2)
+	var small := view._picture.size.y
+	check(view.size == Vector2i(480, 270), "whoever says nothing sees the whole width")
+	view.upright = 300
+	await _walk(60)
+	check(view.size == Vector2i(300, 270) and view.small.size == view.size and cam.size == view.size, "upright: picture and camera are 300 wide")
+	near(view._picture.size.y / small, 480.0 / 300.0, 0.02, "and so much larger")
+	check(_part() > 0.99 and Rect2(cam.view()).has_point(body.middle()), "it goes from side to side, and the hero is in it")
+	near((body.drawn_at().x - cam.position.x) / 300.0, 0.5 - 28.0 * 1.5 / 300.0, 0.02, "the camera stands round him")
+	root.size = Vector2i(844, 390)
+	await _walk(3)
+	check(view.size == Vector2i(480, 270) and cam.size == view.size, "the phone is turned: the whole width again")
+	await _close()
 	root.size = Vector2i(1366, 768)
 
 
