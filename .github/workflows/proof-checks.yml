@@ -1,0 +1,64 @@
+name: Proof Checks
+on:
+  push:
+  workflow_dispatch:
+concurrency:
+  group: proof-checks-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GODOT_VERSION: 4.7.2-stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Chapter links and chapter lists
+        run: node design/source/check-chapters.js
+      - name: All handbook tests
+        run: node --test design/source/*.test.js
+      - name: Install Godot (official Linux build)
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          rm godot.zip
+          godot --version
+      - name: A screen without a monitor, for the tests that count pixels
+        run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri)
+      - name: The connection of Light
+        run: node --test --test-concurrency=1 tests/light.test.mjs
+      - name: The tools
+        run: node --test tools/godot/tests/*.test.mjs tools/kit.test.mjs
+      - name: The web engine's build tool
+        run: python3 -m unittest discover tools/engine/tests
+  godot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      GODOT_VERSION: 4.7.2-stable
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install Godot (official Linux build)
+        run: |
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q godot.zip
+          mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          rm godot.zip
+          godot --version
+      - name: A screen without a monitor, for the tests that count pixels
+        run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri)
+      - name: Every Godot test
+        run: proof/run-tests.sh

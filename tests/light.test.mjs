@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { cache } from '../tools/godot/lib/files.mjs';
 import { promisify } from 'node:util';
 
 const HERE = fileURLToPath(new URL('..', import.meta.url));
@@ -225,7 +226,7 @@ func _init() -> void:
 	print("READ ", JSON.stringify(said))
 	quit()
 `);
-    const room = join(process.env.STUDIO_CACHE || join(tmpdir(), `godot-studio-${process.getuid?.() ?? 0}`), 'light-sprites');
+    const room = cache('light-sprites');      // where the tools themselves keep it: on a Linux desktop and on GitHub that is not the temporary folder
     const kit = join(room, readdirSync(room).find((d) => existsSync(join(room, d, 'ready'))));
     const r = spawnSync(process.env.GODOT || 'godot', ['--headless', '--path', kit, '-s', join(game, 'words.gd'), '--', join(studio, 'light', 'sprites.gd')], { encoding: 'utf8' });
     const said = JSON.parse(/^READ (.*)$/m.exec(r.stdout)?.[1] ?? assert.fail(r.stdout + r.stderr));

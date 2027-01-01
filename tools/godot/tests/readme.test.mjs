@@ -21,13 +21,14 @@ const toml = (text) => Object.fromEntries(text.trim().split(/\n(?=\[)/).map((par
   return [/^\[([\w.]+)\]$/.exec(head)[1], Object.fromEntries(lines.filter(Boolean).map((l) => { const [, k, v] = /^(\w+) = (.+)$/.exec(l); return [k, JSON.parse(v)]; }))];
 }));
 
+// This folder is Remi Studio Light: its apps start its own door, "remi" (mcp.mjs). A game made from it starts the full server (tests/light.test.mjs).
 const APPS = {
-  '.mcp.json': (t) => JSON.parse(t).mcpServers.godot,
-  '.cursor/mcp.json': (t) => JSON.parse(t).mcpServers.godot,
-  '.vscode/mcp.json': (t) => { const s = JSON.parse(t).servers.godot; assert.equal(s.type, 'stdio'); return s; },
-  '.codex/config.toml': (t) => toml(t)['mcp_servers.godot'],
-  '.gemini/settings.json': (t) => JSON.parse(t).mcpServers.godot,
-  'opencode.json': (t) => { const s = JSON.parse(t).mcp.godot; assert.deepEqual([s.type, Array.isArray(s.command)], ['local', true]); return { command: s.command[0], args: s.command.slice(1) }; },
+  '.mcp.json': (t) => JSON.parse(t).mcpServers.remi,
+  '.cursor/mcp.json': (t) => JSON.parse(t).mcpServers.remi,
+  '.vscode/mcp.json': (t) => { const s = JSON.parse(t).servers.remi; assert.equal(s.type, 'stdio'); return s; },
+  '.codex/config.toml': (t) => toml(t)['mcp_servers.remi'],
+  '.gemini/settings.json': (t) => JSON.parse(t).mcpServers.remi,
+  'opencode.json': (t) => { const s = JSON.parse(t).mcp.remi; assert.deepEqual([s.type, Array.isArray(s.command)], ['local', true]); return { command: s.command[0], args: s.command.slice(1) }; },
 };
 for (const [file, get] of Object.entries(APPS)) {
   test(`${file} starts the server from the folder of the project`, only, () => {
@@ -36,7 +37,7 @@ for (const [file, get] of Object.entries(APPS)) {
     assert.equal(command, 'node');
     assert.ok(args.every((a) => !/^([a-z]:|\/|~)/i.test(a)), 'no path of one machine');
     const got = spawnSync(process.execPath, args.map((a) => a.replace('${workspaceFolder}', join(STUDIO))), { cwd: STUDIO, input: '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}\n', encoding: 'utf8', timeout: 20_000 });
-    assert.equal(JSON.parse(got.stdout).result.serverInfo.name, 'godot-studio');
+    assert.equal(JSON.parse(got.stdout).result.serverInfo.name, 'remi-studio-light');
     assert.ok(readme.includes(`\`${file}\``), 'the README names it');
   });
 }
