@@ -16,5 +16,6 @@ description: Makes a small 2D or 3D Godot 4 game that plays, from a sentence, an
 8. More: `S add '{"what":"foe","name":"bat","like":"flyer","colour":"green"}'` (side-action); `S play_test` says too hard or too easy (not in blank and platform: there a test of your own plays the rules many times).
    Better pictures: `S sprites '{"file":"bodies/hero.glb","name":"hero","view":"side"}'` turns a 3D body with bones into 2D pictures, pixel or painted. The game stays 2D.
 9. A painted look? `S paint_place '{"what":"a deep forest at golden hour"}'` paints a place from words, `S paint_figure '{"what":"a ranger with a green coat"}'` a figure; both go into the game with a picture. Painted places are for a picture of 1920 x 1080; `art/places/<name>` has a walk scene to start from. Needs Python with Pillow, numpy, scipy.
+   Powers? `S element_hands '{"element":"ice"}'` (or water, fire, earth, wind, light, all): the hero's arm turns into it, a blade grows out of the fist, and it breaks on the foe.
 10. Commit the made files (Ghost Code: commit_made_files).
 11. Say in plain words what was made, how to play it, and what you did not check. Own names, looks and tunes only.

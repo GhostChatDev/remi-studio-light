@@ -6,7 +6,7 @@ From a sentence to a running game: `SKILL.md`. Commands: `node studio.mjs` (the 
 
 - Never write into this folder while making a game. Write into the game's folder.
 - A game has its own `AGENTS.md`: what to change where, and its full tool list (`node tools/godot/cli.mjs list`).
-- A kind of 2D game that `start_game` does not have: `game_plan` gives its plan and prompt. 2D pictures from a 3D body: `sprites`. A painted place or figure from words: `paint_place`, `paint_figure`.
+- A kind of 2D game that `start_game` does not have: `game_plan` gives its plan and prompt. 2D pictures from a 3D body: `sprites`. A painted place or figure from words: `paint_place`, `paint_figure`. Hands of ice, fire ...: `element_hands`.
 - Handbook: read sections, never whole chapters (tool `handbook`). The tables below are what it looks in.
 - Chapters name example games and pictures of the full studio (GhostChatDev/remi-2d-and-3d-studio). They are not here. `game_kit`, `make_image` and `playtest`, which some of them name, are no tools of this folder: use `start_game`, `sprites`, `check_game`.
 - Changing this studio: change it here. Its tests are listed in `README.md`.
@@ -37,6 +37,7 @@ From a sentence to a running game: `SKILL.md`. Commands: `node studio.mjs` (the 
 | Move and jump | 04 §1-2, 04 §7, 36 §1 | 21 §1-5 |
 | Hits, combos, shake, freeze | 04 §3, 04 §5, 36 §2-3 | 33 §4 |
 | Blade light, dust, cloth, sparks: one line | 36 §8-9 | |
+| Hand and arm of ice, water, fire, earth, wind, light; blade, breaking | 49 §1-2 | |
 | Camera | 04 §4, 36 §6 | 21 §5, 33 §2 |
 | Foes and bosses | 36 §4-5, 34 §4-5 | 34 §6 |
 | Levels | 11 §1-6, 36 §7 | 29 §2-4 |

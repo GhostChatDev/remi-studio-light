@@ -1,18 +1,18 @@
 # Contents: every section, its lines and its size
 
 **Do not read this whole file.** Start at AGENTS.md, then ask only for the chapter you need: `grep "^36" CONTENTS.md`. Open those lines and nothing else.
-The whole handbook is about 203,000 tokens; one job needs a small part of it. Sizes are estimates (4 characters = 1 token).
+The whole handbook is about 205,000 tokens; one job needs a small part of it. Sizes are estimates (4 characters = 1 token).
 Made by `node design/source/make-contents.js`. Do not edit by hand.
 
 ```
-00 = 00-START-HERE.md | whole file 3530 tokens | Start here: how to use the 2D and 3D Game Studio
-00 - | lines 11-63 | 1782 tokens | What is in the box
-00 - | lines 64-69 | 106 tokens | Setup, once (about 10 minutes)
-00 - | lines 70-83 | 569 tokens | Make a game (every game)
-00 - | lines 84-92 | 327 tokens | Golden rules for you
-00 - | lines 93-106 | 174 tokens | The order (short)
-00 - | lines 107-112 | 124 tokens | Reuse it for the next game
-00 - | lines 113-117 | 130 tokens | What Ghost Code cannot check for you
+00 = 00-START-HERE.md | whole file 3587 tokens | Start here: how to use the 2D and 3D Game Studio
+00 - | lines 11-64 | 1839 tokens | What is in the box
+00 - | lines 65-70 | 106 tokens | Setup, once (about 10 minutes)
+00 - | lines 71-84 | 569 tokens | Make a game (every game)
+00 - | lines 85-93 | 327 tokens | Golden rules for you
+00 - | lines 94-107 | 174 tokens | The order (short)
+00 - | lines 108-113 | 124 tokens | Reuse it for the next game
+00 - | lines 114-118 | 130 tokens | What Ghost Code cannot check for you
 
 01 = 01-GAME-BRIEF-TEMPLATE.md | whole file 3446 tokens | Game brief (template)
 01 §1 | lines 9-17 | 117 tokens | 1. Basics
@@ -714,4 +714,13 @@ Made by `node design/source/make-contents.js`. Do not edit by hand.
 48 §42 | lines 1126-1151 | 691 tokens | 42. Ball and aim games (mini golf, pool, pinball)
 48 §43 | lines 1152-1177 | 675 tokens | 43. Virtual pet
 48 §44 | lines 1178-1204 | 738 tokens | 44. Side-view hack-and-slash
+
+49 = 49-ELEMENT-HANDS.md | whole file 1948 tokens | 49. Hands that turn into ice, water, fire, earth, wind or light
+49 §1 | lines 7-43 | 685 tokens | 1. Use it
+49 §2 | lines 44-62 | 495 tokens | 2. What makes it strong
+49 §3 | lines 63-70 | 135 tokens | 3. Another ice, or a seventh matter
+49 §4 | lines 71-74 | 85 tokens | 4. Pixel heroes
+49 §5 | lines 75-81 | 132 tokens | 5. Check it with your eyes
+49 §6 | lines 82-94 | 270 tokens | 6. What goes wrong
+49 - | lines 95-97 | 29 tokens | Not proven
 ```

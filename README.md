@@ -10,6 +10,8 @@ Remi 2D and 3D Studio with only what makes games. About 80 MB.
 
 **Painted pictures from words:** `paint_place` paints a whole place (sky, far hills, trees, ground, weather, hour) and `paint_figure` a person or a frog that moves, ready for Godot, with a picture of each. Needs Python with Pillow, numpy and scipy.
 
+**Hands that turn into ice, water, fire, earth, wind or light:** `element_hands` puts them into a game: the arm becomes the matter, a blade grows out of the fist, and it breaks on the foe (chapter 49).
+
 **3D as the helper for 2D:** one command turns a 3D body with bones into flat pictures for a 2D game, as pixels or painted, from the side, from above or in all directions (tool `sprites`). Every picture has the same size, light and line, and a new move costs no drawing.
 
 ## How to use it
@@ -93,6 +95,7 @@ Read one section, never a whole chapter (tool `handbook`).
 | [45-PAINTED-DUEL-FORMULA.md](45-PAINTED-DUEL-FORMULA.md) | The formula of a whole painted duel adventure: duels won by balance, crowds, two heroes, the first minute, all with numbers |
 | [47-PAINT-TO-3D-AND-PIXEL.md](47-PAINT-TO-3D-AND-PIXEL.md) | One painted figure as a 3D file with bones and moves, or as pixel art: the formulas and two tools |
 | [48-2D-GAME-PLANS.md](48-2D-GAME-PLANS.md) | A plan with a ready prompt for each of 44 kinds of 2D games, from tower defense and farming to cards, quizzes and puzzles |
+| [49-ELEMENT-HANDS.md](49-ELEMENT-HANDS.md) | A hand and forearm that turn into ice, water, fire, earth, wind or light, the blade that grows out of the fist, and how each breaks on the foe |
 
 ## Licences
 What you may do with this studio: `LICENSE`, the same as in the full studio. The games you make with it are yours. Notices of other people's parts came along as they are: `tools/web/LICENSE.txt` and `COPYRIGHT.txt` (the Godot engine), `starters/sneak-shoot/art/OFL.txt` (a font).
