@@ -54,14 +54,14 @@ test('every row of AGENTS.md names real sections and stays small', () => {
   assert.ok(named_ > 90, `${named_} sections named`);
 });
 
-test('kits and example games in table A exist', () => {
+// The example games stay in the full studio, so table A has no column for them here.
+test('the kits in table A exist', () => {
   const arcade = path.join(ROOT, 'proof', 'arcade');
-  const games = rows.filter((r) => r.length === 4);
+  const first = agents.split(/^(?=## )/m).find((p) => p.startsWith('## A.'));
+  const games = first.split('\n').filter((l) => /^\| (?!Game \|)/.test(l)).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
   assert.equal(games.length, 12);
-  for (const [game, , kits, example] of games) {
+  for (const [game, , kits] of games) {
     for (const kit of kits.split(' ')) assert.ok(fs.existsSync(path.join(arcade, 'kit', kit)), `${game}: kit ${kit}`);
-    const place = example.match(/`([^`]+)`/)[1];
-    assert.ok(fs.existsSync(path.join(arcade, 'games', place)) || fs.existsSync(path.join(ROOT, place)), `${game}: ${place}`);
   }
 });
 

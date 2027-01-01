@@ -31,6 +31,7 @@ node --test design/source/*.test.js
 python3 -m unittest discover tools/engine/tests
 proof/run-tests.sh
 ```
+GitHub runs all of them on every push (`.github/workflows/proof-checks.yml`).
 
 ## The handbook
 Read one section, never a whole chapter (tool `handbook`).

@@ -23,7 +23,8 @@ func run() -> void:
 			if not (STRICT in text and "NOT CHECKED" in text):
 				loose.append(file.trim_prefix(root + "/"))
 	check(loud.is_empty(), "nobody asks for the word CI: other machines than ours set it too %s" % [loud])
-	check(asked >= 8 and loose.is_empty(), "each of the %d tests that need a screen says NOT CHECKED without one and is red on our build machine %s" % [asked, loose])
+	# 7 here: one more test that needs a screen belongs to an example game, and those stay in the full studio
+	check(asked >= 7 and loose.is_empty(), "each of the %d tests that need a screen says NOT CHECKED without one and is red on our build machine %s" % [asked, loose])
 
 	if OS.get_name() != "Linux":
 		print("NOT CHECKED: a machine without a screen, only Linux has one")
