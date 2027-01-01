@@ -72,7 +72,7 @@ test('every app that opens this folder starts the light door, and a new game kee
   }
   const { command, args } = JSON.parse(readFileSync(join(HERE, '.mcp.json'), 'utf8')).mcpServers.remi;
   const r = spawnSync(command, args, { cwd: HERE, encoding: 'utf8', input: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' });
-  assert.equal(JSON.parse(r.stdout.trim()).result.tools.length, 12);
+  assert.equal(JSON.parse(r.stdout.trim()).result.tools.length, 13);
 });
 
 test('the handbook answers, short', async () => {
@@ -258,6 +258,65 @@ func _init() -> void:
   });
 });
 
+describe('hands of ice, water, fire, earth, wind and light', () => {
+  const game = join(work, 'hands');
+  /** The same call through the other door. */
+  const mcp = async (given) => {
+    const child = spawn(process.execPath, [join(studio, 'mcp.mjs')], { cwd: game });
+    let out = '';
+    const answered = new Promise((done) => child.stdout.on('data', (d) => { out += d; if (/"id":2[,}].*\n/.test(out)) done(); }));
+    child.stdin.write(['{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18"}}', JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'element_hands', arguments: given } })].join('\n') + '\n');
+    await answered;                                            // the door goes when nobody stands before it any more, and its work with it
+    child.stdin.end();
+    return out.trim().split('\n').map(JSON.parse).find((m) => m.id === 2).result;
+  };
+  before(() => {
+    mkdirSync(game);
+    writeFileSync(join(game, 'project.godot'), 'config_version=5\n\n[application]\n\nconfig/name="Hands"\nconfig/features=PackedStringArray("4.7")\n');
+  });
+  test('the list names the six, through both doors, and needs nothing', async () => {
+    const plain = await door(work, ['element_hands']);
+    assert.equal(plain.ok, true, plain.text);
+    const other = await mcp({ element: 'list' });
+    for (const said of [plain.text, other.content[0].text]) for (const word of ['ice', 'water', 'fire', 'earth', 'wind', 'light', 'lava']) assert.match(said, new RegExp(`\\b${word}\\b`));
+  });
+  test('one call puts kit, sheets and a scene into a game and answers with a picture; the other door does the same', async () => {
+    const got = await door(game, ['element_hands', '{"element":"ice"}']);
+    assert.equal(got.ok, true, got.text);
+    assert.equal(got.pictures.length, 1);
+    assert.ok(statSync(got.pictures[0]).size > 40_000 && statSync(got.pictures[0]).size < 1_000_000, `${statSync(got.pictures[0]).size} bytes`);
+    if (process.env.PICTURES) copyFileSync(got.pictures[0], join(process.env.PICTURES, 'hands-ice.png'));
+    for (const file of ['kit/matter/mtr_hand.gd', 'kit/action/act_step.gd', 'kit/matter/sheets/ice.webp', 'element_hands.gd', 'element_hands.tscn']) assert.ok(existsSync(join(game, file)), file);
+    assert.match(got.text, /MtrHand\.wear/);
+    assert.match(got.text, /"points"/);                              // this game has neither a figure nor a sheet
+    const first = readFileSync(join(game, 'element_hands.gd'), 'utf8');
+    assert.match(first, /matter = "ice"/);
+    writeFileSync(join(game, 'element_hands.gd'), `${readFileSync(join(game, 'element_hands.gd'), 'utf8')}# mine\n`);
+    const again = await mcp({ element: 'fire' });
+    assert.equal(again.isError ?? false, false, again.content[0].text);
+    assert.match(again.content[0].text, /left as it is/);
+    assert.match(readFileSync(join(game, 'element_hands.gd'), 'utf8'), /# mine/);
+    assert.match(readFileSync(join(game, 'element_hands.gd'), 'utf8'), /matter = "ice"/);
+    writeFileSync(join(game, 'element_hands.gd'), first);              // as the tool wrote it: then it shows the matter that is asked for
+    const third = await door(game, ['element_hands', '{"element":"earth"}']);
+    assert.equal(third.ok, true, third.text);
+    assert.match(readFileSync(join(game, 'element_hands.gd'), 'utf8'), /matter = "earth"/);
+  });
+  test('a matter of its own is painted into the game and is worn', async () => {
+    const got = await door(game, ['element_hands', '{"element":"lava","like":"fire","tones":["#2a0a08","#a81c10","#ff5a1e","#ffb04a","#fff0c0"]}']);
+    assert.equal(got.ok, true, got.text);
+    assert.equal(JSON.parse(readFileSync(join(game, 'art', 'matter', 'lava.json'), 'utf8')).like, 'fire');
+    if (process.env.PICTURES) copyFileSync(got.pictures[0], join(process.env.PICTURES, 'hands-lava.png'));
+  });
+  test('what can not be made is said in plain words', async () => {
+    for (const [given, says] of [[{ element: 'cheese' }, /none of the six.*like=/s], [{ element: 'all', seed: 3 }, /one matter at a time/], [{ element: 'mud', like: 'earth', tones: ['brown'] }, /five colours/], [{ element: 'ice', like: 'fire' }, /new name/]]) {
+      const got = await door(game, ['element_hands', JSON.stringify(given)]);
+      assert.equal(got.ok, false, JSON.stringify(given));
+      assert.match(got.text, says);
+    }
+  });
+});
+
 test('without Godot it says the sentence that installs it', async () => {
   const bare = join(work, 'bare');
   mkdirSync(bare);
@@ -296,7 +355,7 @@ test('odd input is refused at once', async () => {
 
 test('the front page of the studio names its newest tools', () => {
   const page = readFileSync(join(HERE, 'AGENTS.md'), 'utf8');
-  for (const word of ['game_plan', 'sprites']) assert.ok(page.includes(word), word);
+  for (const word of ['game_plan', 'sprites', 'element_hands']) assert.ok(page.includes(word), word);
 });
 
 test('what is red stands first in a long answer', async () => {

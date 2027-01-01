@@ -154,7 +154,9 @@ async function look(ctx, { do: hands, count = 8, every = 20 }) {
       got = await theirs(ctx, 'game', 'strip', { count, every, do: presses });
     }
     const picture = await small(ctx, got.pictures[0], 'look');
-    return { text: `The running game, ${count} pictures, one every ${every} steps (60 steps are a second), with: ${presses.join(', ')}.\n${got.text}\nLOOK at the picture.${windowOf(project)}`, red: began.red || got.red, pictures: [picture] };
+    const red = began.red || got.red;
+    const why = red ? await theirs(ctx, 'game', 'errors', {}).then((r) => `RED, whatever the picture shows:\n${r.text}\n`, () => '') : '';
+    return { text: `${why}The running game, ${count} pictures, one every ${every} steps (60 steps are a second), with: ${presses.join(', ')}.\n${got.text}\nLOOK at the picture.${windowOf(project)}`, red, pictures: [picture] };
   } finally { await ctx.kept.end('game'); }
 }
 
@@ -359,6 +361,80 @@ async function paintFigure(ctx, { what, name, text }) {
   });
 }
 
+const MATTERS = { ice: 'long hewn crystal; snaps into shards that turn and lie down', water: 'smooth swollen tongue, two bows of it beside it; a skin that bulges, then a crown and drops', fire: 'torn tongues that lick back; a black crust that bursts along its glowing cracks', earth: 'broad blunt rock with moss; clods that fall short',
+  wind: 'strands wound round nothing, curls that peel off; torn arcs draw in and let a whirl go, with leaves', light: 'slim straight lance with rays beside it; a pane that flies apart in slivers' };
+
+/** The lines a game needs, for the hero it has: in a painted figure, in a baked sheet (side-action and what is built on it), or in pictures of its own. */
+function handLines(project, id, person) {
+  const wear = (more) => `hand = MtrHand.wear(self, "${id}"${more})`;
+  const hero = join(project, 'game', 'hero.gd');
+  const code = existsSync(hero) ? readFileSync(hero, 'utf8') : '';
+  if (/SprSkin\.wear\(self/.test(code)) {
+    const limbs = ['GameCombos', 'GameArts'].filter((c) => new RegExp(`\\b${c}\\.LIMB`).test(code)).map((c) => `not ${c}.LIMB.has(move)`).join(' and ');
+    return ['In game/hero.gd:',
+      '  var hand: MtrHand                                  with the other variables',
+      `  ${wear(`, {"stays": 50, "breaks": 3${limbs ? `, "with": func(move: String) -> bool: return ${limbs}` : ''}}`)}      at the end of _init()`,
+      `  hand.turns(1.0)${/\barm\b/.test(code) ? '\n  arm.drawn = true                                   and his own weapon is not seen any more' : ''}`,
+      ...(/func look_points/.test(code) ? ['  if hand != null and hand.blade > 0.0: p.tip = hand.tip()      in look_points(), after its first line: the light of the blow follows the new blade'] : []),
+      'stays: the blade shoots out in a blow and is gone 50 steps later. breaks: a blow of weight 3 or 4 breaks by itself on the foe. His own hit stop holds both, harm stays what it was.',
+      `The white star of a hit covers the breaking: make it small, "star": 0.35 in the "amount" of FEEL in game/data.gd ("amount": {"star": 0.35}, if there is none)${/GameImpact\.burst\(/.test(code) ? ', and  if hand == null:  before GameImpact.burst(...) in _row_done()' : ''}.`];
+  }
+  return [`In your fight: var hand := MtrHand.wear(hero, "${id}"${person ? '' : ', {"points": where, "tall": 220.0}'}) and hand.turns(1.0); in the step in which the blow lands hand.breaks_on(foe).`,
+    person ? 'hero wears the painted figure: nothing more to say.' : 'where: a function that gives elbow, wrist and fist in px of the sprite, as kit/matter/demo/mtr_show.gd does. A hero in a painted figure (paint_figure) needs no points. A pixel hero: handbook what="49 §4".',
+    'Your foe says how large he is: func box() -> Rect2. What the blow costs him is yours: MtrRules.harm(plain) is twice a plain one, if you want that.'];
+}
+
+/** Hands that turn into a matter: the kit, its sheets (painted anew when tones, seed or a new name ask for it), a scene to play, and a picture of the hand and of the breaking. */
+async function elementHands(ctx, { element = 'list', like, tones, seed }) {
+  if (element === 'list') return { text: `Say element=, one of the six or all. Each is another matter, not another colour:\n${Object.entries(MATTERS).map(([n, t]) => `${n}: ${t}`).join('\n')}\nYour own colours: tones= (five, dark to white). One of your own: a new name and like=, for example element="lava", like="fire", tones=["#2a0a08","#a81c10","#ff5a1e","#ffb04a","#fff0c0"].\nHow it is made and what goes wrong: handbook what="49".` };
+  const six = Object.keys(MATTERS);
+  needGodot();
+  const project = outside(ctx.project);
+  const id = idOf(element, '', 'ice');
+  const paints = Boolean(tones?.length || seed !== undefined || like);
+  const there = existsSync(join(project, 'art', 'matter', `${id}.json`));
+  if (id !== 'all' && !six.includes(id) && !there && !like) throw new Refusal(`"${id}" is none of the six (${six.join(', ')}). One of your own: say like= too, which of them it moves and breaks like, and tones=.`, 2);
+  if (id === 'all' && paints) throw new Refusal('tones=, seed= and like= are for one matter at a time.', 2);
+  if (like && six.includes(id) && like !== id) throw new Refusal(`${id} is painted like ${id}. Take a new name for one that is like ${like}.`, 2);
+  return alone(ctx, project, async () => {
+    await needKit(ctx, project, 'matter');
+    if (paints) await python(ctx, HOME, 'mtr_make.py', [id, '--out', join(project, 'art', 'matter'), ...(like ? ['--like', like] : []), ...(tones?.length ? ['--tones', tones.join(' ')] : []), ...(seed !== undefined ? ['--seed', String(seed)] : [])], 900_000);
+    const figures = join(project, 'art', 'figures');
+    const person = (existsSync(figures) ? readdirSync(figures).sort() : []).find((f) => { try { return JSON.parse(readFileSync(join(figures, f, 'figure.json'), 'utf8')).is === 'person'; } catch { return false; } });
+    const figure = person && existsSync(join(project, 'kit', 'paint')) ? `res://art/figures/${person}` : '';
+    const folder = existsSync(join(project, 'game')) ? 'game' : '.', res = `res://${folder === '.' ? '' : 'game/'}element_hands`;
+    const script = join(project, folder, 'element_hands.gd');
+    const scene = readFileSync(join(HOME, 'light', 'hands.gd'), 'utf8');
+    const bare = (text) => text.replace(/^(\t(?:matter|figure) = )".*?"/gm, '$1');        // what we write into it ourselves
+    const fresh = !existsSync(script) || bare(readFileSync(script, 'utf8')) === bare(scene);      // nobody changed it: it may show what was asked for now
+    if (fresh) {
+      mkdirSync(join(project, folder), { recursive: true });
+      writeFileSync(script, scene.replace('{{MATTER}}', id === 'all' ? 'ice' : id).replace('{{FIGURE}}', figure));
+      writeFileSync(join(project, folder, 'element_hands.tscn'), `[gd_scene load_steps=2 format=3]\n\n[ext_resource type="Script" path="${res}.gd" id="1"]\n\n[node name="ElementHands" type="Node2D"]\nscript = ExtResource("1")\n`);
+    }
+    const poses = figure && join(figures, person, 'poses.txt');
+    const blows = figure && !(existsSync(poses) && /^pose reed_[123]\./m.test(readFileSync(poses, 'utf8')));
+    if (blows) writeFileSync(poses, `${existsSync(poses) ? `${readFileSync(poses, 'utf8').trimEnd()}\n\n` : ''}${readFileSync(join(project, 'kit', 'matter', 'demo', 'blows.txt'), 'utf8')}`);
+    await ctx.godot(['--import'], { project, limit: 300_000 });
+    let picture, seen = `LOOK at the picture: ${id === 'all' ? 'each row' : 'above'} the hand, ${id === 'all' ? 'then' : 'below'} the breaking in five moments (it grew, it cracks, it breaks, it flies, it falls). Is the blade one piece with the arm? Is it told from the others without its colour?`;
+    if (canDraw()) {
+      const out = join(cache('light-pictures'), `hands-${process.pid}-${Date.now().toString(36)}.png`);
+      const said = await ctx.godot(['--fixed-fps', '60', `${res}.tscn`, '--', `matter=${id}`, `out=${out}`, ...(figure ? [`figure=${figure}`] : [])], { project, screen: true, limit: 600_000 });
+      if (!existsSync(out)) throw new Refusal(`The kit is in the game, but its scene did not run.\n${said.text.trim().split('\n').slice(-6).join('\n')}`);
+      picture = await small(ctx, out, 'hands');
+    } else {
+      const from = existsSync(join(project, 'art', 'matter', `${id}.webp`)) ? join(project, 'art', 'matter') : join(project, 'kit', 'matter', 'sheets');
+      picture = await sheet(ctx, (id === 'all' ? six : [id]).map((n) => join(from, `${n}.webp`)), 'hands');
+      seen = 'There is no screen here: the picture shows the painted sheets, not the running scene.';
+    }
+    return { text: [`Hands of ${id === 'all' ? 'all six' : id} are in the game: the kit matter${paints ? `, and art/matter/${id}, painted for this game` : ''}.`,
+      `Play ${res}.tscn: 1 to 6 another matter, space or a touch strikes, N night.${fresh ? '' : ' (You changed that scene, so it was left as it is.)'}`,
+      ...handLines(project, id === 'all' ? 'ice' : id, person),
+      ...(figure ? [`It is shown on your figure ${person}.${blows ? ` He has three new blows for a hand alone, sword_1 to sword_3 (art/figures/${person}/poses.txt): with those of a weapon the arm goes behind him.` : ''}`] : []),
+      seen, COMMIT].join('\n'), pictures: [picture] };
+  });
+}
+
 /** The plans for all kinds of 2D games: light/2D-GAMES.md, one section each. */
 const plans = () => readFileSync(PLANS, 'utf8').split(/^(?=## \d+\. )/m).slice(1).map((text) => {
   const [, number, title] = /^## (\d+)\. (.+)$/m.exec(text);
@@ -468,6 +544,9 @@ export const TOOLS = [
   { name: 'paint_figure', says: 'Paints a person or a frog from words as a figure that moves in Godot, with a picture of it. Under a minute.', long: true, run: paintFigure,
     args: { project: PROJECT, what: words('who in words: "a young woman ranger with a green coat and a red braid"'), name: words('its folder under art/figures; from what= if not said'), text: words('a whole figure.txt instead of words') },
     example: { what: 'an old man with a blue cape, a hat and a spear' } },
+  { name: 'element_hands', says: 'A hero whose hand and forearm turn into ice, water, fire, earth, wind or light, a blade of it that grows out of the fist, and the matter breaking on the foe: kit, painted sheets, a scene to play, a picture. Without element: the list.', long: true, run: elementHands,
+    args: { project: PROJECT, element: words('ice, water, fire, earth, wind, light, all, list, or a new name (with like=)'), tones: { type: 'array', items: 'string', says: 'five colours from the darkest to white, as #123a6b: its sheets are painted anew for this game (needs Python, about 2 minutes)' }, like: { type: 'string', says: 'for a new name: which of the six it is painted, moves and breaks like', one_of: Object.keys(MATTERS) }, seed: { type: 'integer', says: 'another one of the same kind', min: 0, max: 99999 } },
+    example: { element: 'ice' } },
   { name: 'game_plan', says: 'For every kind of 2D game a plan to build from: what to start with, rules, numbers, pictures, a ready prompt. Without kind: the list. Painted pictures: paint_place, paint_figure.', run: gamePlan,
     args: { kind: words('tower defense, farming, shooter ... or its number') }, example: { kind: 'tower defense' } },
   { name: 'handbook', says: 'How to make it well: words= finds, what= reads ("36 §2"), game= or job= says what to read.', run: handbook,
