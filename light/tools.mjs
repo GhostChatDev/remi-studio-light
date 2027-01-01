@@ -396,6 +396,7 @@ async function elementHands(ctx, { element = 'list', like, tones, seed }) {
   if (id !== 'all' && !six.includes(id) && !there && !like) throw new Refusal(`"${id}" is none of the six (${six.join(', ')}). One of your own: say like= too, which of them it moves and breaks like, and tones=.`, 2);
   if (id === 'all' && paints) throw new Refusal('tones=, seed= and like= are for one matter at a time.', 2);
   if (like && six.includes(id) && like !== id) throw new Refusal(`${id} is painted like ${id}. Take a new name for one that is like ${like}.`, 2);
+  if (tones?.length && (tones.length !== 5 || tones.some((t) => !/^#[0-9a-f]{6}$/i.test(t)))) throw new Refusal('tones= wants five colours from the darkest to white, as #123a6b.', 2);
   return alone(ctx, project, async () => {
     await needKit(ctx, project, 'matter');
     if (paints) await python(ctx, HOME, 'mtr_make.py', [id, '--out', join(project, 'art', 'matter'), ...(like ? ['--like', like] : []), ...(tones?.length ? ['--tones', tones.join(' ')] : []), ...(seed !== undefined ? ['--seed', String(seed)] : [])], 900_000);

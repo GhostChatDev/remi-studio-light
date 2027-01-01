@@ -33,6 +33,8 @@ jobs:
           godot --version
       - name: A screen without a monitor, for the tests that count pixels
         run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb libgl1-mesa-dri)
+      - name: What the painting tools need
+        run: python3 -m pip install --user --break-system-packages pillow numpy scipy
       - name: The connection of Light
         run: node --test --test-concurrency=1 tests/light.test.mjs
       - name: The tools
