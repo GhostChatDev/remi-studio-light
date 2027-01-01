@@ -148,8 +148,11 @@ func _new(kind: String, folder: String, title: String, wanted: Array = [], remi:
 		if file.begins_with("games") or file == ".gdignore":
 			_copy(home.path_join("tools/apps").path_join(file), folder.path_join("tools/apps").path_join(file))
 	for file in APPS:
-		if FileAccess.file_exists(home.path_join("light/game").path_join(file)) and not FileAccess.file_exists(folder.path_join(file)):
-			_copy(home.path_join("light/game").path_join(file), folder.path_join(file))
+		var app := home.path_join("light/game").path_join(file)         # a game starts its own copy of the tools; light/game has those files
+		if not FileAccess.file_exists(app):
+			app = home.path_join(file)
+		if FileAccess.file_exists(app) and not FileAccess.file_exists(folder.path_join(file)):
+			_copy(app, folder.path_join(file))
 	var facts := {"kind": kind, "godot": "%d.%d" % [Engine.get_version_info().major, Engine.get_version_info().minor], "kits": {}, "slow": starter.get("slow", []), "long": starter.get("long", []), "alone": starter.get("alone", [])}
 	for kit in kits:
 		for file in _files(home.path_join(KITS).path_join(kit)):

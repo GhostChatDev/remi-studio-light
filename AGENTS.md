@@ -1,5 +1,7 @@
 # Remi Studio Light: only what makes games
 
+**New project: one command.** Tool `start_game`, or with Godot 4.7: `godot --headless -s tools/studio.gd -- new side-action ../my-game "My Game"`.
+
 From a sentence to a running game: `SKILL.md`. Commands: `node studio.mjs` (the same tools over MCP: `mcp.mjs`).
 
 - Never write into this folder while making a game. Write into the game's folder.

@@ -1,2 +1,3 @@
 # A copy as one file leaves out what only a person looks at.
 shelf/demo/*.png export-ignore
+design/source/copy-of.txt export-subst
