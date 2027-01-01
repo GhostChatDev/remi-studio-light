@@ -1,4 +1,5 @@
 {
+	"label": "Run and shoot",
 	"says": "He runs over wet roofs at night and shoots in eight directions. Kettles that spit sparks, and a big one that steams at the end.",
 	"from": "side-action",
 	"without": ["tests/test_magic.gd", "tests/test_combos.gd", "GUIDE.md", "art/place", "art/foe", "game/foe_body.gd", "tests/test_rules.gd", "tests/bot.gd", "tests/test_armory.gd", "tests/test_signs.gd"],

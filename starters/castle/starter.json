@@ -1,4 +1,5 @@
 {
+	"label": "Castle rooms",
 	"says": "A small castle of joined rooms: find wings and claws, rest on a seat, and reach the light that was seen at the beginning.",
 	"from": "side-action",
 	"without": ["GUIDE.md", "art/place", "art/foe", "tests/test_rules.gd", "tests/test_armory.gd"],

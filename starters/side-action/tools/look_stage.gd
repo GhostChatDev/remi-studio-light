@@ -20,6 +20,9 @@ func _ready() -> void:
 	super()
 	start()
 	room.teaches = false                              # no buttons over his head
+	for foe in room.foes:                              # only the one of straw: a foe of the room who stands near would walk into the film
+		foe.free()
+	room.foes.clear()
 	ActJuice.calm = false
 	var hero := room.hero
 	hands = ActHands.new(hero)

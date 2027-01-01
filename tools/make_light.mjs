@@ -114,7 +114,9 @@ export function make(from, to = HERE) {
   const commit = git('rev-parse', 'HEAD').trim();
   const changed = git('status', '--porcelain', '--untracked-files=no').trim() !== '';
   const taken = any(TAKE), left = any(LEAVE);
-  const files = git('ls-files', '-z').split('\0').filter((f) => f && taken(f) && !left(f) && lstatSync(join(from, f)).isFile()).sort();
+  // A start that is one of the full studio's example games ("game" or "whole" in its starter.json) cannot be made here: those games are not taken along.
+  const example = (f) => { const at = join(from, 'starters', f.split('/')[1] ?? '', 'starter.json'); if (!f.startsWith('starters/') || !existsSync(at)) return false; const s = JSON.parse(readFileSync(at, 'utf8')); return !!(s.game || s.whole); };
+  const files = git('ls-files', '-z').split('\0').filter((f) => f && taken(f) && !left(f) && !example(f) && lstatSync(join(from, f)).isFile()).sort();
 
   const gone = MEND.find((m) => !files.includes(m.file));
   if (gone) throw new Error(`${gone.file} is not in the full studio any more. See MEND in tools/make_light.mjs.`);

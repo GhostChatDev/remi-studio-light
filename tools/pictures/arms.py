@@ -8,6 +8,8 @@ Python 3.9 or newer with Pillow and numpy. No network, no graphics card: the sam
 """
 import json
 import math
+import multiprocessing
+import os
 import re
 import sys
 
@@ -112,12 +114,32 @@ def paint(arm, ramps, degrees=0.0, size=0, scale=PX):
     return Image.fromarray(out)
 
 
+def turned(job):
+    """One weapon in all directions. A function of its own, so that several run at the same time."""
+    name, arm, ramps = job
+    return name, [paint(arm, ramps, k * 360 / WAYS, 0, PX * GRAIN) for k in range(WAYS)]
+
+
+def painted(book):
+    """All weapons in all directions, in the order of the book, one on each processor. Says which is done: it takes a minute or more."""
+    jobs = [(name, arm, book["ramps"]) for name, arm in book["arms"].items()]
+
+    def told(done):
+        for n, one in enumerate(done, 1):
+            print(f"ARMS: {one[0]}, {n} of {len(jobs)}", file=sys.stderr, flush=True)
+            yield one
+    if len(jobs) > 1 and (os.cpu_count() or 1) > 1:
+        with multiprocessing.Pool(min(os.cpu_count(), len(jobs))) as pool:
+            yield from told(pool.imap(turned, jobs))
+    else:
+        yield from told(map(turned, jobs))
+
+
 def bake(book, wide=3072):
     """(picture, what lies where): {"ways": 48, "grain": 2, "arms": {name: {"kind", "reach": px before the fist, "mouth": where a shot leaves a gun, "at": [[x, y, w, h, fist x, fist y], ...]}}}"""
     cells = []
-    for name, arm in book["arms"].items():
-        for k in range(WAYS):
-            im = paint(arm, book["ramps"], k * 360 / WAYS, 0, PX * GRAIN)
+    for name, turns in painted(book):
+        for k, im in enumerate(turns):
             box = im.getbbox()
             cells.append((name, k, im.crop(box), im.width // 2 - box[0], im.height // 2 - box[1]))
     cells.sort(key=lambda c: (-c[2].height, c[0], c[1]))

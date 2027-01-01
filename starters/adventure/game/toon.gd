@@ -66,6 +66,21 @@ static func strokes() -> CanvasLayer:
 	return coat
 
 
+## A file that does not say which way its faces look: each corner looks where its triangles do.
+static func _ways(at: PackedVector3Array, order: Variant) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	out.resize(at.size())
+	var ends: PackedInt32Array = order if order != null else PackedInt32Array(range(at.size()))
+	for k in range(0, ends.size() - 2, 3):
+		var a := at[ends[k]]
+		var way := (at[ends[k + 2]] - a).cross(at[ends[k + 1]] - a)      # Godot winds its faces clockwise
+		for c in 3:
+			out[ends[k + c]] += way
+	for k in out.size():
+		out[k] = out[k].normalized() if out[k].length_squared() > 0.0 else Vector3.UP
+	return out
+
+
 static func _join(all: Array, line: bool, paint: Dictionary) -> void:
 	var first: MeshInstance3D = all[0]
 	var key := "+".join(all.map(func(m: MeshInstance3D) -> String: return str(m.mesh.get_instance_id())))
@@ -86,7 +101,7 @@ static func _join(all: Array, line: bool, paint: Dictionary) -> void:
 				var from := points.size()
 				var painted: bool = a[Mesh.ARRAY_COLOR] != null and (was == null or was is BaseMaterial3D and was.vertex_color_use_as_albedo)
 				var at: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
-				var up: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+				var up: PackedVector3Array = a[Mesh.ARRAY_NORMAL] if a[Mesh.ARRAY_NORMAL] != null else _ways(at, a[Mesh.ARRAY_INDEX])
 				if m.skin == null:                   # what no bone carries keeps its place
 					at = m.transform * at
 					var turn := Transform3D(m.transform.basis.inverse().transposed(), Vector3.ZERO)
