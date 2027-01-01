@@ -1,6 +1,6 @@
 // The tools of Remi Studio Light, the same for both doors (studio.mjs and mcp.mjs). Each one hands its work to a tool of the studio
 // (tools/godot/tools); nothing is done anew here. A game has the full list of those for itself: node tools/godot/cli.mjs list
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, readlinkSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { understand } from '../tools/godot/lib/args.mjs';
@@ -11,8 +11,10 @@ import { Kept } from '../tools/godot/lib/kept.mjs';
 import { load } from '../tools/godot/lib/registry.mjs';
 import { killAll } from '../tools/godot/lib/run.mjs';
 import { Refusal, cut } from '../tools/godot/lib/words.mjs';
+import { figureText, placeText, presets, python, walkScene } from './paint.mjs';
 
 export const HOME = fileURLToPath(new URL('..', import.meta.url)).replace(/[\\/]$/, '');
+const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const SHEET = join(HOME, 'light', 'sheet.gd');
 const DYE = join(HOME, 'light', 'dye.gd');
 const SPRITES = join(HOME, 'light', 'sprites.gd');
@@ -21,6 +23,7 @@ const HUES = { red: 0, orange: 0.07, yellow: 0.14, green: 0.33, teal: 0.48, blue
 const BIG = 1_000_000;                       // bytes a picture may have (Ghost Code looks at nothing bigger)
 const COMMIT = 'Made files stay only after they are committed: in Ghost Code commit_made_files, else git add -A && git commit (in a folder without git: git init first).';
 const PROJECT = { type: 'string', says: 'the folder of the game; the one you stand in if not said' };
+const PAINT_TOO = 'A painted look? paint_place paints a place from words, paint_figure a person or a frog; both put it into the game, with a picture.';
 process.env.PYTHONDONTWRITEBYTECODE = '1';   // nothing is ever written beside the studio's own files
 
 let studio;
@@ -92,7 +95,7 @@ function sign(folder) {
 async function startGame(ctx, { kind, folder = '.', title, kits }) {
   if (!kind) {
     const list = await theirs(ctx, 'studio', 'kinds');
-    return { text: `Say kind= (and folder=, title=). Kinds of game:\n${list.text}` };
+    return { text: `Say kind= (and folder=, title=). Kinds of game:\n${list.text}\n${PAINT_TOO}` };
   }
   needGodot();
   const home = outside(resolve(ctx.cwd, folder));
@@ -103,7 +106,7 @@ async function startGame(ctx, { kind, folder = '.', title, kits }) {
   });
   if (got.red) return got;
   const lines = got.text.split('\n').filter((l) => !/^(ok |NEW:| {2})/.test(l));
-  return { text: `${lines.join('\n').trim()}\nThe game is in ${home} and can be played. Its AGENTS.md says what to change where.\nNext: check_game, then look.\n${COMMIT}` };
+  return { text: `${lines.join('\n').trim()}\nThe game is in ${home} and can be played. Its AGENTS.md says what to change where.\nNext: check_game, then look.\n${PAINT_TOO}\n${COMMIT}` };
 }
 
 async function checkGame(ctx, { words }) {
@@ -267,6 +270,83 @@ async function sprites(ctx, { file, name, look: style = 'pixel', view = 'side', 
   });
 }
 
+/** A kit that the painting needs goes into the game, once. */
+async function needKit(ctx, project, kit) {
+  if (existsSync(join(project, 'kit', kit))) return;
+  const got = await theirs(ctx, 'studio', 'kit_add', { kit });
+  if (got.red) throw new Refusal(got.text);
+}
+
+const idOf = (name, words, otherwise) => {
+  const id = name ?? otherwise;
+  if (!/^[a-z][a-z0-9_]*$/.test(id)) throw new Refusal('name= is small letters, numbers and _: forest, ranger.', 2);
+  return id;
+};
+
+async function paintPlace(ctx, { what, name, text, level }) {
+  needGodot();
+  const project = outside(ctx.project);
+  const id = idOf(name, what ?? '', placeText(what ?? '', presets(HOME)).scene);
+  const folder = join(project, 'art', 'places', id);
+  const there = existsSync(join(folder, 'place.txt'));
+  if (!what && !text && !there) throw new Refusal('Say what= in words ("a deep forest at golden hour with fireflies"), or text= (a whole place.txt).', 2);
+  return alone(ctx, project, async () => {
+    await needKit(ctx, project, 'world');
+    const made = placeText(what ?? '', presets(HOME));
+    mkdirSync(folder, { recursive: true });
+    if (text || what) writeFileSync(join(folder, 'place.txt'), text ?? made.place);
+    if (level) writeFileSync(join(folder, 'level.txt'), level);
+    else if (!existsSync(join(folder, 'level.txt'))) writeFileSync(join(folder, 'level.txt'), made.level);
+    const said = await python(ctx, HOME, 'place.py', ['paint', folder], 600_000);
+    const notes = said.split('\n').filter((l) => /^\s+- /.test(l)).slice(0, 4);
+    const res = `res://art/places/${id}`;
+    const scene = walkScene(HOME, project, id);
+    await ctx.godot(['--import'], { project, limit: 300_000 });
+    let picture, seen = 'The picture shows the place as the game shows it, at three spots.';
+    if (canDraw()) {
+      const out = join(cache('light-pictures'), `place-${process.pid}-${Date.now().toString(36)}`);
+      await ctx.godot(['--fixed-fps', '60', scene, '--', `shots=${out}`], { project, screen: true, limit: 600_000 });
+      const shots = existsSync(out) ? readdirSync(out).filter((f) => f.endsWith('.png')).sort() : [];
+      if (shots.length) picture = await sheet(ctx, ['--fit', ...shots.map((f) => join(out, f))], 'place');
+    }
+    if (!picture) {      // no screen: the painted parts, one under the other
+      await python(ctx, HOME, 'place.py', ['sheet', folder], 300_000);
+      picture = await sheet(ctx, [join(folder, 'sheet.jpg')], 'place');
+      rmSync(join(folder, 'sheet.jpg'), { force: true });
+      seen = 'There is no screen here: the picture shows the painted parts, not the place put together.';
+    }
+    return { text: [`A painted place is in art/places/${id}: sky, layers, ground, things and weather, ready for Godot.`,
+      `See it move: ${scene} is a scene in which one runs and jumps in it (arrows, space). In your own code: place = WldPlace.open(view.world, "${res}"), with view = ActPixelView.new(Vector2i(1920, 1080)); the ground is place.ground.`,
+      `Change it: a word in art/places/${id}/place.txt or level.txt, then paint_place name="${id}" again (every word it knows: ${PYTHON} tools/pictures/place.py words, in the studio).`,
+      ...(made.lost.length && what && !text ? [`Words I did not use: ${made.lost.join(', ')}. Write them into place.txt if they matter.`] : []),
+      ...notes, seen, 'LOOK at the picture.', COMMIT].join('\n'), pictures: [picture] };
+  });
+}
+
+async function paintFigure(ctx, { what, name, text }) {
+  needGodot();
+  const project = outside(ctx.project);
+  const id = idOf(name, '', 'hero');
+  const folder = join(project, 'art', 'figures', id);
+  const file = join(folder, 'figure.txt');
+  if (!what && !text && !existsSync(file)) throw new Refusal('Say what= in words ("a young woman ranger with a green coat and a red braid"), or text= (a whole figure.txt).', 2);
+  return alone(ctx, project, async () => {
+    await needKit(ctx, project, 'paint');
+    const made = figureText(what ?? '');
+    mkdirSync(folder, { recursive: true });
+    if (text || what) writeFileSync(file, text ?? made.text);
+    const picture = join(cache('light-pictures'), `figure-${process.pid}-${Date.now().toString(36)}.png`);
+    await python(ctx, HOME, 'pnt_make.py', [file, '--sheet', picture], 600_000);
+    await ctx.godot(['--import'], { project, limit: 300_000 });
+    const res = `res://art/figures/${id}`;
+    return { text: [`A painted figure is in art/figures/${id}, ready for Godot.`,
+      `A hero, foe or villager of kit action wears it in one line, and it moves: PntSkin.wear(hero, "${res}"). The walk scene of paint_place wears it by itself.`,
+      `Change it: a line in art/figures/${id}/figure.txt, then paint_figure name="${id}" again (every word: ${PYTHON} tools/pictures/pnt_make.py words, in the studio).`,
+      ...(made.lost.length && what && !text ? [`Words I did not use: ${made.lost.join(', ')}. Write them into figure.txt if they matter.`] : []),
+      'LOOK at the picture: four sides, the face, the paint.', COMMIT].join('\n'), pictures: [await small(ctx, picture, 'figure')] };
+  });
+}
+
 /** The plans for all kinds of 2D games: light/2D-GAMES.md, one section each. */
 const plans = () => readFileSync(PLANS, 'utf8').split(/^(?=## \d+\. )/m).slice(1).map((text) => {
   const [, number, title] = /^## (\d+)\. (.+)$/m.exec(text);
@@ -322,12 +402,12 @@ export function findPlans(kind, all = plans()) {
 function gamePlan(ctx, { kind }) {
   const all = plans();
   const names = all.map((p) => `${p.number}. ${p.title}`).join('\n');
-  if (!kind) return { text: `Say kind=, by name or number. A plan for each kind of 2D game, ready to build from:\n${names}` };
+  if (!kind) return { text: `Say kind=, by name or number. A plan for each kind of 2D game, ready to build from:\n${names}\n${PAINT_TOO}` };
   const found = findPlans(kind, all);
   if (!found.length) return { text: `No plan has the words "${kind.slice(0, 80)}". Take the nearest by its number; if none is near, start_game kind blank is an empty 2D game to begin with. There is:\n${names}`, red: true };
   const [best, next] = found;
   const others = found.slice(1, 5).filter((b) => b.n > 30).map((b) => `${b.p.number}. ${b.p.title}`);
-  if (best.sure && best.n >= 60 && (!next || best.n === 100 || best.n - next.n > 4)) return { text: best.p.text + (others.length ? `\n\nAlso near: ${others.join('; ')}.` : '') };
+  if (best.sure && best.n >= 60 && (!next || best.n === 100 || best.n - next.n > 4)) return { text: `${best.p.text}${others.length ? `\n\nAlso near: ${others.join('; ')}.` : ''}\n\n${PAINT_TOO}` };
   return { text: `Several plans fit "${kind.slice(0, 80)}". Take the one that fits best and ask again with its number:\n${found.slice(0, 5).map((b) => `${b.p.number}. ${b.p.title}: ${b.p.line}`).join('\n')}` };
 }
 
@@ -348,7 +428,7 @@ function help(ctx, { tool }) {
 
 const words = (says) => ({ type: 'string', says });
 export const TOOLS = [
-  { name: 'start_game', says: 'Makes a small whole game that plays, in an empty folder. Without kind: the kinds there are.', long: true, run: startGame,
+  { name: 'start_game', says: 'Makes a small whole game that plays, in an empty folder. Without kind: the kinds there are. Painted look: paint_place, paint_figure.', long: true, run: startGame,
     args: { kind: words('blank (empty, for any kind of game_plan), platform (run and jump, no fight), side-action, castle, duel, endless-run, run-shoot, jazz, adventure (3D), sneak-shoot (3D), town (3D)'), folder: words('empty, or with only README, licence, .gitignore; this one if not said'), title: words('name of the game'), kits: { type: 'array', items: 'string', says: 'more kits than the kind has' } },
     example: { kind: 'side-action', folder: '.', title: 'My Game' } },
   { name: 'check_game', says: 'Imports the game, reads all its code and runs all its tests. After every change.', long: true, run: checkGame, args: { project: PROJECT, words: words('only tests with one of these words in their path') }, example: {} },
@@ -370,7 +450,13 @@ export const TOOLS = [
       moves: { type: 'array', items: 'string', says: 'only these moves; all if not said' }, turn: { type: 'integer', says: 'degrees, if he looks the wrong way: 180 when he shows his back in view front, -90 when he looks right there, 90 when left', min: -180, max: 180 }, bright: { type: 'integer', says: 'percent, 100; 160 for a 3D file that comes out too dark', min: 40, max: 250 },
       line: { type: 'number', says: 'painted: how thick the line around is, 1; 0 for none', min: 0, max: 4 }, replace: { type: 'boolean', says: 'true: over pictures of this name that another tool made' } },
     example: { file: 'bodies/hero.glb', name: 'hero', look: 'pixel', view: 'side', height: 64 } },
-  { name: 'game_plan', says: 'For every kind of 2D game a plan to build from: what to start with, rules, numbers, pictures, a ready prompt. Without kind: the list.', run: gamePlan,
+  { name: 'paint_place', says: 'Paints a place for a 2D game from words (scene, hour, weather): sky, layers, ground and things, ready for Godot, with a picture. About 2 minutes.', long: true, run: paintPlace,
+    args: { project: PROJECT, what: words('the place in words: "a deep forest at golden hour with fireflies"'), name: words('its folder under art/places; from what= if not said'), text: words('a whole place.txt instead of words'), level: words('a whole level.txt: where the ground goes and what stands on it') },
+    example: { what: 'a misty forest at dawn' } },
+  { name: 'paint_figure', says: 'Paints a person or a frog from words as a figure that moves in Godot, with a picture of it. Under a minute.', long: true, run: paintFigure,
+    args: { project: PROJECT, what: words('who in words: "a young woman ranger with a green coat and a red braid"'), name: words('its folder under art/figures; from what= if not said'), text: words('a whole figure.txt instead of words') },
+    example: { what: 'an old man with a blue cape, a hat and a spear' } },
+  { name: 'game_plan', says: 'For every kind of 2D game a plan to build from: what to start with, rules, numbers, pictures, a ready prompt. Without kind: the list. Painted pictures: paint_place, paint_figure.', run: gamePlan,
     args: { kind: words('tower defense, farming, shooter ... or its number') }, example: { kind: 'tower defense' } },
   { name: 'handbook', says: 'How to make it well: words= finds, what= reads ("36 §2"), game= or job= says what to read.', run: handbook,
     args: { project: PROJECT, words: words('find sections with these words'), what: words('sections to read: "36 §2"'), game: words('a kind of game'), job: words('a job: camera, saves, sound ...'), from: { type: 'integer', says: 'go on at this line', min: 1 } },

@@ -71,7 +71,7 @@ test('every app that opens this folder starts the light door, and a new game kee
   }
   const { command, args } = JSON.parse(readFileSync(join(HERE, '.mcp.json'), 'utf8')).mcpServers.remi;
   const r = spawnSync(command, args, { cwd: HERE, encoding: 'utf8', input: '{"jsonrpc":"2.0","id":1,"method":"tools/list"}\n' });
-  assert.equal(JSON.parse(r.stdout.trim()).result.tools.length, 10);
+  assert.equal(JSON.parse(r.stdout.trim()).result.tools.length, 12);
 });
 
 test('the handbook answers, short', async () => {

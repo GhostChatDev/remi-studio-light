@@ -8,6 +8,8 @@ Remi 2D and 3D Studio with only what makes games. About 80 MB.
 
 **Any other kind of 2D game:** there is a plan with a ready prompt for 44 kinds, from tower defense and farming to card games, puzzles and quizzes (`light/2D-GAMES.md`, tool `game_plan`). It is not a finished game: it is what a coding app needs to build one.
 
+**Painted pictures from words:** `paint_place` paints a whole place (sky, far hills, trees, ground, weather, hour) and `paint_figure` a person or a frog that moves, ready for Godot, with a picture of each. Needs Python with Pillow, numpy and scipy.
+
 **3D as the helper for 2D:** one command turns a 3D body with bones into flat pictures for a 2D game, as pixels or painted, from the side, from above or in all directions (tool `sprites`). Every picture has the same size, light and line, and a new move costs no drawing.
 
 ## How to use it
