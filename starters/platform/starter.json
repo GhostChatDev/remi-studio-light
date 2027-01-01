@@ -1,4 +1,5 @@
 {
+	"label": "Platformer rooms",
 	"says": "Side view, run and jump, nobody fights: three rooms made of text with spikes, a lever, a door and lights. For jumping, puzzle and quiet games.",
 	"kits": ["action", "sound", "touch", "test"]
 }

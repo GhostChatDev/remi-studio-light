@@ -1,4 +1,5 @@
 {
+	"label": "Endless runner",
 	"says": "He runs by himself, faster and faster: one jumps and cuts. The way is glued of pieces and never ends.",
 	"from": "side-action",
 	"without": ["tests/test_magic.gd", "tests/test_combos.gd", "GUIDE.md", "art/place", "tests/test_rules.gd", "tests/test_armory.gd", "tests/test_signs.gd"],

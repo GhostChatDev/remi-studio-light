@@ -1,8 +1,8 @@
 {
  "studio": "Remi 2D and 3D Studio",
- "commit": "f533b6ae4a33d602dd89cbb01473790f9458a193",
+ "commit": "b878a1303c8d885e254c7eb9cab94827e13e30f2",
  "uncommitted_changes": false,
- "bytes": 56752878,
+ "bytes": 56765814,
  "files": [
   ".codex/config.toml",
   ".cursor/mcp.json",
@@ -1666,10 +1666,12 @@
   "starters/adventure/project.godot",
   "starters/adventure/starter.json",
   "starters/adventure/tests/bot.gd",
+  "starters/adventure/tests/test_bits.gd",
   "starters/adventure/tests/test_comfort.gd",
   "starters/adventure/tests/test_play.gd",
   "starters/adventure/tests/test_rules.gd",
   "starters/adventure/tests/test_upright.gd",
+  "starters/adventure/tests/test_ways.gd",
   "starters/adventure/tools/film.gd",
   "starters/blank/.gitignore",
   "starters/blank/AGENTS.md",

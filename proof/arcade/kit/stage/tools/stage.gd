@@ -19,6 +19,10 @@ func _run() -> void:
 		printerr("STAGE: place=<a script with static func place()> and out=<path without ending> or look=<picture>")
 		quit(1)
 		return
+	if not (script is GDScript and script.can_instantiate()):        # Godot has said above which line it cannot read; without this it would wait for ever
+		printerr("STAGE: ERROR: %s cannot be read, see the line that Godot names above" % o.place)
+		quit(1)
+		return
 	var start := Time.get_ticks_msec()
 	var made := StgBake.bake(script.place())
 	for p: String in made.problems:

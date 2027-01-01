@@ -18,7 +18,8 @@ extends SceneTree
 ##   godot --headless -s tools/studio.gd -- hero knight comet=../knight-hero.json first      in a side-action game: a hero that Comet Kit made (tools/comet.gd);
 ##                                                                                  first: he is the one who plays when the game begins
 ## `check` also works inside a game: every game gets its own copy of this file. With words only the tests with one of them in their path run.
-## Tests that take a minute (kit.json or starter.json, "slow") run only when a word names them. Those of many seconds ("long") begin first.
+## Tests that take a minute (kit.json or starter.json, "slow") run only when a word names them. Those of many seconds ("long") begin first. Those that can not
+## run beside one another (starter.json, "alone": they open the same network port) run after the rest, one at a time.
 ## Code of others in addons/ is imported, but not read or tested here: it is not ours to judge.
 ## Exit code: 0 all good, 1 something is red or refused, 2 the command was not understood.
 
@@ -119,6 +120,17 @@ func _new(kind: String, folder: String, title: String, wanted: Array = [], remi:
 		for file in _files(home.path_join("starters").path_join(root)) if root != "" else []:
 			if root == kind or not starter.get("without", []).any(func(w: String) -> bool: return file.begins_with(w)):
 				layers[file] = home.path_join("starters").path_join(root)
+	var example: String = starter.get("game", "")                # a template: one of our example games in games/, as it is
+	var whole: String = starter.get("whole", "")                 # or one of our small projects as a whole
+	if example != "" or whole != "":
+		if example != "":
+			blanks.merge(_about(starter))
+		var why := _lay("proof/arcade/games/" + example, folder.path_join("games").path_join(example)) if example != "" else _lay(whole, folder)
+		if why != "":
+			return _no(why)
+		if whole != "":
+			_name(folder, title)
+		_plain(folder.path_join("games").path_join(example) if example != "" else folder, starter, title)
 	for file: String in layers:
 		if file == ".gitignore" and FileAccess.file_exists(folder.path_join(file)):
 			_join(folder.path_join(file), layers[file].path_join(file))
@@ -138,10 +150,14 @@ func _new(kind: String, folder: String, title: String, wanted: Array = [], remi:
 	for file in APPS:
 		if FileAccess.file_exists(home.path_join("light/game").path_join(file)) and not FileAccess.file_exists(folder.path_join(file)):
 			_copy(home.path_join("light/game").path_join(file), folder.path_join(file))
-	var facts := {"kind": kind, "godot": "%d.%d" % [Engine.get_version_info().major, Engine.get_version_info().minor], "kits": {}, "slow": starter.get("slow", []), "long": starter.get("long", [])}
+	var facts := {"kind": kind, "godot": "%d.%d" % [Engine.get_version_info().major, Engine.get_version_info().minor], "kits": {}, "slow": starter.get("slow", []), "long": starter.get("long", []), "alone": starter.get("alone", [])}
 	for kit in kits:
 		for file in _files(home.path_join(KITS).path_join(kit)):
 			_copy(home.path_join(KITS).path_join(kit).path_join(file), folder.path_join("kit").path_join(kit).path_join(file))
+		if kit == "sound" and starter.has("songs"):
+			var why := _songs(folder.path_join("kit/sound"), starter.songs)
+			if why != "":
+				return _no(why + " The game is not whole: take the folder away and try again")
 		var about := _json(home.path_join(KITS).path_join(kit).path_join("kit.json"))
 		facts.kits[kit] = {"version": about.get("version", "0"), "sha256": _hash(folder.path_join("kit").path_join(kit))}
 		facts.slow += about.get("slow", [])
@@ -163,6 +179,89 @@ func _new(kind: String, folder: String, title: String, wanted: Array = [], remi:
 		_store(folder.path_join(".godot/studio_import.txt"), _imports(folder))
 	print("\nNEW: \"%s\" can be played, after %.0f s. Next:\n  cd \"%s\"\n  godot                                              plays it\n  godot --headless -s tools/studio.gd -- check       all its tests, %s\n  read AGENTS.md there: it says what to change where" % [title, (Time.get_ticks_msec() - began) / 1000.0, folder, LONG])
 	return 0
+
+
+## What AGENTS.md of a template says of its game.
+func _about(starter: Dictionary) -> Dictionary:
+	var rows := Array(starter.where).map(func(row: Array) -> String: return "| %s |" % " | ".join(row))
+	return {"{{game}}": starter.game, "{{says}}": starter.says, "{{where}}": "\n".join(rows), "{{read}}": starter.read, "{{chapter}}": (starter.read as String).left(2)}
+
+
+## Lays one of our games, the folder `way` of the studio, into `to`. A copy of the studio as one file has none of the games' pictures and sounds, but the paper
+## that Godot keeps beside each (.import) names them: these come from our own GitHub, of the same commit. Returns what went wrong.
+func _lay(way: String, to: String) -> String:
+	var files := _files(home.path_join(way)).filter(func(f: String) -> bool: return not (f.begins_with("shots/") or f.begins_with("gallery/")))
+	var gone := files.filter(func(f: String) -> bool: return f.ends_with(".import") and not f.trim_suffix(".import") in files).map(func(f: String) -> String: return f.trim_suffix(".import"))
+	var why := _fetch(way, to, gone)
+	if why != "":
+		return why
+	for file: String in files:
+		_copy(home.path_join(way).path_join(file), to.path_join(file))
+	return ""
+
+
+## A template takes of the kit's music only the tunes its game plays ("songs" in starter.json): all of them are 7 MB. Where a copy of the studio as one file
+## has only the text of such a tune, its sound is fetched.
+func _songs(to: String, wanted: Array) -> String:
+	var way := KITS.path_join("sound")
+	var gone: Array = []
+	for pair: Array in [["songs", [".wav", ".wav.import"]], ["bands", [".res"]]]:
+		for text: String in _files(home.path_join(way).path_join(pair[0])).filter(func(f: String) -> bool: return f.ends_with(".txt")):
+			var tune := text.trim_suffix(".txt")
+			for end: String in pair[1]:
+				var file: String = pair[0].path_join(tune + end)
+				if not tune in wanted:
+					DirAccess.remove_absolute(to.path_join(file))
+				elif not FileAccess.file_exists(home.path_join(way).path_join(file)):
+					gone.append(file)
+	return _fetch(way, to, gone)
+
+
+## Fetches files of `way`, which this copy of the studio lacks, into `to`: all of them, or nothing comes there.
+func _fetch(way: String, to: String, gone: Array) -> String:
+	if gone.is_empty():
+		return ""
+	var note := RegEx.create_from_string("(?m)^commit: ([0-9a-f]{40})$").search(FileAccess.get_file_as_string(home.path_join("design/source/copy-of.txt")))
+	if note == null:
+		return "%d pictures and sounds of %s are missing, for example %s, and this copy does not know its commit. Get the studio anew" % [gone.size(), way, gone[0]]
+	var from := OS.get_environment("STUDIO_FILES") if OS.get_environment("STUDIO_FILES") != "" else "https://raw.githubusercontent.com/GhostChatDev/remi-2d-and-3d-studio"
+	print("fetching %d pictures and sounds of this template from %s" % [gone.size(), from])
+	var box := logs.get_current_dir().path_join("fetched")
+	var ask: Array = ["-fsS", "--retry", "3", "--max-time", "300", "--create-dirs"]
+	for file: String in gone:
+		ask.append_array(["-o", box.path_join(file), "/".join([from, note.get_string(1), way, file])])
+	var out: Array = []
+	OS.execute("curl", ask, out, true)
+	var lost := gone.filter(func(f: String) -> bool: return not FileAccess.file_exists(box.path_join(f)))
+	if not lost.is_empty():
+		return "%d of %d pictures and sounds did not come, for example %s. Is there internet? %s" % [lost.size(), gone.size(), lost[0], str(out[0]).strip_edges().left(300)]
+	for file: String in gone:
+		_copy(box.path_join(file), to.path_join(file))
+	return ""
+
+
+## A template shows no name of our example: each [file, the words there, ours] of starter.json "plain" gets the name of the new game ({{TITLE}}: in capitals),
+## and the line on its first page says what kind it is.
+func _plain(folder: String, starter: Dictionary, title: String) -> void:
+	for change: Array in starter.get("plain", []):
+		var path := folder.path_join(change[0])
+		var text := FileAccess.get_file_as_string(path).replace("\r\n", "\n")
+		if text.count(change[1]) != 1:
+			_say(false, "the plain title: %s no longer has, just once, %s" % [change[0], change[1]])
+			continue
+		var safe := func(words: String) -> String: return words.json_escape() if (change[0] as String).ends_with(".json") else words.c_escape()
+		_store(path, text.replace(change[1], (change[2] as String).replace("{{TITLE}}", safe.call(title.to_upper())).replace("{{title}}", safe.call(title))))
+	var card := folder.path_join("game.json")
+	if FileAccess.file_exists(card):
+		var line := RegEx.create_from_string('"line": "(?:[^"\\\\]|\\\\.)*"')
+		_store(card, line.sub(FileAccess.get_file_as_string(card), '"line": "%s"' % (starter.says as String).json_escape().replace("$", "$$")))
+
+
+## A whole project keeps its own project.godot; only its name becomes the new one.
+func _name(folder: String, title: String) -> void:
+	var path := folder.path_join("project.godot")
+	var line := RegEx.create_from_string("(?m)^config/name=.*$")
+	_store(path, line.sub(FileAccess.get_file_as_string(path), "config/name=\"%s\"" % title.c_escape().replace("$", "$$")))
 
 
 ## A starter may carry only the text of its tune: the sound is made from it here (kit/sound/tools/make_sounds.gd).
@@ -334,22 +433,27 @@ func _check(words: Array) -> int:
 	var tests: Array[Dictionary] = []
 	var facts := _json(folder.path_join("studio.json"))
 	var slow: Array = facts.get("slow", [])
+	var alone: Array = facts.get("alone", [])
+	var later: Array[Dictionary] = []
 	for file: String in long_first(_files(folder, "", true), facts.get("long", [])):
 		if file.begins_with(OTHERS) or not file.get_file().match("test_*.gd") or file.get_file() == "test_kit.gd" or not (words.is_empty() or words.any(func(w: String) -> bool: return w in file)):
 			continue
 		if words.is_empty() and file.get_file().get_basename() in slow:
 			print("      not run, it is slow: %s (check %s)" % [file, file.get_file().get_basename()])
 		else:
-			tests.append(_job(folder, file, ["--fixed-fps", "60", "-s", file]))
-	if tests.is_empty():
+			(later if file.get_file().get_basename() in alone else tests).append(_job(folder, file, ["--fixed-fps", "60", "-s", file]))
+	var many := tests.size() + later.size()
+	if many == 0:
 		_say(false, "no test matches %s" % " ".join(words))
-	elif tests.size() > 20:
-		print("      %d tests now, %s" % [tests.size(), LONG])
+	elif many > 20:
+		print("      %d tests now, %s" % [many, LONG])
 	var had := judged
 	_run(tests)
-	if judged - had < tests.size() and red == 0:
-		_say(false, "only %d of %d tests ran" % [judged - had, tests.size()])
-	print("CHECK: %s (%d tests, %s%.0f s)" % ["PASS" if red == 0 else "FAIL, %d red" % red, tests.size(), "%d of them could not check all, " % blind if blind > 0 else "", (Time.get_ticks_msec() - began) / 1000.0])
+	for one in later:
+		_run([one])
+	if judged - had < many and red == 0:
+		_say(false, "only %d of %d tests ran" % [judged - had, many])
+	print("CHECK: %s (%d tests, %s%.0f s)" % ["PASS" if red == 0 else "FAIL, %d red" % red, many, "%d of them could not check all, " % blind if blind > 0 else "", (Time.get_ticks_msec() - began) / 1000.0])
 	return mini(red, 1)
 
 

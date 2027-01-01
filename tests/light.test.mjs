@@ -118,6 +118,11 @@ test('every kind of 2D game has a plan, and all of it is true', async () => {
   }
 });
 
+test('every start that lies here can be made here, and is tried', () => {
+  const there = readdirSync(join(HERE, 'starters'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+  assert.deepEqual(there.sort(), [...KINDS].sort());
+});
+
 test('the plans name no game of other people', () => {
   // The handbook names them in one line of each kind ("Vibe only"): exactly those words may not be in the plans.
   const names = [...readFileSync(join(HERE, '02-GENRES.md'), 'utf8').matchAll(/^- \*\*Vibe only:\*\* (.+)$/gm)].flatMap((m) => m[1].split(/[,;(]/)).map((n) => n.replace(/[.)*]/g, '').trim()).filter((n) => /^[A-Z0-9]/.test(n) && n.length > 3 && n.split(' ').length < 6);
