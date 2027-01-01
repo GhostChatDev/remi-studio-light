@@ -1,0 +1,342 @@
+{
+ "iid": "world-1",
+ "jsonVersion": "1.5.3",
+ "externalLevels": false,
+ "worldLayout": "Free",
+ "worldGridWidth": 64,
+ "worldGridHeight": 48,
+ "bgColor": "#000000",
+ "defs": {
+  "layers": [
+   {
+    "__type": "Tiles",
+    "identifier": "Tiles",
+    "type": "Tiles",
+    "uid": 3,
+    "gridSize": 16,
+    "pxOffsetX": 0,
+    "pxOffsetY": 0,
+    "parallaxFactorX": 0,
+    "parallaxFactorY": 0,
+    "parallaxScaling": true,
+    "intGridValues": [],
+    "tilesetDefUid": 5,
+    "autoRuleGroups": []
+   },
+   {
+    "__type": "IntGrid",
+    "identifier": "Walls",
+    "type": "IntGrid",
+    "uid": 4,
+    "gridSize": 16,
+    "pxOffsetX": 0,
+    "pxOffsetY": 0,
+    "parallaxFactorX": 0,
+    "parallaxFactorY": 0,
+    "parallaxScaling": true,
+    "intGridValues": [
+     {
+      "value": 1,
+      "identifier": "wall",
+      "color": "#FF0000",
+      "tile": null,
+      "groupUid": 0
+     }
+    ],
+    "tilesetDefUid": null,
+    "autoRuleGroups": []
+   },
+   {
+    "__type": "Entities",
+    "identifier": "Things",
+    "type": "Entities",
+    "uid": 8,
+    "gridSize": 16,
+    "pxOffsetX": 0,
+    "pxOffsetY": 0,
+    "parallaxFactorX": 0,
+    "parallaxFactorY": 0,
+    "parallaxScaling": true,
+    "intGridValues": [],
+    "tilesetDefUid": null,
+    "autoRuleGroups": []
+   }
+  ],
+  "entities": [
+   {
+    "identifier": "Start",
+    "uid": 6,
+    "tags": [],
+    "width": 16,
+    "height": 16,
+    "hollow": false,
+    "color": "#2CE8F5",
+    "renderMode": "Rectangle",
+    "tilesetId": null,
+    "tileRenderMode": "FitInside",
+    "tileRect": null,
+    "uiTileRect": null,
+    "pivotX": 0,
+    "pivotY": 0,
+    "fieldDefs": []
+   }
+  ],
+  "tilesets": [
+   {
+    "__cWid": 2,
+    "__cHei": 1,
+    "identifier": "Tiles",
+    "uid": 5,
+    "relPath": "tiles.png",
+    "embedAtlas": null,
+    "pxWid": 32,
+    "pxHei": 16,
+    "tileGridSize": 16,
+    "spacing": 0,
+    "padding": 0,
+    "tags": [],
+    "tagsSourceEnumUid": null,
+    "enumTags": [],
+    "customData": []
+   }
+  ],
+  "enums": [],
+  "externalEnums": [],
+  "levelFields": []
+ },
+ "levels": [
+  {
+   "identifier": "Room",
+   "iid": "level-1",
+   "uid": 0,
+   "worldX": 0,
+   "worldY": 0,
+   "worldDepth": 0,
+   "pxWid": 64,
+   "pxHei": 48,
+   "__bgColor": "#696A79",
+   "bgColor": null,
+   "bgRelPath": null,
+   "bgPos": null,
+   "__bgPos": null,
+   "externalRelPath": null,
+   "fieldInstances": [],
+   "__neighbours": [],
+   "layerInstances": [
+    {
+     "__identifier": "Things",
+     "__type": "Entities",
+     "__cWid": 4,
+     "__cHei": 3,
+     "__gridSize": 16,
+     "__opacity": 1,
+     "__pxTotalOffsetX": 0,
+     "__pxTotalOffsetY": 0,
+     "__tilesetDefUid": null,
+     "__tilesetRelPath": null,
+     "iid": "layer-8",
+     "levelId": 0,
+     "layerDefUid": 8,
+     "pxOffsetX": 0,
+     "pxOffsetY": 0,
+     "visible": true,
+     "optionalRules": [],
+     "intGridCsv": [],
+     "autoLayerTiles": [],
+     "seed": 1,
+     "overrideTilesetUid": null,
+     "gridTiles": [],
+     "entityInstances": [
+      {
+       "__identifier": "Start",
+       "__grid": [
+        1,
+        1
+       ],
+       "__pivot": [
+        0,
+        0
+       ],
+       "__tags": [],
+       "__tile": null,
+       "__smartColor": "#2CE8F5",
+       "__worldX": 16,
+       "__worldY": 16,
+       "iid": "entity-1",
+       "width": 16,
+       "height": 16,
+       "defUid": 6,
+       "px": [
+        16,
+        16
+       ],
+       "fieldInstances": []
+      }
+     ]
+    },
+    {
+     "__identifier": "Tiles",
+     "__type": "Tiles",
+     "__cWid": 4,
+     "__cHei": 3,
+     "__gridSize": 16,
+     "__opacity": 1,
+     "__pxTotalOffsetX": 0,
+     "__pxTotalOffsetY": 0,
+     "__tilesetDefUid": 5,
+     "__tilesetRelPath": "tiles.png",
+     "iid": "layer-3",
+     "levelId": 0,
+     "layerDefUid": 3,
+     "pxOffsetX": 0,
+     "pxOffsetY": 0,
+     "visible": true,
+     "optionalRules": [],
+     "intGridCsv": [],
+     "autoLayerTiles": [],
+     "seed": 1,
+     "overrideTilesetUid": null,
+     "gridTiles": [
+      {
+       "px": [
+        16,
+        16
+       ],
+       "src": [
+        16,
+        0
+       ],
+       "f": 0,
+       "t": 1,
+       "d": [
+        5
+       ],
+       "a": 1
+      },
+      {
+       "px": [
+        48,
+        16
+       ],
+       "src": [
+        16,
+        0
+       ],
+       "f": 1,
+       "t": 1,
+       "d": [
+        7
+       ],
+       "a": 1
+      },
+      {
+       "px": [
+        0,
+        32
+       ],
+       "src": [
+        0,
+        0
+       ],
+       "f": 0,
+       "t": 0,
+       "d": [
+        8
+       ],
+       "a": 1
+      },
+      {
+       "px": [
+        16,
+        32
+       ],
+       "src": [
+        0,
+        0
+       ],
+       "f": 0,
+       "t": 0,
+       "d": [
+        9
+       ],
+       "a": 1
+      },
+      {
+       "px": [
+        32,
+        32
+       ],
+       "src": [
+        0,
+        0
+       ],
+       "f": 0,
+       "t": 0,
+       "d": [
+        10
+       ],
+       "a": 1
+      },
+      {
+       "px": [
+        48,
+        32
+       ],
+       "src": [
+        0,
+        0
+       ],
+       "f": 0,
+       "t": 0,
+       "d": [
+        11
+       ],
+       "a": 1
+      }
+     ],
+     "entityInstances": []
+    },
+    {
+     "__identifier": "Walls",
+     "__type": "IntGrid",
+     "__cWid": 4,
+     "__cHei": 3,
+     "__gridSize": 16,
+     "__opacity": 1,
+     "__pxTotalOffsetX": 0,
+     "__pxTotalOffsetY": 0,
+     "__tilesetDefUid": null,
+     "__tilesetRelPath": null,
+     "iid": "layer-4",
+     "levelId": 0,
+     "layerDefUid": 4,
+     "pxOffsetX": 0,
+     "pxOffsetY": 0,
+     "visible": true,
+     "optionalRules": [],
+     "intGridCsv": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "autoLayerTiles": [],
+     "seed": 1,
+     "overrideTilesetUid": null,
+     "gridTiles": [],
+     "entityInstances": []
+    }
+   ]
+  }
+ ],
+ "worlds": [],
+ "toc": []
+}

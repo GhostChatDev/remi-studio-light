@@ -1,0 +1,89 @@
+{
+  "about": "What is left out of our own web templates, each line with its reason, and after it in [] what names no class but needs it too. build_web.py turns this into the engine's build profile. A class that a game of ours uses must not stand here: tests/test_build_web.py looks.",
+  "common": {
+    "switches": {
+      "production": ["yes", "as the official template: no debug symbols, link time optimization"],
+      "threads": ["no", "runs on every host, without special headers"],
+      "wasm_simd": ["yes", "as the official template: faster sums in physics and sound"],
+      "disable_xr": ["yes", "no game of ours is for glasses"],
+      "graphite": ["no", "a font technique of a few rare fonts"]
+    },
+    "modules_off": {
+      "astcenc": "reads and writes a picture format of phones; our presets do not make it",
+      "basis_universal": ["a picture format nobody picked in an import", ["compress/mode=4"]],
+      "bmp": ["reads .bmp files while playing; imported pictures do not need it", ["load_bmp_from_buffer"]],
+      "dds": ["reads .dds files while playing", ["load_dds_from_buffer"]],
+      "hdr": "reads .hdr files while playing; an imported sky does not need it",
+      "jpg": ["reads and writes .jpg files while playing; imported pictures do not need it", ["load_jpg_from_buffer", "save_jpg", "save_jpg_to_buffer"]],
+      "jsonrpc": "talks to editors",
+      "ktx": ["reads .ktx files while playing; needs basis_universal", ["load_ktx_from_buffer"]],
+      "mbedtls": ["encryption; in a web page the browser does https itself", ["Crypto", "CryptoKey", "X509Certificate", "HMACContext"]],
+      "msdfgen": ["fonts as distance fields; a switch of an import that is off by default", ["multichannel_signed_distance_field=true"]],
+      "theora": "video files; our films are made by the engine itself",
+      "tga": ["reads .tga files while playing", ["load_tga_from_buffer"]],
+      "tinyexr": ["reads and writes .exr files while playing", ["load_exr_from_buffer", "save_exr", "save_exr_to_buffer"]],
+      "upnp": "opens a port of the router; a web page cannot",
+      "visual_shader": "shaders built from boxes with the mouse; ours are text"
+    },
+    "fast": {
+      "modules/gdscript": "runs the scripts of the game: compiled for speed, not for size",
+      "modules/godot_physics_2d": "bodies and contacts in 2D: compiled for speed"
+    },
+    "edits": [
+      {"why": "the one line that keeps the whole Vulkan side alive (900 KB); in a browser it returns nothing anyway",
+       "file": "servers/rendering/rendering_server.cpp", "old": "return device->create_local_device();", "new": "return nullptr;"}
+    ],
+    "classes_off": [
+      {"why": "boxes and lines to click together, for tools and not for games",
+       "names": ["GraphElement", "GraphFrame", "GraphNode", "GraphEdit"]},
+      {"why": "an editor for program code",
+       "names": ["CodeEdit", "CodeHighlighter"]},
+      {"why": "write a film file from the command line",
+       "names": ["MovieWriter", "MovieWriterOGV", "MovieWriterMJPEG", "MovieWriterPNGWAV"]},
+      {"why": "an icon beside the clock of a desktop",
+       "names": ["StatusIndicator"]},
+      {"why": "the other renderers (Vulkan and its kin); a browser gets the Compatibility renderer",
+       "names": ["RenderingDevice", "RDTextureFormat", "RDTextureView", "RDAttachmentFormat", "RDFramebufferPass", "RDSamplerState",
+                 "RDVertexAttribute", "RDUniform", "RDShaderSource", "RDShaderSPIRV", "RDShaderFile", "RDPipelineRasterizationState",
+                 "RDPipelineMultisampleState", "RDPipelineDepthStencilState", "RDPipelineColorBlendState",
+                 "RDPipelineColorBlendStateAttachment", "RDPipelineSpecializationConstant", "RDAccelerationStructureGeometry",
+                 "RDAccelerationStructureInstance", "RDPipelineShader", "RDHitGroup", "Texture2DRD", "TextureLayeredRD", "Texture2DArrayRD",
+                 "TextureCubemapRD", "TextureCubemapArrayRD", "Texture3DRD", "RenderSceneBuffersRD", "RenderSceneDataRD", "RenderDataRD", "UniformSetCacheRD", "FramebufferCacheRD"]},
+      {"why": "doors for engine add-ons written in C++, which this template does not load",
+       "names": ["PhysicsServer2DExtension", "PhysicsDirectBodyState2DExtension", "PhysicsDirectSpaceState2DExtension",
+                 "PhysicsServer3DExtension", "PhysicsDirectBodyState3DExtension", "PhysicsDirectSpaceState3DExtension",
+                 "ScriptLanguageExtension", "ScriptExtension", "RenderDataExtension",
+                 "RenderSceneDataExtension", "RenderSceneBuffersExtension", "WebRTCPeerConnectionExtension",
+                 "WebRTCDataChannelExtension", "PacketPeerExtension", "StreamPeerExtension", "ImageFormatLoaderExtension"]},
+      {"why": "lines between programs on one computer, and encrypted lines that a web page cannot open",
+       "names": ["StreamPeerUDS", "UDSServer", "PacketPeerDTLS", "DTLSServer"]},
+      {"why": "an old way to pack data that the engine itself calls outdated",
+       "names": ["PackedDataContainer", "PackedDataContainerRef"]}
+    ]
+  },
+  "2d": {
+    "about": "Games without any 3D node",
+    "switches": {
+      "disable_3d": ["yes", "3D nodes, 3D physics, 3D ways and models go"]
+    },
+    "modules_off": {},
+    "classes_off": []
+  },
+  "3d": {
+    "about": "3D games, and games with 2D and 3D",
+    "fast": {
+      "modules/jolt_physics": "bodies and contacts in 3D: compiled for speed"
+    },
+    "switches": {},
+    "modules_off": {
+      "csg": "shapes cut out of shapes while playing; our rooms are baked meshes",
+      "fbx": "reads .fbx files while playing; imported models do not need it",
+      "gltf": "reads .glb files while playing; imported models do not need it",
+      "vhacd": "cuts a mesh into simple shapes, a job for the editor"
+    },
+    "classes_off": [
+      {"why": "light baked or traced ahead by the other renderers; ours has no use for it",
+       "names": ["VoxelGI", "VoxelGIData", "LightmapGI", "LightmapGIData", "LightmapProbe", "Lightmapper", "LightmapperRD", "FogVolume", "FogMaterial"]}
+    ]
+  }
+}

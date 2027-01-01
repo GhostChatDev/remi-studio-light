@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/MetroidvaniaSystem/Scripts/Settings.gd" id="1"]
+[ext_resource type="Resource" path="res://addons/MetroidvaniaSystem/Themes/Exquisite/Theme.tres" id="2"]
+[ext_resource type="Script" path="res://addons/MetroidvaniaSystem/Scripts/CustomElementManager.gd" id="3"]
+
+[resource]
+script = ExtResource("1")
+theme = ExtResource("2")
+map_data_file = "res://game/metroidvania_system/map.txt"
+in_game_cell_size = Vector2(320, 180)
+custom_element_script = ExtResource("3")

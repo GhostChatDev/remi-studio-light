@@ -1,0 +1,2 @@
+commit: $Format:%H$
+In a git clone the line above says nothing. In a copy made as one file it names the commit, and pictures and sounds are left out (.gitattributes).

@@ -1,6 +1,6 @@
 # Remi Studio Light
 
-Remi 2D and 3D Studio with only what makes games. About 57 MB (the full one is about 260 MB).
+Remi 2D and 3D Studio with only what makes games. About 80 MB.
 
 **What you can do with it:** say "make me a game" to Ghost Code, Claude or another coding app. It makes a small game that plays, checks it, and shows you a picture of it.
 
@@ -18,10 +18,17 @@ Remi 2D and 3D Studio with only what makes games. About 57 MB (the full one is a
 You need Godot 4.7 and Node 18 or newer. `node tools/setup.mjs godot` fetches Godot.
 
 ## What is not here
-The web page, the design pictures, the example games, the shelf of other people's add-ons, and some songs that a command can make again. The full studio has them.
+The web page, the design pictures, the example games and the game templates made of them (they stay in GhostChatDev/remi-2d-and-3d-studio), and some songs that a command can make again.
 
-## Never change this one by hand
-It is made from the full studio: `node tools/make_light.mjs --from <full studio folder>`. `made-from.json` says from which version.
+## Changing this studio
+This is the source of the tools, kits, starters and handbook: change them here. All tests:
+```
+node --test --test-concurrency=1 tests/light.test.mjs
+node --test tools/godot/tests/*.test.mjs tools/kit.test.mjs
+node --test design/source/*.test.js
+python3 -m unittest discover tools/engine/tests
+proof/run-tests.sh
+```
 
 ## Licences
 What you may do with this studio: `LICENSE`, the same as in the full studio. The games you make with it are yours. Notices of other people's parts came along as they are: `tools/web/LICENSE.txt` and `COPYRIGHT.txt` (the Godot engine), `starters/sneak-shoot/art/OFL.txt` (a font).

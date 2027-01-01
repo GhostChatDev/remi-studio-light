@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib.js"></script>
+<script>
+const q = new URLSearchParams(location.search); const id = q.get('g'); const set = q.get('set') || 'g';
+const s = document.createElement('script'); s.src = (set === 'g' ? 'g' : set === 'r' ? 'r' : set === 'c' ? 'c' : 's') + id + '.js';
+s.onload = async () => { await document.fonts.load('800 40px Inter'); await document.fonts.load('400 40px "IPAGothic"').catch(()=>{});
+  const ctx = document.getElementById('c').getContext('2d');
+  try { await GENRES[id].draw(ctx); if (GENRES[id].posterize) posterize(ctx, GENRES[id].posterize); window.INFO = GENRES[id].info || ''; } catch (e) { window.ERR = String(e.stack || e); }
+  window.DONE = true; };
+s.onerror = () => { window.ERR = 'missing script'; window.DONE = true; };
+document.body.appendChild(s);
+</script></body></html>

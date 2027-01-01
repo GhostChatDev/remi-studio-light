@@ -1,5 +1,5 @@
 // node --test --test-concurrency=1 tests/light.test.mjs          about 15 minutes; needs Godot 4.7 (PATH or GODOT).
-//   KINDS=castle,duel   only these kinds      PICTURES=<folder>   keeps the pictures there      FULL=<full studio>   also tries make_light
+//   KINDS=castle,duel   only these kinds      PICTURES=<folder>   keeps the pictures there   
 // The studio is copied, the copy is made read-only, and nothing in it may change (as root a lock does not hold, so it is also compared).
 import assert from 'node:assert/strict';
 import { execFile, spawn, spawnSync } from 'node:child_process';
@@ -289,8 +289,7 @@ test('odd input is refused at once', async () => {
 });
 
 test('the front page of the studio names its newest tools', () => {
-  const page = readFileSync(join(HERE, 'AGENTS.md'), 'utf8'), head = readFileSync(join(HERE, 'light', 'AGENTS.head.md'), 'utf8');
-  assert.ok(page.startsWith(head.trimEnd()), 'AGENTS.md is older than light/AGENTS.head.md: node tools/make_light.mjs --from <full studio>');
+  const page = readFileSync(join(HERE, 'AGENTS.md'), 'utf8');
   for (const word of ['game_plan', 'sprites']) assert.ok(page.includes(word), word);
 });
 
@@ -435,14 +434,5 @@ describe('a new game of every kind, from the read-only studio', () => {
   }
 });
 
-test('the full studio makes this one anew', { skip: !process.env.FULL }, () => {
-  const to = join(work, 'anew');
-  const r = spawnSync(process.execPath, [join(HERE, 'tools', 'make_light.mjs'), '--from', process.env.FULL, '--to', to], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr);
-  const stamp = (folder) => JSON.parse(readFileSync(join(folder, 'made-from.json'), 'utf8'));
-  assert.deepEqual(stamp(to).files, stamp(HERE).files);
-  for (const file of stamp(HERE).files) assert.ok(readFileSync(join(to, file)).equals(readFileSync(join(HERE, file))), `${file} is not what make_light writes`);
-  assert.ok(stamp(to).bytes < 60_000_000, `${stamp(to).bytes} bytes`);
-});
 
 test('nothing was written into the studio', () => { assert.equal(snapshot(), was); });

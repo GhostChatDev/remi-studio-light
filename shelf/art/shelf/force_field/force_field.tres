@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="force_field.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/color = Color(0.2, 0.6, 1, 1)
+shader_parameter/cells = 26.0
+shader_parameter/cell_light = 0.5
+shader_parameter/rim_power = 2.6
+shader_parameter/rim_light = 1.1
+shader_parameter/touch = 0.35
+shader_parameter/hit = Vector4(0, 0, 1, 100)

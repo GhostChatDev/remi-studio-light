@@ -1,0 +1,44 @@
+# The Landing: stilt houses round a wooden square over the water, on the day of the feast of lamps. Home.
+# All words there are:   python3 tools/pictures/place.py words
+
+name: The Landing
+says: Stilt houses round a wooden square, and everybody hangs up lampions.
+seed: 41
+hour: 13
+light: left
+sun: 0.22
+sky: heaps veil
+evening_sky: sheep bank
+wind: 0.35
+weather: clear
+hangs: yes
+
+layer hills: tone=green leaf=blue
+layer shore: leaf=green trees=6 tall=0.8 things=house
+layer isles: count=4 things=boat hut
+layer roofs: count=6
+layer near: kind=reeds reed=green
+
+ground: wood grass
+earth: brown
+grass: lush
+flowers: daisy iris marigold
+
+thing bakery: kind=bakery high=770 wide=840 roof=rust wall=cream wood=brown
+thing smithy: kind=smithy high=690 wide=800 roof=moss wall=stone wood=tar
+thing inn: kind=inn high=770 wide=800 roof=sea wall=rose wood=brown
+thing maphouse: kind=maphouse high=680 wide=500 roof=plum wall=blue wood=gray
+thing cottage: kind=cottage high=600 wide=600 roof=old wall=ochre
+thing beacon: kind=beacon high=770 wide=310 roof=rust wall=cream
+thing willow: kind=pollard high=520 wide=440
+thing stall: kind=stall high=290 wide=330 stripe=d98a3a
+thing lamp: kind=lamp high=330
+thing tub: kind=tub high=92 bloom=e2637a
+thing barrel: kind=barrel high=104
+thing crate: kind=crate high=92
+thing ferry: kind=boat wide=540 stripe=b4543a mast=yes
+thing boat: kind=boat wide=420 stripe=3f7f86
+thing steps: kind=steps high=150 wide=260
+thing sign: kind=sign high=220
+thing reeds: kind=reeds high=300 wide=240
+thing irises: kind=flowers kind_of=iris high=92 wide=170 count=7

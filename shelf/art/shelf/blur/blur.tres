@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="blur.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/amount = 1.0
+shader_parameter/radius = 0.03
+shader_parameter/tint = Color(0.05, 0.05, 0.14, 0.38)
+shader_parameter/grey = 0.25

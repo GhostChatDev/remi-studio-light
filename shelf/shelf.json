@@ -1,0 +1,2198 @@
+{
+	"about": "What lies on the shelf. files and size_kb are written by tools/tables.gd, README.md too.",
+	"items": [
+		{
+			"name": "moves",
+			"kind": "moves",
+			"says": "95 moves of a real animator: blows with one and two hands, bow, magic, walk, run, dodge, jump, hits, deaths, sitting; and scripts that know in which step a blow lands.",
+			"when": "Any game with human bodies, 3D or baked to pixels. MOVES.md has the table.",
+			"look": "demo/people.png",
+			"licence": "CC0-1.0",
+			"credit": "Moves by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+			"commit": "15b62b9bad122f72926c10fb14d622c73819fa54",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"MOVES.md",
+				"moves.res",
+				"shf_body.gd",
+				"shf_carry.gd",
+				"shf_fit.gd",
+				"shf_moves.gd"
+			],
+			"size_kb": 1384,
+			"use": [
+				"var hit := ShfMoves.blow(\"1H_Melee_Attack_Chop\")          # {joint, from, hit, to, speed}: set your hit box to these steps",
+				"print(\"the blade is there in step \", hit.hit, \" of \", ShfMoves.steps(\"1H_Melee_Attack_Chop\"))",
+				"print(ShfMoves.names(\"Attack\"))",
+				"print(\"metres in one round of the run: \", ShfMoves.stride(\"Running_A\").y)"
+			]
+		},
+		{
+			"name": "knight",
+			"kind": "body",
+			"says": "A knight with a big head and plate, 7 weapons and shields in his hands to show or hide.",
+			"when": "Hero or guard of a 3D adventure, dungeon or party game.",
+			"look": "demo/own.png",
+			"licence": "CC0-1.0",
+			"credit": "Knight by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+			"commit": "672074b73ba276876a19e8816ecdc5241817ab47",
+			"needs": [
+				"moves"
+			],
+			"files": [
+				"Knight.glb",
+				"LICENSE.txt",
+				"knight_texture.png"
+			],
+			"size_kb": 373,
+			"use": [
+				"var body := ShfBody.make(load(\"res://art/shelf/knight/Knight.glb\"))",
+				"add_child(body)",
+				"body.hold([\"1H_Sword\", \"Round_Shield\"])                       # body.things() has the names",
+				"body.struck.connect(func(joint: String) -> void: print(\"hit now, at \", body.joint(joint)))",
+				"body.play(\"1H_Melee_Attack_Slice_Diagonal\")"
+			]
+		},
+		{
+			"name": "rogue",
+			"kind": "body",
+			"says": "A hooded rogue with knives, two crossbows and a thing to throw.",
+			"when": "Thief, scout, archer; with long legs and a small head quite another person.",
+			"look": "demo/own.png",
+			"licence": "CC0-1.0",
+			"credit": "Rogue by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+			"commit": "672074b73ba276876a19e8816ecdc5241817ab47",
+			"needs": [
+				"moves"
+			],
+			"files": [
+				"LICENSE.txt",
+				"Rogue_Hooded.glb",
+				"rogue_texture.png"
+			],
+			"size_kb": 313,
+			"use": [
+				"var body := ShfBody.make(load(\"res://art/shelf/rogue/Rogue_Hooded.glb\"))",
+				"add_child(body)",
+				"body.shape({\"head\": 0.62, \"legs\": 1.9, \"arms\": 1.3, \"torso\": 1.1})      # own proportions",
+				"body.hold([\"Knife\"])",
+				"body.play(\"Running_A\")"
+			]
+		},
+		{
+			"name": "skeleton_warrior",
+			"kind": "body",
+			"says": "A skeleton in a helmet and a torn cloak; its weapons are in `bone_weapons`.",
+			"when": "Foe that takes some blows; rises with Skeletons_Awaken_Floor.",
+			"look": "demo/own.png",
+			"licence": "CC0-1.0",
+			"credit": "Skeletons by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+			"commit": "15b62b9bad122f72926c10fb14d622c73819fa54",
+			"needs": [
+				"moves"
+			],
+			"files": [
+				"LICENSE.txt",
+				"Skeleton_Warrior.glb",
+				"skeleton_texture.png"
+			],
+			"size_kb": 365,
+			"use": [
+				"var body := ShfBody.make(load(\"res://art/shelf/skeleton_warrior/Skeleton_Warrior.glb\"))",
+				"add_child(body)",
+				"body.play(\"Skeletons_Awaken_Floor\", 0)",
+				"body.done.connect(func(_move: String) -> void: body.play(\"Idle_Combat\"))"
+			]
+		},
+		{
+			"name": "skeleton_minion",
+			"kind": "body",
+			"says": "A plain skeleton in a torn cloak.",
+			"when": "The many foes that fall with one blow.",
+			"look": "demo/camp.png",
+			"licence": "CC0-1.0",
+			"credit": "Skeletons by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+			"commit": "15b62b9bad122f72926c10fb14d622c73819fa54",
+			"needs": [
+				"moves"
+			],
+			"files": [
+				"LICENSE.txt",
+				"Skeleton_Minion.glb",
+				"skeleton_texture.png"
+			],
+			"size_kb": 317,
+			"use": [
+				"var body := ShfBody.make(load(\"res://art/shelf/skeleton_minion/Skeleton_Minion.glb\"))",
+				"add_child(body)",
+				"body.play(\"Walking_D_Skeletons\")",
+				"print(\"metres a second: \", ShfMoves.stride(\"Walking_D_Skeletons\").y / ShfMoves.steps(\"Walking_D_Skeletons\") * 60.0)"
+			]
+		},
+		{
+			"name": "bone_weapons",
+			"kind": "props",
+			"says": "Blade, axe, staff, crossbow, arrow and 3 shields of bone, rust and old wood.",
+			"when": "For the skeletons.",
+			"look": "demo/hall.png",
+			"licence": "CC0-1.0",
+			"credit": "Weapons of the skeletons by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0",
+			"commit": "15b62b9bad122f72926c10fb14d622c73819fa54",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"Skeleton_Arrow.glb",
+				"Skeleton_Axe.glb",
+				"Skeleton_Blade.glb",
+				"Skeleton_Crossbow.glb",
+				"Skeleton_Shield_Large_A.glb",
+				"Skeleton_Shield_Small_A.glb",
+				"Skeleton_Shield_Small_B.glb",
+				"Skeleton_Staff.glb",
+				"skeleton_texture.png"
+			],
+			"size_kb": 252,
+			"use": [
+				"var blade: PackedScene = load(\"res://art/shelf/bone_weapons/Skeleton_Blade.glb\")",
+				"add_child(blade.instantiate())                                  # the grip is at 0, 0, 0, the blade runs along +Y",
+				"# in the hand of a skeleton:   body.give(blade)          body.give(load(\"res://art/shelf/bone_weapons/Skeleton_Shield_Large_A.glb\"), \"l\")"
+			]
+		},
+		{
+			"name": "weapons",
+			"kind": "props",
+			"says": "11 weapons and 4 shields: swords, dagger, axes, crossbows, arrow, staff, wand, spellbook.",
+			"when": "For the bodies of the shelf and for bodies of your own; things to find in a chest.",
+			"look": "demo/people.png",
+			"licence": "CC0-1.0",
+			"credit": "Weapons by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0",
+			"commit": "672074b73ba276876a19e8816ecdc5241817ab47",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"arrow.glb",
+				"axe_1handed.glb",
+				"axe_2handed.glb",
+				"barbarian_texture.png",
+				"crossbow_1handed.glb",
+				"crossbow_2handed.glb",
+				"dagger.glb",
+				"knight_texture.png",
+				"mage_texture.png",
+				"rogue_texture.png",
+				"shield_badge.glb",
+				"shield_round.glb",
+				"shield_spikes.glb",
+				"shield_square.glb",
+				"spellbook_open.glb",
+				"staff.glb",
+				"sword_1handed.glb",
+				"sword_2handed.glb",
+				"wand.glb"
+			],
+			"size_kb": 309,
+			"use": [
+				"var axe: PackedScene = load(\"res://art/shelf/weapons/axe_2handed.glb\")",
+				"add_child(axe.instantiate())                                    # the grip is at 0, 0, 0, the blade runs along +Y",
+				"# in the hand of a body of the shelf:   body.give(axe)          body.give(shield, \"l\")",
+				"# in the hand of a RigBody3:            body.hold_own(ShfCarry.grip(axe), Vector3(0, 0, -1.0))"
+			]
+		},
+		{
+			"name": "dungeon",
+			"kind": "props",
+			"says": "45 pieces of a dungeon: walls, doorway, arches, floors, pillars, stairs, torches, banners, tables, barrels, chest, coins. All of them share one small picture.",
+			"when": "Rooms of a 3D dungeon on a grid of 4 m; change dungeon_texture.png and the whole place changes.",
+			"look": "demo/hall.png",
+			"licence": "CC0-1.0",
+			"credit": "Dungeon by Kay Lousberg (KayKit, www.kaylousberg.com), CC0",
+			"from": "KayKit-Game-Assets/KayKit-Dungeon-Remastered-1.0",
+			"commit": "b0ca9bd96a8072ab36a3a5464f00ed1e06a16d07",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"banner_red.glb",
+				"banner_shield_red.glb",
+				"barrel_large.glb",
+				"barrel_small_stack.glb",
+				"barrier.glb",
+				"box_large.glb",
+				"box_stacked.glb",
+				"candle_lit.glb",
+				"candle_triple.glb",
+				"chair.glb",
+				"chest_gold.glb",
+				"coin.glb",
+				"coin_stack_medium.glb",
+				"column.glb",
+				"crates_stacked.glb",
+				"dungeon_texture.png",
+				"floor_tile_big_grate.glb",
+				"floor_tile_big_spikes.glb",
+				"floor_tile_large.glb",
+				"floor_tile_small.glb",
+				"floor_tile_small_broken_A.glb",
+				"floor_tile_small_weeds_A.glb",
+				"floor_wood_large.glb",
+				"keg.glb",
+				"key.glb",
+				"pillar.glb",
+				"pillar_decorated.glb",
+				"rubble_half.glb",
+				"stairs.glb",
+				"stool.glb",
+				"sword_shield.glb",
+				"table_long_decorated_A.glb",
+				"table_medium_broken.glb",
+				"torch_mounted.glb",
+				"wall.glb",
+				"wall_Tsplit.glb",
+				"wall_archedwindow_gated.glb",
+				"wall_broken.glb",
+				"wall_corner.glb",
+				"wall_cracked.glb",
+				"wall_doorway.glb",
+				"wall_endcap.glb",
+				"wall_gated.glb",
+				"wall_half.glb",
+				"wall_pillar.glb",
+				"wall_shelves.glb"
+			],
+			"size_kb": 1736,
+			"use": [
+				"for i in 3:",
+				"\tvar wall: Node3D = load(\"res://art/shelf/dungeon/%s.glb\" % [\"wall\", \"wall_doorway\", \"wall_shelves\"][i]).instantiate()",
+				"\twall.position = Vector3(i * 4.0, 0, 0)               # a wall is 4 x 4 x 1 m, its middle on the line",
+				"\tadd_child(wall)",
+				"var floor_piece: Node3D = load(\"res://art/shelf/dungeon/floor_tile_large.glb\").instantiate()",
+				"add_child(floor_piece)"
+			]
+		},
+		{
+			"name": "outline_3d",
+			"kind": "shader",
+			"says": "The line of a comic around a 3D body, the same width on the screen near and far.",
+			"when": "3D games that shall look drawn; also to mark one thing (a colour, wider).",
+			"look": "demo/own.png",
+			"licence": "MIT",
+			"credit": "Shader \"outline_3d\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"outline_3d.gdshader",
+				"outline_3d.tres"
+			],
+			"size_kb": 3,
+			"use": [
+				"var mesh := MeshInstance3D.new()",
+				"mesh.mesh = SphereMesh.new()",
+				"var skin := StandardMaterial3D.new()",
+				"skin.next_pass = load(\"res://art/shelf/outline_3d/outline_3d.tres\")      # after the material that is there",
+				"mesh.material_override = skin",
+				"add_child(mesh)",
+				"# a body of the shelf: body.dress(func(own: Material, _part: String) -> void: own.next_pass = line)"
+			]
+		},
+		{
+			"name": "force_field",
+			"kind": "shader",
+			"says": "A shield of light honeycomb around a hero, bright where it touches the ground, with a ring from the place that was hit.",
+			"when": "Shield, barrier before a boss door, safe zone.",
+			"look": "demo/garden.png",
+			"licence": "MIT",
+			"credit": "Shader \"force_field\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"force_field.gdshader",
+				"force_field.tres"
+			],
+			"size_kb": 6,
+			"use": [
+				"var field := MeshInstance3D.new()",
+				"field.mesh = SphereMesh.new()                                   # radius 0.5: use field.scale",
+				"field.material_override = load(\"res://art/shelf/force_field/force_field.tres\").duplicate()",
+				"add_child(field)",
+				"# a hit: the place on the sphere, then count the seconds up",
+				"create_tween().tween_method(func(s: float) -> void: field.material_override.set_shader_parameter(\"hit\", Vector4(0, 0.2, 0.5, s)), 0.0, 2.0, 2.0)"
+			]
+		},
+		{
+			"name": "dissolve_3d",
+			"kind": "shader",
+			"says": "A body burns away with glowing edges, from the feet up or everywhere; its shadow goes with it.",
+			"when": "Death of a foe, teleport, a thing that is made (backwards).",
+			"look": "demo/camp.png",
+			"licence": "MIT",
+			"credit": "Shader \"dissolve_3d\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"dissolve_3d.gdshader",
+				"dissolve_3d.tres"
+			],
+			"size_kb": 4,
+			"use": [
+				"var ash: ShaderMaterial = load(\"res://art/shelf/dissolve_3d/dissolve_3d.tres\").duplicate()",
+				"# ash.set_shader_parameter(\"picture\", load(\"res://art/shelf/knight/knight_texture.png\"))",
+				"var mesh := MeshInstance3D.new()                                # for a body: every MeshInstance3D of find_children()",
+				"mesh.mesh = CapsuleMesh.new()",
+				"mesh.material_override = ash",
+				"add_child(mesh)",
+				"create_tween().tween_property(ash, \"shader_parameter/amount\", 1.0, 1.4)"
+			]
+		},
+		{
+			"name": "water_3d",
+			"kind": "shader",
+			"says": "A lake or sea: colour by depth, bent view of what lies in it, waves, glitter of the sun, foam at the shore.",
+			"when": "Any 3D place with water; one plane, no tiles.",
+			"look": "demo/garden.png",
+			"licence": "MIT",
+			"credit": "Shader \"water_3d\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"water_3d.gdshader",
+				"water_3d.tres"
+			],
+			"size_kb": 6,
+			"use": [
+				"var water := MeshInstance3D.new()",
+				"var plane := PlaneMesh.new()",
+				"plane.size = Vector2(20, 20)",
+				"plane.subdivide_width = 60",
+				"plane.subdivide_depth = 60",
+				"water.mesh = plane",
+				"water.material_override = load(\"res://art/shelf/water_3d/water_3d.tres\")      # shallow, deep, depth_far (metres), wind",
+				"add_child(water)"
+			]
+		},
+		{
+			"name": "flag",
+			"kind": "shader",
+			"says": "A flag in the wind with folds that take the light, a border and room for a sign.",
+			"when": "Castles, camps, goals, ships.",
+			"look": "demo/garden.png",
+			"licence": "MIT",
+			"credit": "Shader \"flag\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"flag.gdshader",
+				"flag.tres"
+			],
+			"size_kb": 5,
+			"use": [
+				"var flag := MeshInstance3D.new()",
+				"var cloth := QuadMesh.new()",
+				"cloth.size = Vector2(2.4, 1.5)                                  # tell the material too: size",
+				"cloth.subdivide_width = 24",
+				"cloth.subdivide_depth = 12",
+				"flag.mesh = cloth",
+				"flag.material_override = load(\"res://art/shelf/flag/flag.tres\")          # color, border, sign_picture",
+				"add_child(flag)                                                 # the pole stands at its left edge"
+			]
+		},
+		{
+			"name": "liquid",
+			"kind": "shader",
+			"says": "A bottle with a glowing drink that swings when it is moved, with bubbles; made by code, any colour.",
+			"when": "Potions, lamps, tanks in a laboratory; health as a real liquid.",
+			"look": "demo/camp.png",
+			"licence": "MIT",
+			"credit": "Shader \"liquid\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"glass.tres",
+				"liquid.gdshader",
+				"liquid.tres",
+				"shf_liquid.gd"
+			],
+			"size_kb": 8,
+			"use": [
+				"var potion := ShfLiquid.bottle(Color(\"d81e3a\"), 0.6)             # colour, how full",
+				"potion.scale = Vector3.ONE * 3.0                                # it is 0.29 m high",
+				"add_child(potion)",
+				"create_tween().tween_property(potion, \"position:x\", 1.0, 0.3)        # the drink lags behind and swings",
+				"(potion.inside.material_override as ShaderMaterial).set_shader_parameter(\"level\", 0.02)     # height over its middle"
+			]
+		},
+		{
+			"name": "fire",
+			"kind": "shader",
+			"says": "A camp fire of licking drawn flames with sparks and light; runs on phones (CPU particles).",
+			"when": "Torches (scale 0.4), camps, burning things.",
+			"look": "demo/camp.png",
+			"licence": "MIT",
+			"credit": "Shader \"fire\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"fire.gdshader",
+				"fire.tres",
+				"fire.tscn"
+			],
+			"size_kb": 6,
+			"use": [
+				"var fire: Node3D = load(\"res://art/shelf/fire/fire.tscn\").instantiate()",
+				"add_child(fire)",
+				"fire.scale = Vector3.ONE * 0.6",
+				"(fire.get_node(\"Light\") as OmniLight3D).light_energy = 1.5           # let it flicker a little in your own code"
+			]
+		},
+		{
+			"name": "grass",
+			"kind": "shader",
+			"says": "A field of blades in gusts of wind that bends where somebody walks; one draw call.",
+			"when": "Meadows in 3D adventures.",
+			"look": "demo/garden.png",
+			"licence": "MIT",
+			"credit": "Shader \"grass\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"grass.gdshader",
+				"grass.tres",
+				"shf_grass.gd"
+			],
+			"size_kb": 8,
+			"use": [
+				"var walker := Node3D.new()",
+				"add_child(walker)",
+				"var grass := ShfGrass.field(Rect2(-6, -6, 12, 12), 4000)           # piece of ground, blades",
+				"grass.walkers = [walker] as Array[Node3D]",
+				"add_child(grass)"
+			]
+		},
+		{
+			"name": "leaves",
+			"kind": "shader",
+			"says": "Trees and bushes of single leaves in the wind, any colour; one draw call for a crown.",
+			"when": "Woods, gardens, cherry blossom, autumn.",
+			"look": "demo/garden.png",
+			"licence": "MIT",
+			"credit": "Shader \"leaves\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"leaves.gdshader",
+				"leaves.tres",
+				"shf_leaves.gd"
+			],
+			"size_kb": 8,
+			"use": [
+				"add_child(ShfLeaves.tree(3.4, Color(\"80c740\")))                    # metres, colour; a seed as fourth number makes another tree",
+				"var bush := ShfLeaves.crown(0.7, 260, Color(\"e08a3a\"), 0.16)        # metres to the edge, leaves, colour, size of a leaf",
+				"bush.position = Vector3(2, 0.4, 0)",
+				"add_child(bush)"
+			]
+		},
+		{
+			"name": "outline_2d",
+			"kind": "shader",
+			"says": "A line of whole pixels around a sprite; the frame needs no empty edge.",
+			"when": "Chosen, picked up, talking; a hero before a dark wall.",
+			"look": "demo/side.png",
+			"licence": "MIT",
+			"credit": "Shader \"outline_2d\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"outline_2d.gdshader",
+				"outline_2d.tres"
+			],
+			"size_kb": 4,
+			"use": [
+				"var hero := Sprite2D.new()",
+				"hero.texture = GradientTexture2D.new()                             # your sprite",
+				"hero.material = load(\"res://art/shelf/outline_2d/outline_2d.tres\")      # line_color, width",
+				"add_child(hero)",
+				"hero.scale.x = -1.0                                                # turn it like this, not with flip_h"
+			]
+		},
+		{
+			"name": "dissolve_2d",
+			"kind": "shader",
+			"says": "A sprite burns away in whole pixels with two colours of ember.",
+			"when": "Death of a foe in a pixel game, a secret wall, a page of a letter.",
+			"look": "demo/side.png",
+			"licence": "MIT",
+			"credit": "Shader \"dissolve_2d\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"dissolve_2d.gdshader",
+				"dissolve_2d.tres"
+			],
+			"size_kb": 4,
+			"use": [
+				"var hero := Sprite2D.new()",
+				"hero.texture = GradientTexture2D.new()                             # your sprite",
+				"hero.material = load(\"res://art/shelf/dissolve_2d/dissolve_2d.tres\").duplicate()",
+				"add_child(hero)",
+				"create_tween().tween_property(hero.material, \"shader_parameter/amount\", 1.0, 0.8)"
+			]
+		},
+		{
+			"name": "water_2d",
+			"kind": "shader",
+			"says": "Water seen from the side that mirrors the world above it, with a moving edge and glints; pixel art or smooth.",
+			"when": "Lakes, canals, wet ground in 2D games.",
+			"look": "demo/side.png",
+			"licence": "MIT",
+			"credit": "Shader \"water_2d\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"water_2d.gdshader",
+				"water_2d.tres"
+			],
+			"size_kb": 5,
+			"use": [
+				"var water := ColorRect.new()                                       # draw it after the world: a later node or a higher z_index",
+				"water.position = Vector2(0, 470)                                   # its upper edge is the surface",
+				"water.size = Vector2(1280, 250)",
+				"water.material = load(\"res://art/shelf/water_2d/water_2d.tres\").duplicate()",
+				"water.material.set_shader_parameter(\"dot_px\", 4.0)                   # your sprites are drawn 4 times as big",
+				"add_child(water)"
+			]
+		},
+		{
+			"name": "blur",
+			"kind": "shader",
+			"says": "The world goes soft, darker and a little grey behind a menu.",
+			"when": "Pause, inventory, dialogue.",
+			"look": "demo/side.png",
+			"licence": "MIT",
+			"credit": "Shader \"blur\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"blur.gdshader",
+				"blur.tres"
+			],
+			"size_kb": 4,
+			"use": [
+				"var over := CanvasLayer.new()                                      # over the game; your menu goes into it too, after the veil",
+				"add_child(over)",
+				"var veil := ColorRect.new()",
+				"veil.set_anchors_preset(Control.PRESET_FULL_RECT)                  # in a Node2D without the CanvasLayer it would be 0 x 0 large",
+				"veil.material = load(\"res://art/shelf/blur/blur.tres\").duplicate()     # radius is a share of the picture's height",
+				"over.add_child(veil)",
+				"create_tween().tween_property(veil.material, \"shader_parameter/amount\", 1.0, 0.25).from(0.0)"
+			]
+		},
+		{
+			"name": "shockwave",
+			"kind": "shader",
+			"says": "A ring that runs over the screen and bends what lies behind it.",
+			"when": "Explosion, heavy landing, parry; once in a while, not for every blow.",
+			"look": "demo/side.png",
+			"licence": "MIT",
+			"credit": "Shader \"shockwave\" after GDQuest (github.com/gdquest-demos/godot-shaders), MIT License, Copyright (c) 2020-present GDQuest",
+			"from": "gdquest-demos/godot-shaders",
+			"commit": "158a4905165afc27cd8f91e4b296aa7ba41c1df0",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"shockwave.gdshader",
+				"shockwave.tres"
+			],
+			"size_kb": 4,
+			"use": [
+				"var picture := get_viewport().get_visible_rect().size",
+				"var ring := ColorRect.new()",
+				"ring.size = Vector2.ONE * picture.y * 0.45                          # push is a share of the picture's height too",
+				"ring.position = picture * 0.5 - ring.size * 0.5                     # the middle of the blast",
+				"ring.material = load(\"res://art/shelf/shockwave/shockwave.tres\").duplicate()",
+				"add_child(ring)                                                    # after the world, before the words",
+				"create_tween().tween_property(ring.material, \"shader_parameter/progress\", 1.0, 0.4)"
+			]
+		},
+		{
+			"name": "lights",
+			"kind": "texture",
+			"says": "12 pictures of light: soft glows, stars, a glint, bursts of rays, a swirl, a sheet of dying sparks.",
+			"when": "Glow behind a pickup, muzzle flash, magic, hits: white, so any colour; best added.",
+			"look": "demo/side.png",
+			"licence": "CC0-1.0",
+			"credit": "Light pictures by Raffaele Picca (raffaelepicca.com), CC0",
+			"from": "RPicster/Godot-particle-and-vfx-textures",
+			"commit": "9bb6fe7cc50534e171d2093630f3288773c8c865",
+			"needs": [],
+			"files": [
+				"LICENSE.txt",
+				"burst_few.png",
+				"burst_full.png",
+				"burst_thin.png",
+				"bursts_3x1.png",
+				"glint.png",
+				"glow.png",
+				"glow_cross.png",
+				"glow_wide.png",
+				"sparks_7x7.png",
+				"star_eight.png",
+				"star_four.png",
+				"swirl.png"
+			],
+			"size_kb": 253,
+			"use": [
+				"var glow := Sprite2D.new()",
+				"glow.texture = load(\"res://art/shelf/lights/burst_full.png\")",
+				"glow.material = CanvasItemMaterial.new()",
+				"(glow.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD",
+				"glow.modulate = Color(\"ffb347\")",
+				"add_child(glow)",
+				"# sparks_7x7.png: hframes = 7, vframes = 7, run frame from 0 to 48; bursts_3x1.png: hframes = 3, one at random"
+			]
+		},
+		{
+			"name": "tilemap_dual",
+			"kind": "addon",
+			"says": "Ground, caves and shores whose tiles join by themselves with round corners, inside and outside; only 15 tiles to draw.",
+			"when": "Caves, earth, islands, water edges and anything that is dug or built while the game runs, when the ground should look grown and not laid from blocks.",
+			"not": "Castles, bricks and factories in 16 px (SprTiles of the kit `sprite`); ladders, spikes and planks (a second, plain TileMapLayer); sand that changes everywhere in each step (each changed cell costs 2 to 8 ms).",
+			"ours": "It looks at the corners too, so rock seems grown, mends the picture by itself when a cell changes, and takes the sheet of an artist. SprTiles has six finished places with planks, ladders, spikes and lamps. Both together work: ActMap for the walls, this for the picture.",
+			"look": "demo/addons.png",
+			"licence": "MIT",
+			"credit": [
+				[
+					"TileMapDual by Pablo Gila-Herranz, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "pablogila/TileMapDual",
+			"tag": "v5.0.3",
+			"commit": "b4dc7750035432fc7ec76076589bed34721cb147",
+			"folder": "TileMapDual",
+			"project": {},
+			"plugin": "res://addons/TileMapDual/plugin.cfg",
+			"plugin_on": false,
+			"added": [],
+			"changed": [],
+			"mind": [
+				"Its classes have general names: Set, Util, Display, DisplayLayer, TerrainLayer, TileCache. No class of yours may have one of them.",
+				"Never use its TerrainPreset in game code: it works in every test and is a SCRIPT ERROR in the exported game. The order of the tiles is ORDER in rock.gd.",
+				"get_cell(cell) on an empty place and draw_cell() before add_child() are SCRIPT ERRORs: ask get_cell_source_id(cell) >= 0, paint with set_cell.",
+				"A tile without a terrain is thrown out of the map. Two sorts of ground are two maps.",
+				"The picture comes one frame after add_child, the walls at once. Paint one ring of cells more than the room, else the rock ends in a rim at the edge.",
+				"With ActMap of the kit `action`: that map stays the truth for walls, TileMapDual only the picture (collision_enabled = false; erase_cell when `broke` is sent).",
+				"Grids of diamonds and hexagons were not checked."
+			],
+			"count": 35,
+			"size_kb": 84,
+			"use": [
+				"extends Node2D",
+				"const Rock = preload(\"res://game/tilemap_dual/rock.gd\")      # yours now: paints the 4 x 4 tiles and makes the TileSet",
+				"var ground := TileMapDual.new()",
+				"func _ready() -> void:",
+				"\tground.tile_set = Rock.tile_set()                        # a drawn picture: Rock.tile_set(load(\"res://art/ground.png\"))",
+				"\tadd_child(ground)",
+				"\tfor x in 40:",
+				"\t\tground.set_cell(Vector2i(x, 10), 0, Rock.FULL)       # paints: picture and wall",
+				"\tground.erase_cell(Vector2i(5, 10))                       # digs, at any time in the game"
+			]
+		},
+		{
+			"name": "state_charts",
+			"kind": "addon",
+			"says": "States as a chart: parts that run side by side, ways that wait some seconds, guards, and back to where it was. Watchable in the editor.",
+			"when": "The flow of a game with pause and back, doors, machines, puzzles and quest steps, and 3D bodies that do two things at once.",
+			"not": "ActHero, ActFoe and fighters of our kits, which have their states in whole steps already; three or four states (a plain `match` is shorter); exact frame counts, because its waiting runs on the picture's clock.",
+			"ours": "We have no machine of states for menus, doors and quests. For blows ours are better: ActHero, ActFoe and FightSim count in whole steps and know what cancels what.",
+			"look": "demo/addons.png",
+			"licence": "MIT",
+			"credit": [
+				[
+					"Godot State Charts by Jan Thomä, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "derkork/godot-statecharts",
+			"tag": "0.22.5",
+			"commit": "76d226a3efac66a72aea825382b320c94808f409",
+			"folder": "godot_state_charts",
+			"project": {},
+			"plugin": "res://addons/godot_state_charts/plugin.cfg",
+			"plugin_on": false,
+			"added": [],
+			"changed": [],
+			"mind": [
+				"It takes the class names Guard and Transition: a stealth game with a class called Guard does not compile. Name yours Watchman.",
+				"An event that is sent before the first state is entered (one frame after _ready) is lost without a word: await two frames first.",
+				"Every value that an only_if asks for must be among the values given to make().",
+				"All ways must be there before the chart enters the tree. A slip in a path shows only when it is gone.",
+				"Hit stop of the kit `action`: chart.freeze() while ActStep.running() is false, then chart.thaw(). Events sent in between are dropped with an ERROR.",
+				"Frame data, replays, online: do not use the waiting ways; count steps in `state_physics_processing` and send an event.",
+				"Leave track_in_editor off in tests. Saving a chart in the middle of a state needs three files that are left out here, because with them Godot 4.7.2 ends with an ERROR."
+			],
+			"count": 88,
+			"size_kb": 175,
+			"use": [
+				"extends Node",
+				"const Chart = preload(\"res://game/state_charts/chart.gd\")      # yours now: one, all, leaf, last, way",
+				"func _ready() -> void:",
+				"\tvar flow := Chart.make(Chart.one(\"Game\", [                # one of these is active, first the first",
+				"\t\tChart.leaf(\"Title\", [Chart.way(\"Play\", \"start\")]),",
+				"\t\tChart.one(\"Play\", [Chart.leaf(\"Walk\", [Chart.way(\"Fight\", \"meet\")]), Chart.leaf(\"Fight\"), Chart.last(\"Last\", \"Walk\"), Chart.way(\"Pause\", \"pause\"), Chart.way(\"Over\", \"died\", 0.0, \"lives == 0\")]),",
+				"\t\tChart.leaf(\"Pause\", [Chart.way(\"Play/Last\", \"pause\")]),                     # back to where it was",
+				"\t\tChart.leaf(\"Over\", [Chart.way(\"Title\", \"\", 1.0)])]), {\"lives\": 3})          # by itself after a second",
+				"\tadd_child(flow)",
+				"\tChart.find(flow, \"Fight\").state_entered.connect(func() -> void: print(\"music on\"))",
+				"\tfor i in 2: await get_tree().process_frame",
+				"\tflow.send_event(\"start\")                                  # Chart.find(flow, \"Play\").active is true now",
+				"\tflow.set_expression_property(\"lives\", 2)                  # parts side by side: Chart.all(\"Hero\", [legs, arms])"
+			]
+		},
+		{
+			"name": "phantom_camera",
+			"kind": "addon",
+			"says": "Cameras that follow, look at, frame a group or hang on an arm behind the hero, and blend softly from one to the next.",
+			"when": "A 3D game with a third person or a look-at camera; soft blends between several cameras; a group of heroes in one picture with automatic zoom.",
+			"not": "2D pixel games and side action (ActCamera of the kit `action` knows whole pixels, rooms, shake); 2D and 3D cameras in one running scene, never; a 3D camera that must jump to a new place at once.",
+			"ours": "We have no camera kit for 3D (only war_camera.gd inside the example `warden`), no soft blends and no picture for a group. In 2D pixels ActCamera stays the better one.",
+			"look": "demo/addons.png",
+			"licence": "MIT, two fonts OFL-1.1",
+			"credit": [
+				[
+					"Phantom Camera by Marcus Skov, MIT",
+					"LICENSE"
+				],
+				[
+					"Fonts Nunito by The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1, used only in the editor",
+					"fonts/OFL.txt"
+				]
+			],
+			"from": "ramokz/phantom-camera",
+			"tag": "v0.12.1.1",
+			"commit": "83f3b1a780460bb484e0732dfede9a1f9f6f1e9f",
+			"folder": "phantom_camera",
+			"project": {
+				"autoload": {
+					"PhantomCameraManager": "*res://addons/phantom_camera/scripts/managers/phantom_camera_manager.gd"
+				},
+				"phantom_camera": {
+					"updater/updater_mode": 0.0,
+					"tips/show_jitter_tips": false
+				}
+			},
+			"plugin": "res://addons/phantom_camera/plugin.cfg",
+			"plugin_on": false,
+			"added": [
+				"addons/phantom_camera/fonts/OFL.txt"
+			],
+			"changed": [],
+			"mind": [
+				"Use it for 2D or for 3D in one game, not both at once: a 2D camera beside a running 3D one gives SCRIPT ERRORs and moves the 3D camera to a wrong place.",
+				"First follow_mode, then follow_target: the other way round the target is ignored in silence.",
+				"Never teleport_position() in 3D: the camera flies in from 0, 0, 0.",
+				"Leave updater/updater_mode=0 in project.godot: without it the editor part asks GitHub at every start and every import.",
+				"Inside a SubViewport (ActPixelView) the limits are wrong until PhantomCameraManager.screen_size = view.size, again after each change of the window.",
+				"Shake is another one in every run unless seed() is called before. The add-on sets Engine.physics_jitter_fix to 0 for the whole game.",
+				"The exported game needs neither its editor part nor the fonts; exclude_filter with addons/phantom_camera/panel/*, addons/phantom_camera/fonts/* and addons/phantom_camera/themes/* saves most of it."
+			],
+			"count": 95,
+			"size_kb": 849,
+			"use": [
+				"extends Node3D",
+				"func _ready() -> void:",
+				"\tvar hero := Node3D.new()                                  # yours: anything that moves",
+				"\tadd_child(hero)",
+				"\tvar eye: Node3D = load(\"res://game/phantom_camera/follow_3d.gd\").new()      # yours now; 2D: follow_2d.gd, eye.start(hero, room), eye.show_place(at, true)",
+				"\tadd_child(eye)",
+				"\teye.start(hero, Vector3(0, 4, 7))                         # behind and above, looks at him",
+				"\teye.turn(15.0, 90.0)                                      # third person on an arm that walls make shorter; every step from the mouse or stick",
+				"\teye.back()                                                # the first camera again; the highest priority wins, the picture blends over"
+			]
+		},
+		{
+			"name": "metroidvania_system",
+			"kind": "addon",
+			"says": "Rooms on a map: changes the room at each door, draws the map of what was seen, keeps taken things taken, saves and loads.",
+			"when": "A metroidvania or an adventure of about 10 or more rooms where the player needs a map and taken things must stay taken.",
+			"not": "A few rooms side by side (ActCamera with rooms); a roguelite with new rooms in each run (38 §5-7); the proof that a castle can be finished (CasReach, 38 §3-4); a person who wants to draw the map in the editor.",
+			"ours": "Our kits have no map and no memory of taken things; the example `castle` has both as code of its own. Ours proves that a castle can be finished and makes new runs from a seed. Both together work: our hero and foes in its rooms.",
+			"look": "demo/addons.png",
+			"licence": "MIT",
+			"credit": [
+				[
+					"Metroidvania System by Tomek (KoBeWi), MIT",
+					"LICENSE.txt"
+				]
+			],
+			"from": "KoBeWi/Metroidvania-System",
+			"tag": "1.6.1",
+			"commit": "8c5903ddf96717a94d1b4f227d1b968ad4f3fcb1",
+			"folder": "MetroidvaniaSystem",
+			"project": {
+				"addons": {
+					"metroidvania_system/settings_file": "res://game/metroidvania_system/settings.tres"
+				},
+				"autoload": {
+					"MetSys": "*res://addons/MetroidvaniaSystem/Nodes/Singleton.tscn"
+				}
+			},
+			"plugin": "res://addons/MetroidvaniaSystem/EditorExtension/plugin.cfg",
+			"plugin_on": false,
+			"added": [],
+			"changed": [],
+			"mind": [
+				"Without the map editor: it does not load in Godot 4.7.2 and is left out. The map is written by hand in game/metroidvania_system/map.txt; house.gd says how. The small plugin here only shows a person the exits and the neighbour rooms of an open room.",
+				"settings.tres: in_game_cell_size is one screen of your world. custom_element_script must stay, else every little map is a SCRIPT ERROR.",
+				"A room that is a scene: map.txt names the uid:// of the first line of its .tscn. With its path it works in every test and breaks in the exported game (tried). It holds an instance of Nodes/RoomInstance.tscn at 0, 0, and 0, 0 is its top left corner.",
+				"Taken things are direct children of their room with the room as owner (once.gd).",
+				"Set `center` of a Minimap only after add_child, else SCRIPT ERROR.",
+				"A test started with -s must not name MetSys or its classes, that breaks it for the whole run: load by path, root.get_node(\"MetSys\").",
+				"With ActMap of the kit `action`: make the rooms in _load_room() of house.gd from ActMap, and put one more ActMap.make([\".\"]) beside them, because a map that is alone has walls at both ends. Things of once.gd need collision_mask = ActBody.LAYER_ACTOR then.",
+				"The folder of the add-on holds one plain look for the map. For your own: a MapTheme with your own small pictures."
+			],
+			"count": 63,
+			"size_kb": 228,
+			"use": [
+				"extends Node2D",
+				"var house: Node = load(\"res://game/metroidvania_system/house.gd\").new()        # yours now: the rooms, begin, save",
+				"func _ready() -> void:",
+				"\tadd_child(house)",
+				"\tvar hero := CharacterBody2D.new()                         # yours: any Node2D that moves; a child of house, not of a room",
+				"\thouse.add_child(hero)",
+				"\tawait house.begin(hero, \"first/hall\", Vector2(40, 130), \"user://house.sav\")      # goes on from the file if there is one; house.save(\"user://house.sav\")",
+				"\tvar map: Control = load(\"res://addons/MetroidvaniaSystem/Template/Nodes/Minimap.tscn\").instantiate()",
+				"\tmap.area = Vector2i(5, 3)                                 # screens; a whole map: more of them, track_position = false",
+				"\tmap.display_player_location = true",
+				"\tvar hud := CanvasLayer.new()",
+				"\thud.add_child(map)",
+				"\tadd_child(hud)",
+				"\tMetSys.room_changed.connect(func(room: String) -> void: print(\"now in \", room))"
+			]
+		},
+		{
+			"name": "dialogue_manager",
+			"kind": "addon",
+			"says": "Talks written as plain text: answers, conditions, jumps, variables of the game, chance, translation; a tab in the editor for writers.",
+			"when": "A game that lives from talk: many branches, a writer who does not program, several languages, or more than about 5,000 words.",
+			"not": "A few lines, a sign or a shopkeeper (a small list of our own, 23 §1-4); scenes with walking and fighting (MonStory of the kit `rpg`); talk files from players or strangers, never: a talk file can run code.",
+			"ours": "A form that a writer can read and write, translation, chance, letters that appear one by one. Ours needs no plugin and no import, and its mistakes are louder.",
+			"look": "demo/addons.png",
+			"licence": "MIT",
+			"credit": [
+				[
+					"Dialogue Manager by Nathan Hoad and contributors, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "nathanhoad/godot_dialogue_manager",
+			"tag": "4.3.0",
+			"commit": "48d7f71bb4607bbba5a04ec5303ccc2713d8f9cf",
+			"folder": "dialogue_manager",
+			"project": {
+				"autoload": {
+					"DialogueManager": "*res://addons/dialogue_manager/dialogue_manager.gd"
+				},
+				"dialogue_manager": {
+					"editor/translations/UPDATE_TRANSLATION_TEMPLATES_AUTOMATICALLY": false
+				}
+			},
+			"plugin": "res://addons/dialogue_manager/plugin.cfg",
+			"plugin_on": true,
+			"added": [
+				"addons/dialogue_manager/CHANGED.md"
+			],
+			"changed": [
+				{
+					"file": "addons/dialogue_manager/settings.gd",
+					"line": 184.0,
+					"ours": "check_for_updates = false,",
+					"theirs": "check_for_updates = true,",
+					"why": "no question to GitHub by itself"
+				}
+			],
+			"mind": [
+				"Its plugin must stay on in project.godot: it reads the .dialogue files. After every change of one: godot --headless --import.",
+				"A mistake put into a talk that was good before gives no ERROR at the import, and the game goes on with the old talk. tests/test_dialogue_manager.gd reads all talks of the game and names the lines: keep it.",
+				"A name that nobody has ({{nobody}}) is found only by playing the line; the exported game shows '<null>'.",
+				"When one talk imports another and both are new, the very first import can print an ERROR. Import again and commit the .dialogue.import files.",
+				"Let its test_scene.gd and example_balloon/ lie: the add-on loads them itself.",
+				"Tests: DialogueManager.reseed_randomizer(7) before chance, and with -s only root.get_node(\"DialogueManager\"). For its own DialogueLabel wait for finished_typing, is_typing is false in a pause.",
+				"One line of it is changed by us, see CHANGED.md in its folder."
+			],
+			"count": 161,
+			"size_kb": 647,
+			"use": [
+				"extends Node2D",
+				"var coins := 4                                                # the talk reads and changes it: `if coins < 3`, `do coins -= 3`, `do give(\"lamp\")`",
+				"func _ready() -> void:",
+				"\tvar box: RichTextLabel = load(\"res://game/dialogue_manager/box.gd\").new()     # yours now: name, words, answers; ui_accept, ui_up, ui_down",
+				"\tadd_child(box)                                            # better into a CanvasLayer",
+				"\tbox.over.connect(func() -> void: print(\"over, coins: \", coins))",
+				"\tbox.open(\"res://game/dialogue_manager/first.dialogue\", \"start\", self)       # the file shows how a talk is written; more in tests/dialogue_manager/miller.dialogue"
+			]
+		},
+		{
+			"name": "limboai",
+			"kind": "fetched",
+			"says": "Behaviour trees and state machines, quick because they are compiled, with an editor for the trees.",
+			"when": "Foes and helpers with very many habits. Chapter 34 or `state_charts` is enough for most games.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"LimboAI by Serhii Snitsaruk and the LimboAI contributors, MIT",
+					"LICENSE.md"
+				]
+			],
+			"from": "limbonaut/limboai",
+			"tag": "v1.8.1",
+			"commit": "e45e60e976dafab7f2c15cc341ae366e4cf3352b",
+			"url": "https://github.com/limbonaut/limboai/releases/download/v1.8.1/limboai%2Bv1.8.1.gdextension-4.6.zip",
+			"sum": "113ba4d87e2f18fad917a3afe912a9399706dd50a69cc5fb424f866b3ae0788a",
+			"take": [
+				[
+					"addons/limboai",
+					"addons/limboai"
+				]
+			],
+			"drop": [
+				"addons/limboai/icons/LimboAI.svg",
+				"addons/limboai/icons/LimboAI.svg.import",
+				"addons/limboai/bin/liblimboai.ios.editor.arm64.dylib",
+				"addons/limboai/bin/liblimboai.ios.editor.universal.simulator.dylib",
+				"addons/limboai/bin/liblimboai.ios.template_release.arm64.dylib",
+				"addons/limboai/bin/liblimboai.ios.template_release.universal.simulator.dylib",
+				"addons/limboai/bin/liblimboai.linux.editor.arm64.so",
+				"addons/limboai/bin/liblimboai.linux.template_release.arm64.so"
+			],
+			"folder": "limboai",
+			"project": {},
+			"plugin": "",
+			"plugin_on": false,
+			"mind": [
+				"NOT for the browser: the export ends well, but the game does not start there ('GDExtension libraries are not supported').",
+				"Compiled for Windows, Linux and Mac on usual processors and for Android. iOS and Linux on ARM were left out. 61 MB go into the game's repository.",
+				"`add` writes its library into .godot/extension_list.cfg. Without that line the first import of a fresh copy (a new clone, a build server) ends with exit code 134; the second one is clean.",
+				"v1.9.0 needs Godot 4.8. Its logo is CC-BY and was left out."
+			],
+			"use": [
+				"extends Node2D",
+				"func _ready() -> void:",
+				"\tvar gold := BBVariant.new()                              # a value that a task writes down",
+				"\tgold.type = TYPE_INT",
+				"\tgold.saved_value = 7",
+				"\tvar find := BTSetVar.new()",
+				"\tfind.variable = &\"gold\"",
+				"\tfind.value = gold",
+				"\tvar steps := BTSequence.new()                            # one task after the other; BTSelector: the first that works",
+				"\tsteps.add_child(find)",
+				"\tvar tree := BehaviorTree.new()",
+				"\ttree.root_task = steps",
+				"\tvar memory := Blackboard.new()",
+				"\tvar mind := tree.instantiate(self, memory, self, self)   # who acts, what it knows, whose tree, the root of the scene",
+				"\tmind.update(0.1)                                         # call it in _physics_process",
+				"\tprint(\"limboai knows of gold: \", memory.get_var(&\"gold\"))",
+				"\tvar states := LimboHSM.new()",
+				"\tvar idle := LimboState.new().named(\"Idle\")",
+				"\tvar walk := LimboState.new().named(\"Walk\")",
+				"\tstates.add_child(idle)",
+				"\tstates.add_child(walk)",
+				"\tadd_child(states)",
+				"\tstates.add_transition(idle, walk, &\"go\")",
+				"\tstates.initial_state = idle",
+				"\tstates.initialize(self)",
+				"\tstates.set_active(true)",
+				"\tstates.dispatch(&\"go\")",
+				"\tprint(\"limboai is now in \", states.get_active_state().name)"
+			],
+			"size_kb": 62933.0,
+			"count": 150.0,
+			"web": false
+		},
+		{
+			"name": "terrain3d",
+			"kind": "fetched",
+			"says": "Large 3D landscapes with collision, painted with brushes in the editor or made out of a picture of heights; compiled.",
+			"when": "An open world of hundreds of metres and more. For a yard or a street a mesh is lighter.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"Terrain3D by Cory Petkovsek, Roope Palmroos and contributors, MIT",
+					"LICENSE.txt"
+				]
+			],
+			"from": "TokisanGames/Terrain3D",
+			"tag": "v1.1.0-stable",
+			"commit": "629bbd65526bbdc3d1aa371840c7028055c30b02",
+			"url": "https://github.com/TokisanGames/Terrain3D/releases/download/v1.1.0-stable/terrain3d_v1.1.0-stable.zip",
+			"sum": "2fa40e041a484c22f3e7b46310d9fdba3916a81e79c9d58b682733f880edc277",
+			"take": [
+				[
+					"addons/terrain_3d",
+					"addons/terrain_3d"
+				]
+			],
+			"drop": [
+				"addons/terrain_3d/csharp",
+				"addons/terrain_3d/bin/libterrain.ios.debug.universal.dylib",
+				"addons/terrain_3d/bin/libterrain.ios.release.universal.dylib",
+				"addons/terrain_3d/bin/libterrain.windows.debug.arm64.dll",
+				"addons/terrain_3d/bin/libterrain.windows.release.arm64.dll"
+			],
+			"mend": [
+				[
+					"addons/terrain_3d/src/export_plugin.gd",
+					"_hash = plugin.terrain.get_version()",
+					"_hash = plugin.terrain.get_version() if plugin.terrain else \"none\""
+				]
+			],
+			"folder": "terrain_3d",
+			"project": {},
+			"plugin": "res://addons/terrain_3d/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"CRASH: data_directory set on a terrain that is already in the scene ends Godot at once when that folder has files. Set it before add_child.",
+				"NOT for the browser: the export ends well, but the game does not start there ('GDExtension libraries are not supported').",
+				"Compiled for Windows, Linux and Mac on usual processors and for Android; iOS and Windows on ARM were left out. 49 MB go into the game's repository.",
+				"Heights come as an Image of FORMAT_RF. Outside of a region get_height gives nan. For a ray wait two physics frames after collision.build().",
+				"To keep land: make the folder, then land.data.save_directory(\"res://land\").",
+				"One line is mended by us (CHANGED.md): as it came, every export without a window printed a red error."
+			],
+			"use": [
+				"extends Node3D",
+				"func _ready() -> void:",
+				"\tvar eye := Camera3D.new()",
+				"\tadd_child(eye)",
+				"\tvar land := Terrain3D.new()                              # saved land: land.data_directory = \"res://land\" BEFORE add_child",
+				"\tadd_child(land)",
+				"\tland.set_camera(eye)",
+				"\tvar hills := Image.create_empty(256, 256, false, Image.FORMAT_RF)",
+				"\tfor x in 256:",
+				"\t\tfor z in 256:",
+				"\t\t\thills.set_pixel(x, z, Color(0.5 + 0.5 * sin(x * 0.05) * cos(z * 0.05), 0, 0))",
+				"\tland.data.import_images([hills, null, null], Vector3.ZERO, 0.0, 20.0)      # heights, painting, colours; place; lowest; how high",
+				"\tland.collision.mode = Terrain3DCollision.FULL_GAME",
+				"\tland.collision.build()",
+				"\tprint(\"terrain3d is so high there: \", land.data.get_height(Vector3(31, 0, 0)))"
+			],
+			"size_kb": 50459.0,
+			"count": 172.0,
+			"web": false
+		},
+		{
+			"name": "beehave",
+			"kind": "fetched",
+			"says": "Behaviour trees made of nodes, plain GDScript, with a view of the running tree in the editor.",
+			"when": "Foes that weigh several things, put together as nodes in a scene. For states that follow each other `state_charts` is simpler.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"Beehave by bitbrain, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "bitbrain/beehave",
+			"tag": "2.9.4-dev",
+			"commit": "fe589153fa780a3f88989578ceb5f539afffb7c2",
+			"url": "https://codeload.github.com/bitbrain/beehave/tar.gz/fe589153fa780a3f88989578ceb5f539afffb7c2",
+			"sum": "064860f8fe592be5480e2ae43f8a34cd943b1a43088342e5695bd095f1d8d757",
+			"take": [
+				[
+					"addons/beehave",
+					"addons/beehave"
+				]
+			],
+			"drop": [
+				"addons/beehave/icons/until_fail.svg",
+				"addons/beehave/icons/repeater.svg"
+			],
+			"mend": [
+				[
+					"addons/beehave/nodes/decorators/repeater.gd",
+					"@icon(\"../../icons/repeater.svg\")",
+					"@icon(\"../../icons/limiter.svg\")"
+				],
+				[
+					"addons/beehave/nodes/decorators/until_fail.gd",
+					"@icon(\"../../icons/until_fail.svg\")",
+					"@icon(\"../../icons/failer.svg\")"
+				]
+			],
+			"folder": "beehave",
+			"project": {
+				"autoload": {
+					"BeehaveGlobalMetrics": "*res://addons/beehave/metrics/beehave_global_metrics.gd",
+					"BeehaveGlobalDebugger": "*res://addons/beehave/debug/global_debugger.gd"
+				}
+			},
+			"plugin": "res://addons/beehave/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"Without a window each tree prints 'ERROR: Can't send message. No active debugger', and at the end of a run 'Capture not registered'. Harmless, but a test that counts ERROR lines is red: keep the tree out of such tests, or load the leaf scripts alone.",
+				"Two of its icons are under a paid licence. They were left out, and two scripts got another icon (CHANGED.md).",
+				"leaf.gd can run small expressions typed into a node: never fill them with words of a player."
+			],
+			"use": [
+				"extends Node2D",
+				"class Near extends ConditionLeaf:",
+				"\tfunc tick(actor: Node, board: Blackboard) -> int:",
+				"\t\treturn SUCCESS if (actor as Node2D).position.distance_to(board.get_value(\"hero\", Vector2.INF)) < 80.0 else FAILURE",
+				"class Chase extends ActionLeaf:",
+				"\tfunc tick(actor: Node, board: Blackboard) -> int:",
+				"\t\t(actor as Node2D).position = (actor as Node2D).position.move_toward(board.get_value(\"hero\"), 2.0)",
+				"\t\treturn RUNNING if (actor as Node2D).position != board.get_value(\"hero\") else SUCCESS",
+				"func _ready() -> void:",
+				"\tvar steps := SequenceComposite.new()                     # only while the hero is near, chase",
+				"\tsteps.add_child(Near.new())",
+				"\tsteps.add_child(Chase.new())",
+				"\tvar tree := BeehaveTree.new()",
+				"\ttree.add_child(steps)",
+				"\ttree.blackboard = Blackboard.new()",
+				"\ttree.add_child(tree.blackboard)",
+				"\ttree.blackboard.set_value(\"hero\", Vector2(20, 0))",
+				"\tadd_child(tree)                                          # it ticks by itself, in each step of the physics"
+			],
+			"size_kb": 215.0,
+			"count": 144.0,
+			"web": true
+		},
+		{
+			"name": "scatter",
+			"kind": "fetched",
+			"says": "Spreads rocks, grass or whole scenes inside of a shape, by rules that can be changed later.",
+			"when": "Woods, meadows, rubble and litter in 3D. By code and very light: ShfGrass and ShfLeaves of this shelf.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"ProtonScatter by HungryProton, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "HungryProton/scatter",
+			"tag": "4.2.0, no tag",
+			"commit": "7198cc00078ebde61307578137c3f35223c6e438",
+			"url": "https://codeload.github.com/HungryProton/scatter/tar.gz/7198cc00078ebde61307578137c3f35223c6e438",
+			"sum": "a4ae396e3e6eee76af8d60bfbebe4e2aa24eaaba6da8dc51f3cb93a3fc584c64",
+			"take": [
+				[
+					"addons/proton_scatter",
+					"addons/proton_scatter"
+				]
+			],
+			"drop": [
+				"addons/proton_scatter/tests",
+				"addons/proton_scatter/demos/cache_demo",
+				"addons/proton_scatter/demos/loading.gd",
+				"addons/proton_scatter/demos/loading.gd.uid",
+				"addons/proton_scatter/demos/showcase.tscn",
+				"addons/proton_scatter/demos/assets/source.blend",
+				"addons/proton_scatter/demos/assets/source.blend.import",
+				"addons/proton_scatter/demos/assets/bush.tscn",
+				"addons/proton_scatter/demos/assets/dead_branch.tscn",
+				"addons/proton_scatter/demos/assets/fence_planks.tscn",
+				"addons/proton_scatter/demos/assets/gobot.tscn",
+				"addons/proton_scatter/demos/assets/grass.tscn",
+				"addons/proton_scatter/demos/assets/large_rock.tscn",
+				"addons/proton_scatter/demos/assets/mushroom.tscn",
+				"addons/proton_scatter/demos/assets/pine_tree.tscn",
+				"addons/proton_scatter/demos/assets/small_rock.tscn",
+				"addons/proton_scatter/demos/assets/materials/leaves.gdshader",
+				"addons/proton_scatter/demos/assets/materials/leaves.gdshader.uid",
+				"addons/proton_scatter/demos/assets/materials/m_bush.tres",
+				"addons/proton_scatter/demos/assets/materials/m_fence.tres",
+				"addons/proton_scatter/demos/assets/materials/m_leaves.tres",
+				"addons/proton_scatter/demos/assets/materials/m_mushroom.tres",
+				"addons/proton_scatter/demos/assets/materials/m_pine_leaves.tres",
+				"addons/proton_scatter/demos/assets/materials/m_rock.tres",
+				"addons/proton_scatter/demos/assets/materials/m_trunk.tres",
+				"addons/proton_scatter/demos/assets/materials/m_water.gdshader",
+				"addons/proton_scatter/demos/assets/materials/m_water.gdshader.uid",
+				"addons/proton_scatter/demos/assets/materials/m_water.tres",
+				"addons/proton_scatter/demos/assets/models/bush.glb",
+				"addons/proton_scatter/demos/assets/models/bush.glb.import",
+				"addons/proton_scatter/demos/assets/models/dead_branch.glb",
+				"addons/proton_scatter/demos/assets/models/dead_branch.glb.import",
+				"addons/proton_scatter/demos/assets/models/fence_planks.glb",
+				"addons/proton_scatter/demos/assets/models/fence_planks.glb.import",
+				"addons/proton_scatter/demos/assets/models/gobot.glb",
+				"addons/proton_scatter/demos/assets/models/gobot.glb.import",
+				"addons/proton_scatter/demos/assets/models/grass.glb",
+				"addons/proton_scatter/demos/assets/models/grass.glb.import",
+				"addons/proton_scatter/demos/assets/models/large_rock.glb",
+				"addons/proton_scatter/demos/assets/models/large_rock.glb.import",
+				"addons/proton_scatter/demos/assets/models/mushrooms.glb",
+				"addons/proton_scatter/demos/assets/models/mushrooms.glb.import",
+				"addons/proton_scatter/demos/assets/models/pine_tree.glb",
+				"addons/proton_scatter/demos/assets/models/pine_tree.glb.import",
+				"addons/proton_scatter/demos/assets/models/small_rock.glb",
+				"addons/proton_scatter/demos/assets/models/small_rock.glb.import",
+				"addons/proton_scatter/demos/assets/models/tree.glb",
+				"addons/proton_scatter/demos/assets/models/tree.glb.import",
+				"addons/proton_scatter/demos/assets/textures/grid.png",
+				"addons/proton_scatter/demos/assets/textures/grid.png.import",
+				"addons/proton_scatter/demos/assets/textures/mushroom.png",
+				"addons/proton_scatter/demos/assets/textures/mushroom.png.import",
+				"addons/proton_scatter/demos/assets/textures/sky_2.png",
+				"addons/proton_scatter/demos/assets/textures/sky_2.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_bush.png",
+				"addons/proton_scatter/demos/assets/textures/t_bush.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_grass.png",
+				"addons/proton_scatter/demos/assets/textures/t_grass.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_leaves_1.png",
+				"addons/proton_scatter/demos/assets/textures/t_leaves_1.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_pine_branch.png",
+				"addons/proton_scatter/demos/assets/textures/t_pine_branch.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_rock_dirty.png",
+				"addons/proton_scatter/demos/assets/textures/t_rock_dirty.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_sand.png",
+				"addons/proton_scatter/demos/assets/textures/t_sand.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_tree_bark.png",
+				"addons/proton_scatter/demos/assets/textures/t_tree_bark.png.import",
+				"addons/proton_scatter/demos/assets/textures/t_tree_bark_rough.png",
+				"addons/proton_scatter/demos/assets/textures/t_tree_bark_rough.png.import"
+			],
+			"folder": "proton_scatter",
+			"project": {},
+			"plugin": "res://addons/proton_scatter/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"In the browser it places NOTHING and says nothing until dbg_disable_thread is true, also in a scene made in the editor.",
+				"It is the maker's newest state (4.2.0), which has no tag. The tagged ones do not work in Godot 4.7.",
+				"Its folder is addons/proton_scatter. Its presets need two small scenes in demos/assets: leave them.",
+				"It can keep what it placed in addons/proton_scatter/cache: choose a file of your own outside of addons/ for that."
+			],
+			"use": [
+				"extends Node3D",
+				"const SRC: String = \"res://addons/proton_scatter/src/\"",
+				"func _ready() -> void:",
+				"\tvar field: Node3D = load(SRC + \"scatter.gd\").new()",
+				"\tfield.global_seed = 5",
+				"\tfield.dbg_disable_thread = true                          # without this nothing comes in the browser",
+				"\tvar box: Resource = load(SRC + \"shapes/box_shape.gd\").new()",
+				"\tbox.size = Vector3(20, 2, 20)",
+				"\tvar place: Node3D = load(SRC + \"scatter_shape.gd\").new()",
+				"\tplace.shape = box",
+				"\tfield.add_child(place)",
+				"\tvar thing: Node3D = load(SRC + \"scatter_item.gd\").new()",
+				"\tthing.source = 1                                         # 1: a scene of the project",
+				"\tthing.path = \"res://addons/proton_scatter/demos/assets/brick.tscn\"     # yours",
+				"\tfield.add_child(thing)",
+				"\tvar how: Resource = load(SRC + \"modifiers/create_inside_random.gd\").new()",
+				"\thow.amount = 40",
+				"\tfield.modifier_stack = load(SRC + \"stack/modifier_stack.gd\").new()",
+				"\tfield.modifier_stack.add(how)",
+				"\tadd_child(field)",
+				"\tawait field.build_completed",
+				"\tprint(\"scatter laid down \", field.transforms.size())"
+			],
+			"size_kb": 1045.0,
+			"count": 347.0,
+			"web": true
+		},
+		{
+			"name": "func_godot",
+			"kind": "fetched",
+			"says": "3D rooms with walls and collision out of a .map file, as the free program TrenchBroom writes them, or your own code.",
+			"when": "Old school shooters, and levels that are built from blocks by hand or by a script.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"FuncGodot by func-godot (Josh Palmer, Hannah Crawford, Emberlynn Bland, Tim Maccabe, Vera Lux and community), MIT",
+					"LICENSE"
+				]
+			],
+			"from": "func-godot/func_godot_plugin",
+			"tag": "2025.12",
+			"commit": "169f2dd1461c0f166c81bf7e8c4fd6bce8af3a8a",
+			"url": "https://codeload.github.com/func-godot/func_godot_plugin/tar.gz/169f2dd1461c0f166c81bf7e8c4fd6bce8af3a8a",
+			"sum": "cdbeb3aee097ce5d319091d1856a9dce5271e7f8139b89021396235e3bb21528",
+			"take": [
+				[
+					"addons/func_godot",
+					"addons/func_godot"
+				]
+			],
+			"drop": [
+				"addons/func_godot/palette.lmp",
+				"addons/func_godot/palette.lmp.import"
+			],
+			"folder": "func_godot",
+			"project": {},
+			"plugin": "res://addons/func_godot/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"32 units of the map are 1 metre. In the map Z is up; its X becomes Z in Godot, its Y becomes X.",
+				"The plugin must be on, else .map files are neither imported nor exported.",
+				"The colour table of an old game (palette.lmp) was left out: nobody says where it is from. Only old .wad pictures need one; give your own.",
+				"Not tried by us: TrenchBroom itself, .vmf and .wad files."
+			],
+			"use": [
+				"extends Node3D",
+				"func _ready() -> void:",
+				"\tvar map := FuncGodotMap.new()",
+				"\tmap.local_map_file = \"res://room.map\"                    # yours; a .map is plain text",
+				"\tadd_child(map)",
+				"\tmap.build()",
+				"\tprint(\"func_godot built \", map.find_children(\"*\", \"CollisionShape3D\", true, false).size(), \" walls and floors\")"
+			],
+			"size_kb": 317.0,
+			"count": 104.0,
+			"web": true
+		},
+		{
+			"name": "netfox",
+			"kind": "fetched",
+			"says": "Online play with a server that has the last word: guess ahead, go back and play again, hide the lag.",
+			"when": "Shooters and co-op with a server. Two players with rollback: our kit `net`.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"netfox by Gálffy Tamás, MIT",
+					"LICENSE"
+				],
+				[
+					"netfox.internals by Gálffy Tamás, MIT",
+					"../netfox.internals/LICENSE"
+				],
+				[
+					"netfox.extras by Gálffy Tamás, MIT",
+					"../netfox.extras/LICENSE"
+				]
+			],
+			"from": "foxssake/netfox",
+			"tag": "v1.49.12",
+			"commit": "64108677d74dc44bc1830abf7a4b2c92345e21c1",
+			"url": "https://codeload.github.com/foxssake/netfox/tar.gz/64108677d74dc44bc1830abf7a4b2c92345e21c1",
+			"sum": "7dcc5bebc6391b2545d8bac55f0ac3c4c97e7eb3145068a9ada5468ce83a4d22",
+			"take": [
+				[
+					"addons/netfox",
+					"addons/netfox"
+				],
+				[
+					"addons/netfox.internals",
+					"addons/netfox.internals"
+				],
+				[
+					"addons/netfox.extras",
+					"addons/netfox.extras"
+				]
+			],
+			"drop": [],
+			"folder": "netfox",
+			"project": {
+				"autoload": {
+					"NetworkTime": "*res://addons/netfox/network-time.gd",
+					"NetworkTimeSynchronizer": "*res://addons/netfox/network-time-synchronizer.gd",
+					"NetworkRollback": "*res://addons/netfox/rollback/network-rollback.gd",
+					"NetworkEvents": "*res://addons/netfox/network-events.gd",
+					"NetworkPerformance": "*res://addons/netfox/network-performance.gd",
+					"RollbackSimulationServer": "*res://addons/netfox/servers/rollback-simulation-server.gd",
+					"NetworkHistoryServer": "*res://addons/netfox/servers/network-history-server.gd",
+					"NetworkSynchronizationServer": "*res://addons/netfox/servers/network-synchronization-server.gd",
+					"NetworkIdentityServer": "*res://addons/netfox/servers/network-identity-server.gd",
+					"NetworkCommandServer": "*res://addons/netfox/servers/network-command-server.gd",
+					"RollbackLivenessServer": "*res://addons/netfox/servers/rollback-liveness-server.gd",
+					"InterpolationServer": "*res://addons/netfox/servers/interpolation-server.gd"
+				}
+			},
+			"plugin": "res://addons/netfox/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"It brings three folders (netfox, netfox.internals, netfox.extras) and twelve autoloads.",
+				"Without a connection its clock stands still: await NetworkTime.start().",
+				"The browser has no ENet: two players there need WebSocketMultiplayerPeer or WebRTC. That was not tried, nor lag, nor two machines.",
+				"For move_and_slide multiply velocity by NetworkTime.physics_factor before and divide after.",
+				"Its parts that talk to servers of others (noray, nohub, trimsock) were left out."
+			],
+			"use": [
+				"extends Node",
+				"class Keys extends BaseNetInput:                             # what the player wants, once for each tick",
+				"\tvar way := Vector2.ZERO",
+				"\tfunc _gather() -> void:",
+				"\t\tway = Vector2.RIGHT                                  # yours: Input.get_vector(\"left\", \"right\", \"up\", \"down\")",
+				"class Hero extends Node2D:",
+				"\tfunc _rollback_tick(delta: float, _tick: int, _fresh: bool) -> void:      # instead of _physics_process",
+				"\t\tposition += ($Keys as Keys).way * 100.0 * delta",
+				"func _ready() -> void:",
+				"\tvar peer := ENetMultiplayerPeer.new()",
+				"\tpeer.create_server(19123)                                # the others: peer.create_client(address, 19123)",
+				"\tmultiplayer.multiplayer_peer = peer",
+				"\tvar hero := Hero.new()",
+				"\tvar keys := Keys.new()",
+				"\tkeys.name = \"Keys\"",
+				"\thero.add_child(keys)",
+				"\tvar link := RollbackSynchronizer.new()",
+				"\tlink.root = hero",
+				"\tlink.state_properties = [\":position\"] as Array[String]",
+				"\tlink.input_properties = [\"Keys:way\"] as Array[String]",
+				"\thero.add_child(link)",
+				"\tadd_child(hero)",
+				"\tawait get_tree().create_timer(0.3).timeout",
+				"\tprint(\"netfox moved the hero to \", hero.position.x)"
+			],
+			"size_kb": 384.0,
+			"count": 179.0,
+			"web": true
+		},
+		{
+			"name": "gloot",
+			"kind": "fetched",
+			"says": "Bags with things: stacks, weight, a grid with sizes, slots, saving, and ready controls to drag them.",
+			"when": "Survival and loot games, shops, chests.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"GLoot by Peter Kish, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "peter-kish/gloot",
+			"tag": "v3.0.1",
+			"commit": "c687406b7b2b21e8967d60e1dc7303216a5f6fe2",
+			"url": "https://codeload.github.com/peter-kish/gloot/tar.gz/c687406b7b2b21e8967d60e1dc7303216a5f6fe2",
+			"sum": "9a1f9468484e801b78f47f0e4ffc2e973df47e02c3a3a9f4edc9045603139138",
+			"take": [
+				[
+					"addons/gloot",
+					"addons/gloot"
+				],
+				[
+					"LICENSE",
+					"addons/gloot/LICENSE"
+				]
+			],
+			"drop": [],
+			"mend": [
+				[
+					"addons/gloot/editor/undoables.gd",
+					"static func _get_undo_redo_manager() -> EditorUndoRedoManager:",
+					"static func _get_undo_redo_manager():"
+				]
+			],
+			"folder": "gloot",
+			"project": {},
+			"plugin": "res://addons/gloot/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"This is v3.0.1: the archive of 3.0.2 has no licence. In 3.0.1 a kind that inherits stands AFTER its parent in the JSON, and a scene saved in the editor forgets what lies in an ItemSlot.",
+				"One line is mended by us (CHANGED.md): as it came, each exported game with the grid printed five red lines.",
+				"The grid view has its size one frame after it was made. Not tried: touch, dragging between two bags."
+			],
+			"use": [
+				"extends Node",
+				"func _ready() -> void:",
+				"\tvar kinds := JSON.new()                                  # yours: a .json in the project",
+				"\tkinds.parse('{\"coin\": {\"max_stack_size\": 99, \"stack_size\": 10}, \"sword\": {\"size\": \"Vector2i(1, 3)\", \"name\": \"Sword\"}}')",
+				"\tvar bag := Inventory.new()",
+				"\tbag.protoset = kinds",
+				"\tvar grid := GridConstraint.new()                         # or WeightConstraint, ItemCountConstraint",
+				"\tgrid.size = Vector2i(4, 3)",
+				"\tbag.add_child(grid)",
+				"\tadd_child(bag)",
+				"\tbag.create_and_add_item(\"sword\")                         # null when there is no room",
+				"\tbag.create_and_add_item(\"coin\")",
+				"\tbag.add_item_automerge(bag.create_item(\"coin\"))",
+				"\tvar saved := bag.serialize()                             # a Dictionary for the save file; bag.deserialize(saved)",
+				"\tvar view := CtrlInventoryGrid.new()                      # shows it, things can be dragged",
+				"\tview.inventory = bag",
+				"\tadd_child(view)",
+				"\tprint(\"gloot holds \", bag.get_item_count(), \" things, saved in \", saved.size(), \" parts\")"
+			],
+			"size_kb": 292.0,
+			"count": 114.0,
+			"web": true
+		},
+		{
+			"name": "input_helper",
+			"kind": "fetched",
+			"says": "Knows whether keys or which pad is in the hand, what its buttons are called, and saves changed keys as text.",
+			"when": "Games that show the right button for every pad, and a page to change the keys.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"Input Helper by Nathan Hoad, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "nathanhoad/godot_input_helper",
+			"tag": "v4.7.0",
+			"commit": "ccfad58f7eea997e3d4f0903dcac9212da2b2208",
+			"url": "https://codeload.github.com/nathanhoad/godot_input_helper/tar.gz/ccfad58f7eea997e3d4f0903dcac9212da2b2208",
+			"sum": "84af2f282f5ed4f56171169b55d353bf6ce923806f6913cb72412cc6356a074c",
+			"take": [
+				[
+					"addons/input_helper",
+					"addons/input_helper"
+				]
+			],
+			"drop": [
+				"addons/input_helper/plugin.gd",
+				"addons/input_helper/plugin.gd.uid",
+				"addons/input_helper/plugin.cfg",
+				"addons/input_helper/components",
+				"addons/input_helper/views",
+				"addons/input_helper/assets",
+				"addons/input_helper/InputHelper.cs",
+				"addons/input_helper/InputHelper.cs.uid"
+			],
+			"folder": "input_helper",
+			"project": {
+				"autoload": {
+					"InputHelper": "*res://addons/input_helper/input_helper.gd"
+				}
+			},
+			"plugin": "",
+			"plugin_on": false,
+			"mind": [
+				"A change of the device is noticed about a second after the start or the last change, and not at all without a screen: a test can not wait for it.",
+				"An unknown pad is called generic. A key that is taken already is swapped.",
+				"Its editor part was left out: it asks GitHub at each start and can write over itself."
+			],
+			"use": [
+				"extends Node",
+				"func _ready() -> void:",
+				"\tInputMap.add_action(\"try_jump\")                          # yours are in the project already",
+				"\tvar key := InputEventKey.new()",
+				"\tkey.physical_keycode = KEY_SPACE",
+				"\tInputHelper.set_keyboard_input_for_action(\"try_jump\", key)",
+				"\tprint(\"input_helper calls it \", InputHelper.get_label_for_input(InputHelper.get_keyboard_input_for_action(\"try_jump\")))",
+				"\tvar saved: String = InputHelper.serialize_inputs_for_actions([\"try_jump\"])",
+				"\tInputHelper.deserialize_inputs_for_actions(saved)        # after the next start",
+				"\tInputHelper.device_changed.connect(func(device: String, _index: int) -> void: print(\"now in the hand: \", device))"
+			],
+			"size_kb": 26.0,
+			"count": 5.0,
+			"web": true
+		},
+		{
+			"name": "game_template",
+			"kind": "fetched",
+			"says": "Parts for the frame of a game: main menu, pages for sound, picture and keys, loading screen, music that goes on between scenes.",
+			"when": "A game that needs menus and settings at once and has none. The starts of the studio have their own.",
+			"licence": "MIT, its key icons CC0-1.0",
+			"credit": [
+				[
+					"Maaack's Game Template, Scene Loader, Music Controller and UI Sound Controller by Marek Belski, MIT",
+					"LICENSE.txt"
+				],
+				[
+					"Remapping input icons by Marek Belski, CC0",
+					"base/assets/remapping_input_icons/LICENSE.txt"
+				]
+			],
+			"from": "Maaack/Godot-Game-Template",
+			"tag": "v1.8.1-plugin",
+			"commit": "4b29e180253dac0920695fc02fe87675c76544c6",
+			"url": "https://codeload.github.com/Maaack/Godot-Game-Template/tar.gz/4b29e180253dac0920695fc02fe87675c76544c6",
+			"sum": "0fe051575fe3eea780504f1b7850be2ed702c983f9f6f0b22f44ba7e7c141206",
+			"take": [
+				[
+					"addons/maaacks_game_template/base",
+					"addons/maaacks_game_template/base"
+				],
+				[
+					"addons/maaacks_game_template/extras",
+					"addons/maaacks_game_template/extras"
+				],
+				[
+					"addons/maaacks_game_template/class.gd",
+					"addons/maaacks_game_template/class.gd"
+				],
+				[
+					"addons/maaacks_game_template/class.gd.uid",
+					"addons/maaacks_game_template/class.gd.uid"
+				],
+				[
+					"addons/maaacks_game_template/LICENSE.txt",
+					"addons/maaacks_game_template/LICENSE.txt"
+				],
+				[
+					"addons/maaacks_scene_loader/base",
+					"addons/maaacks_scene_loader/base"
+				],
+				[
+					"addons/maaacks_scene_loader/class.gd",
+					"addons/maaacks_scene_loader/class.gd"
+				],
+				[
+					"addons/maaacks_scene_loader/class.gd.uid",
+					"addons/maaacks_scene_loader/class.gd.uid"
+				],
+				[
+					"addons/maaacks_scene_loader/LICENSE.txt",
+					"addons/maaacks_scene_loader/LICENSE.txt"
+				],
+				[
+					"addons/maaacks_music_controller/base",
+					"addons/maaacks_music_controller/base"
+				],
+				[
+					"addons/maaacks_music_controller/class.gd",
+					"addons/maaacks_music_controller/class.gd"
+				],
+				[
+					"addons/maaacks_music_controller/class.gd.uid",
+					"addons/maaacks_music_controller/class.gd.uid"
+				],
+				[
+					"addons/maaacks_music_controller/LICENSE.txt",
+					"addons/maaacks_music_controller/LICENSE.txt"
+				],
+				[
+					"addons/maaacks_ui_sound_controller/base",
+					"addons/maaacks_ui_sound_controller/base"
+				],
+				[
+					"addons/maaacks_ui_sound_controller/class.gd",
+					"addons/maaacks_ui_sound_controller/class.gd"
+				],
+				[
+					"addons/maaacks_ui_sound_controller/class.gd.uid",
+					"addons/maaacks_ui_sound_controller/class.gd.uid"
+				],
+				[
+					"addons/maaacks_ui_sound_controller/LICENSE.txt",
+					"addons/maaacks_ui_sound_controller/LICENSE.txt"
+				]
+			],
+			"drop": [
+				"addons/maaacks_game_template/extras/scripts/butler_manager.sh",
+				"addons/maaacks_game_template/extras/scripts/build-and-publish.yml"
+			],
+			"folder": "maaacks_game_template",
+			"project": {
+				"autoload": {
+					"SceneLoader": "*res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn",
+					"MusicController": "*res://addons/maaacks_music_controller/base/scenes/autoloads/music_controller.tscn",
+					"UISoundController": "*res://addons/maaacks_ui_sound_controller/base/scenes/autoloads/ui_sound_controller.tscn"
+				},
+				"maaacks_scene_loader": {
+					"loading_scene_path": "res://addons/maaacks_scene_loader/base/nodes/loading_screen/loading_screen.tscn"
+				}
+			},
+			"plugin": "",
+			"plugin_on": false,
+			"mind": [
+				"There is NO finished pause menu in it, only a script that opens yours.",
+				"The button for the settings hides until menu.options_packed_scene is set; the page with tabs round the three pages is not there.",
+				"Settings live in user://player_config.cfg. AppSettings.set_bus_volume alone does not write them.",
+				"When a game ends while its music plays, one red line comes from music_controller.gd.",
+				"Its plugins and examples were left out: they ask GitHub, change project.godot, and hold a logo that may not be given on. A part that sends builds to a shop was left out too."
+			],
+			"use": [
+				"extends Node",
+				"const BASE: String = \"res://addons/maaacks_game_template/base/nodes/\"",
+				"func _ready() -> void:",
+				"\tif AudioServer.get_bus_index(\"Music\") < 0:               # it needs the buses Music and SFX: make them once in the Audio panel",
+				"\t\tfor bus: String in [\"Music\", \"SFX\"]:",
+				"\t\t\tAudioServer.add_bus()",
+				"\t\t\tAudioServer.set_bus_name(AudioServer.bus_count - 1, bus)",
+				"\tvar menu: Control = load(BASE + \"menus/main_menu/main_menu.tscn\").instantiate()",
+				"\tmenu.game_scene_path = \"res://main.tscn\"                 # yours; menu.new_game() goes there",
+				"\tadd_child(menu)",
+				"\tvar page: Control = load(BASE + \"menus/options_menu/audio/audio_options_menu.tscn\").instantiate()",
+				"\tadd_child(page)",
+				"\tawait get_tree().process_frame",
+				"\tprint(\"game_template shows \", page.find_children(\"*\", \"HSlider\", true, false).size(), \" sliders for sound\")"
+			],
+			"size_kb": 208.0,
+			"count": 128.0,
+			"web": true
+		},
+		{
+			"name": "smartshape2d",
+			"kind": "fetched",
+			"says": "Ground, walls and platforms with curves, a picture along the edge and collision that follows.",
+			"when": "Painted 2D worlds without tiles.",
+			"licence": "MIT, its editor fonts OFL-1.1",
+			"credit": [
+				[
+					"SmartShape2D by Robert Morse, Ryan Lloyd and others, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "SirRamEsq/SmartShape2D",
+			"tag": "v3.3.1",
+			"commit": "a9cb0ac3d3adc6574a260aafa1d8a46416fb9c36",
+			"url": "https://codeload.github.com/SirRamEsq/SmartShape2D/tar.gz/a9cb0ac3d3adc6574a260aafa1d8a46416fb9c36",
+			"sum": "2cd3627a585612cd52985f504e41e4c9be4b606276e69390507951da43c465f2",
+			"take": [
+				[
+					"addons/rmsmartshape",
+					"addons/rmsmartshape"
+				],
+				[
+					"LICENSE",
+					"addons/rmsmartshape/LICENSE"
+				]
+			],
+			"drop": [
+				"addons/rmsmartshape/documentation",
+				"addons/rmsmartshape/asset_library_icon.png",
+				"addons/rmsmartshape/asset_library_icon.png.import",
+				"addons/rmsmartshape/asset_library_icon-new.png",
+				"addons/rmsmartshape/asset_library_icon-new.png.import",
+				"addons/rmsmartshape/assets/SourceCodeVariable-Roman.ttf",
+				"addons/rmsmartshape/assets/SourceCodeVariable-Roman.ttf.import",
+				"addons/rmsmartshape/assets/light1-1.png",
+				"addons/rmsmartshape/assets/light1-1.png.import",
+				"addons/rmsmartshape/assets/freehand.png",
+				"addons/rmsmartshape/assets/freehand.png.import"
+			],
+			"folder": "rmsmartshape",
+			"project": {
+				"addons": {
+					"ss2d/version": "3.3.1"
+				}
+			},
+			"plugin": "res://addons/rmsmartshape/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"By default collision is only made in the editor: shapes made by code need collision_update_mode = Runtime.",
+				"Its import and its editor end with 'resources still in use at exit'. Harmless.",
+				"3.2 MB of its 3.5 are the look of its editor panel. Not tried: drawing with the mouse."
+			],
+			"use": [
+				"extends Node2D",
+				"func _ready() -> void:",
+				"\tvar paint := PlaceholderTexture2D.new()                  # yours: load(\"res://art/grass_edge.png\")",
+				"\tpaint.size = Vector2(64, 16)",
+				"\tvar edge := SS2D_Material_Edge.new()",
+				"\tedge.textures = [paint] as Array[Texture2D]",
+				"\tvar all_round := SS2D_Material_Edge_Metadata.new()",
+				"\tall_round.edge_material = edge",
+				"\tall_round.normal_range = SS2D_NormalRange.new(0, 360)",
+				"\tvar look := SS2D_Material_Shape.new()",
+				"\tlook.set_edge_meta_materials([all_round] as Array[SS2D_Material_Edge_Metadata])",
+				"\tvar body := StaticBody2D.new()",
+				"\tadd_child(body)",
+				"\tvar wall := CollisionPolygon2D.new()",
+				"\twall.name = \"Wall\"",
+				"\tbody.add_child(wall)",
+				"\tvar ground := SS2D_Shape.new()",
+				"\tbody.add_child(ground)                                   # first into the tree, then the rest",
+				"\tground.collision_update_mode = SS2D_Shape.CollisionUpdateMode.Runtime",
+				"\tground.collision_polygon_node_path = NodePath(\"../Wall\")",
+				"\tground.shape_material = look",
+				"\tvar points := ground.get_point_array()",
+				"\tpoints.add_points([Vector2(0, 0), Vector2(200, 0), Vector2(200, 100), Vector2(0, 100)] as Array[Vector2])",
+				"\tpoints.close_shape()",
+				"\tpoints.set_point_out(points.get_point_key_at_index(0), Vector2(40, -60))      # makes the upper side a hill",
+				"\tawait get_tree().physics_frame",
+				"\tawait get_tree().physics_frame",
+				"\tprint(\"smartshape2d made a wall with \", wall.polygon.size(), \" corners\")"
+			],
+			"size_kb": 3547.0,
+			"count": 157.0,
+			"web": true
+		},
+		{
+			"name": "better_terrain",
+			"kind": "fetched",
+			"says": "Tiles that choose the right edge and corner by themselves, with plainer rules than Godot's own.",
+			"when": "Games that still use the old TileMap node. For TileMapLayer, the one of today, take `tilemap_dual`.",
+			"licence": "Unlicense",
+			"credit": [
+				[
+					"Better Terrain by Portponky, Unlicense (public domain)",
+					"LICENSE.md"
+				]
+			],
+			"from": "Portponky/better-terrain",
+			"tag": "v4.1",
+			"commit": "5fd1b3814d7d77369c2c2886fcf4b2c99f420dd9",
+			"url": "https://codeload.github.com/Portponky/better-terrain/tar.gz/5fd1b3814d7d77369c2c2886fcf4b2c99f420dd9",
+			"sum": "e2760be221344280120ceffab421a6a2ea1ba1fa5e8c665961d85a5a87004c2e",
+			"take": [
+				[
+					"addons/better-terrain",
+					"addons/better-terrain"
+				],
+				[
+					"LICENSE.md",
+					"addons/better-terrain/LICENSE.md"
+				]
+			],
+			"drop": [],
+			"folder": "better-terrain",
+			"project": {
+				"autoload": {
+					"BetterTerrain": "*res://addons/better-terrain/BetterTerrain.gd"
+				}
+			},
+			"plugin": "res://addons/better-terrain/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"This version knows only TileMap, not TileMapLayer. The maker's newer code does, but its archive has no licence.",
+				"set_cells alone chooses nothing: call update_terrain_cells after it.",
+				"Not tried: painting in its editor panel."
+			],
+			"use": [
+				"extends Node2D",
+				"func _ready() -> void:",
+				"\tvar tiles := TileSet.new()                               # yours: a .tres with the picture",
+				"\tvar sheet := TileSetAtlasSource.new()",
+				"\tsheet.texture = PlaceholderTexture2D.new()",
+				"\t(sheet.texture as PlaceholderTexture2D).size = Vector2(32, 16)",
+				"\ttiles.add_source(sheet, 0)",
+				"\tsheet.create_tile(Vector2i(0, 0))",
+				"\tsheet.create_tile(Vector2i(1, 0))",
+				"\tBetterTerrain.add_terrain(tiles, \"ground\", Color.GREEN, BetterTerrain.TerrainType.MATCH_TILES)",
+				"\tfor x in 2:",
+				"\t\tBetterTerrain.set_tile_terrain_type(tiles, sheet.get_tile_data(Vector2i(x, 0), 0), 0)",
+				"\tBetterTerrain.add_tile_peering_type(tiles, sheet.get_tile_data(Vector2i(1, 0), 0), TileSet.CELL_NEIGHBOR_RIGHT_SIDE, 0)",
+				"\tvar map := TileMap.new()",
+				"\tmap.tile_set = tiles",
+				"\tadd_child(map)",
+				"\tvar cells: Array = [Vector2i(0, 0), Vector2i(1, 0)]",
+				"\tBetterTerrain.set_cells(map, 0, cells, 0)",
+				"\tBetterTerrain.update_terrain_cells(map, 0, cells)        # only now the right tiles are chosen",
+				"\tprint(\"better_terrain chose tile \", map.get_cell_atlas_coords(0, Vector2i(0, 0)).x)"
+			],
+			"size_kb": 158.0,
+			"count": 34.0,
+			"web": true
+		},
+		{
+			"name": "gut",
+			"kind": "fetched",
+			"says": "A framework for tests, with stand-ins for classes and a watch on signals.",
+			"when": "People who know GUT already. Our kit `test` needs nothing else.",
+			"licence": "MIT, its fonts OFL-1.1",
+			"credit": [
+				[
+					"GUT by Tom \"Butch\" Wesley, MIT",
+					"LICENSE.md"
+				],
+				[
+					"Fonts Anonymous Pro (Mark Simonson), Courier Prime (The Courier Prime Project Authors), Lobster Two (Pablo Impallari), OFL 1.1",
+					"fonts/OFL.txt"
+				]
+			],
+			"from": "bitwes/Gut",
+			"tag": "v9.7.1",
+			"commit": "aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605",
+			"url": "https://codeload.github.com/bitwes/Gut/tar.gz/aeb5d4f3f7f0a6c9b5e178876d6c99b791fda605",
+			"sum": "98e511388149835b7d80cdf07c2cd695b7c233c26c7ce31e849d60e65a0f4e57",
+			"take": [
+				[
+					"addons/gut",
+					"addons/gut"
+				]
+			],
+			"drop": [
+				"addons/gut/source_code_pro.fnt",
+				"addons/gut/source_code_pro.fnt.import"
+			],
+			"folder": "gut",
+			"project": {},
+			"plugin": "res://addons/gut/plugin.cfg",
+			"plugin_on": false,
+			"mind": [
+				"Leave it out of the game that goes to players: exclude_filter=\"addons/gut/*,test/*\" in every export.",
+				"The command line needs no plugin. Its panel in the editor asks GitHub for a newer version about once a day.",
+				"Exit code 1 when a test fails. Import once before the first run, else GutTest is not known."
+			],
+			"use": [
+				"extends GutTest",
+				"class Purse:",
+				"\tvar gold: int = 0",
+				"\tfunc add(more: int) -> int:",
+				"\t\tgold += more",
+				"\t\treturn gold",
+				"func test_adds() -> void:",
+				"\tassert_eq(Purse.new().add(3), 3)",
+				"func test_tells() -> void:",
+				"\twatch_signals(self)",
+				"\trenamed.emit()",
+				"\tassert_signal_emitted(self, \"renamed\")",
+				"# save it as test/test_purse.gd, then: godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://test -gexit"
+			],
+			"size_kb": 2445.0,
+			"count": 257.0,
+			"web": false
+		},
+		{
+			"name": "gdunit4",
+			"kind": "fetched",
+			"says": "A framework for tests that also drives scenes and writes reports as HTML and XML.",
+			"when": "A team with a build server that reads such reports. Take one framework, not two.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"gdUnit4 by Mike Schulze, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "godot-gdunit-labs/gdUnit4",
+			"tag": "v6.2.3",
+			"commit": "f2e4f8679ebd28e27ef523a4fb7b09e8337bfce9",
+			"url": "https://codeload.github.com/godot-gdunit-labs/gdUnit4/tar.gz/f2e4f8679ebd28e27ef523a4fb7b09e8337bfce9",
+			"sum": "cc05ed9cb151eaa853c2af722284c4ff3ab2cbec01a07744af00954d22d35b32",
+			"take": [
+				[
+					"addons/gdUnit4",
+					"addons/gdUnit4"
+				]
+			],
+			"drop": [],
+			"folder": "gdUnit4",
+			"project": {
+				"gdunit4": {
+					"settings/common/update_notification_enabled": false
+				}
+			},
+			"plugin": "res://addons/gdUnit4/plugin.cfg",
+			"plugin_on": false,
+			"mind": [
+				"Leave it out of the game that goes to players: exclude_filter=\"addons/gdUnit4/*,test/*,reports/*\" in every export. With it inside, one of two exports for the browser crashed.",
+				"Keep its plugin off: it can fetch a newer version and write over the project when a person clicks update, and it opens a local port.",
+				"Without --ignoreHeadlessMode it ends with exit code 103; 100 means that a test failed. It writes reports/: put that into .gitignore.",
+				"Write the body of a test on its own line."
+			],
+			"use": [
+				"extends GdUnitTestSuite",
+				"class Purse:",
+				"\tvar gold: int = 0",
+				"\tfunc add(more: int) -> int:",
+				"\t\tgold += more",
+				"\t\treturn gold",
+				"func test_adds() -> void:",
+				"\tassert_int(Purse.new().add(3)).is_equal(3)",
+				"# save it as test/test_purse.gd, then: godot --headless --path . -s res://addons/gdUnit4/bin/GdUnitCmdTool.gd --ignoreHeadlessMode -a res://test"
+			],
+			"size_kb": 1139.0,
+			"count": 272.0,
+			"web": false
+		},
+		{
+			"name": "aseprite_wizard",
+			"kind": "fetched",
+			"says": "Brings .aseprite files into the game as SpriteFrames, again after each change of the drawing.",
+			"when": "A person who draws in Aseprite, a paid program that must be installed.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"Aseprite Wizard by Vinicius Gerevini, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "viniciusgerevini/godot-aseprite-wizard",
+			"tag": "v9.8.0-4",
+			"commit": "dd7d4e21eb665385c74b47378f7e3020d7037339",
+			"url": "https://codeload.github.com/viniciusgerevini/godot-aseprite-wizard/tar.gz/dd7d4e21eb665385c74b47378f7e3020d7037339",
+			"sum": "6780f14c250aaf11844a20e7f3184034d3d496a103ab12a39f3e117d3d93aa66",
+			"take": [
+				[
+					"addons/AsepriteWizard",
+					"addons/AsepriteWizard"
+				]
+			],
+			"drop": [],
+			"folder": "AsepriteWizard",
+			"project": {
+				"aseprite": {
+					"import/import_plugin/default_automatic_importer": "SpriteFrames"
+				}
+			},
+			"plugin": "res://addons/AsepriteWizard/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"It needs Aseprite on the machine that imports; its path is asked in Editor Settings, aseprite/general/command_path. Without it each such picture is one red line. The finished game does not need it.",
+				"NOT tried by us with the real program, only with a stand-in for it.",
+				"It works on the desk, not in a workshop in the browser."
+			],
+			"use": [
+				"extends AnimatedSprite2D",
+				"func _ready() -> void:",
+				"\tif ResourceLoader.exists(\"res://art/hero.aseprite\"):     # yours, drawn in Aseprite",
+				"\t\tsprite_frames = load(\"res://art/hero.aseprite\")",
+				"\t\tplay(\"walk\")                                         # the names are the tags in the drawing"
+			],
+			"size_kb": 315.0,
+			"count": 152.0,
+			"web": true
+		},
+		{
+			"name": "ldtk_importer",
+			"kind": "fetched",
+			"says": "Levels drawn in the free program LDtk come in as TileMapLayers, with their things and places.",
+			"when": "A person who draws levels there.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"LDtk Importer by Andrew Gleeson, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "heygleeson/godot-ldtk-importer",
+			"tag": "2.0.1",
+			"commit": "92803cc08894063abcb25f5e33858e3edeeb36d4",
+			"url": "https://codeload.github.com/heygleeson/godot-ldtk-importer/tar.gz/92803cc08894063abcb25f5e33858e3edeeb36d4",
+			"sum": "c08f4f49039b51edf8356e0b0496d4f8ff5d4c72fc74cb186cf71fba44e1d1ec",
+			"take": [
+				[
+					"addons/ldtk-importer",
+					"addons/ldtk-importer"
+				],
+				[
+					"LICENSE",
+					"addons/ldtk-importer/LICENSE"
+				]
+			],
+			"drop": [],
+			"folder": "ldtk-importer",
+			"project": {},
+			"plugin": "res://addons/ldtk-importer/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"It makes no walls: paint shapes into the TileSet in tilesets/, which it keeps, or use an integer grid.",
+				"The game needs it also while it runs: keep it in the export.",
+				"It writes the folders levels/ and tilesets/ beside the .ldtk file. The first import of a level may end with lines about leaks; the second is clean.",
+				"Made for LDtk 1.5.3. Tried with a level written by hand, not with one saved by LDtk."
+			],
+			"use": [
+				"extends Node2D",
+				"func _ready() -> void:",
+				"\tvar world: Node2D = load(\"res://level.ldtk\").instantiate()      # yours; this one has a level Room with the layers Tiles and Things",
+				"\tadd_child(world)",
+				"\tvar ground: TileMapLayer = world.get_node(\"Room/Tiles\")",
+				"\tprint(\"ldtk_importer laid \", ground.get_used_cells().size(), \" tiles\")",
+				"\tfor thing: Dictionary in world.get_node(\"Room/Things\").entities:",
+				"\t\tprint(thing.identifier, \" stands at \", thing.position)"
+			],
+			"size_kb": 73.0,
+			"count": 39.0,
+			"web": true
+		},
+		{
+			"name": "yati",
+			"kind": "fetched",
+			"says": "Levels drawn in the free program Tiled come in as TileMapLayers, with walls and marks.",
+			"when": "A person who draws levels there, or a script that writes .tmx. Easier than LDtk: the walls come along.",
+			"licence": "MIT",
+			"credit": [
+				[
+					"YATI by Roland Helmerichs, MIT",
+					"LICENSE"
+				]
+			],
+			"from": "Kiamo2/YATI",
+			"tag": "v2.2.10",
+			"commit": "8355b6ba65a78e1a8d5d10acd9bf903beeb56f4c",
+			"url": "https://codeload.github.com/Kiamo2/YATI/tar.gz/8355b6ba65a78e1a8d5d10acd9bf903beeb56f4c",
+			"sum": "3df4d00a5ec74bcdbd32846d9cdc97d443249a4e25288761752ad196846f7d86",
+			"take": [
+				[
+					"GDScript/addons/YATI",
+					"addons/YATI"
+				]
+			],
+			"drop": [],
+			"mend": [
+				[
+					"addons/YATI/LICENSE",
+					"",
+					"MIT License\n\nCopyright (c) 2023-2026 Roland Helmerichs\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+				]
+			],
+			"folder": "YATI",
+			"project": {},
+			"plugin": "res://addons/YATI/plugin.cfg",
+			"plugin_on": true,
+			"mind": [
+				"The result is plain Godot nodes: the running game does not need the add-on.",
+				"A mirrored tile is an extra tile (flip_h in its data), so is_cell_flipped_h says false.",
+				"The first import of a level may end with lines about leaks; the second is clean.",
+				"Tried with a map written by hand, not with one saved by Tiled."
+			],
+			"use": [
+				"extends Node2D",
+				"func _ready() -> void:",
+				"\tvar level: Node2D = load(\"res://level.tmx\").instantiate()       # yours; this one has the layers Ground and Things",
+				"\tadd_child(level)",
+				"\tvar ground: TileMapLayer = level.get_node(\"Ground\")",
+				"\tprint(\"yati laid \", ground.get_used_cells().size(), \" tiles, the start is at \", level.get_node(\"Things/Start\").position)"
+			],
+			"size_kb": 161.0,
+			"count": 14.0,
+			"web": true
+		},
+		{
+			"name": "gdscript_toolkit",
+			"kind": "listed",
+			"says": "gdformat and gdlint for GDScript, needs Python.",
+			"when": "Does not fit: its formatter writes code that Godot 4.7.2 can not read (tried on our kits); `script op=check` of our tools finds more.",
+			"licence": "MIT (GitHub's record, not read by us)",
+			"from": "Scony/godot-gdscript-toolkit",
+			"tag": "4.8.0",
+			"commit": "79bd258d3c048e842403088708f82365e8fefd8f",
+			"note": "Does not fit: its formatter writes code that Godot 4.7.2 can not read (tried on our kits); `script op=check` of our tools finds more. Read its licence first; ask the person before you download it."
+		},
+		{
+			"name": "official_demos",
+			"kind": "listed",
+			"says": "The demos of the makers of Godot, one small folder for each subject.",
+			"when": "Does not fit into a game: each is a game of its own in a pack of 240 MB, and some have pictures or music that ask for thanks (CC-BY). To learn from one, take its folder and LICENSE.md and open it by itself.",
+			"licence": "MIT (GitHub's record, not read by us)",
+			"from": "godotengine/godot-demo-projects",
+			"tag": "4.7-6ad6167",
+			"commit": "6ad6167e0577fe3622c18546138f456b107ce93c",
+			"note": "Does not fit into a game: each is a game of its own in a pack of 240 MB, and some have pictures or music that ask for thanks (CC-BY). To learn from one, take its folder and LICENSE.md and open it by itself. Read its licence first; ask the person before you download it."
+		},
+		{
+			"name": "godot_ci",
+			"kind": "listed",
+			"says": "A container that exports games on a build server.",
+			"when": "Does not fit: it is no add-on, and it fetches Godot without checking a sum. `tools/setup.mjs` of the studio does that and checks.",
+			"licence": "MIT (GitHub's record, not read by us)",
+			"from": "abarichello/godot-ci",
+			"tag": "v3.2.1",
+			"commit": "f31f0edcf209c3b2fd6e91317191ea2e85085c7f",
+			"note": "Does not fit: it is no add-on, and it fetches Godot without checking a sum. `tools/setup.mjs` of the studio does that and checks. Read its licence first; ask the person before you download it."
+		},
+		{
+			"name": "godotsteam",
+			"kind": "listed",
+			"says": "The functions of Steam: achievements, friends, lobbies; compiled.",
+			"when": "Does not fit yet: it moved to codeberg.org, which we could not open, and a package that works needs a library of Valve under their own terms.",
+			"licence": "unclear in GitHub's record",
+			"from": "GodotSteam/GodotSteam",
+			"tag": "v4.24",
+			"commit": "27d72b085d92cff26d5eaf740c9a69907abf5745",
+			"note": "Does not fit yet: it moved to codeberg.org, which we could not open, and a package that works needs a library of Valve under their own terms. Read its licence first; ask the person before you download it."
+		}
+	]
+}

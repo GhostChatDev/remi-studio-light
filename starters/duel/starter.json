@@ -1,4 +1,5 @@
 {
+	"label": "Blade duel",
 	"says": "Two with blades on one bridge: rows of blows, a guard that repels, swaying, posture, a finish. Two rounds win.",
 	"from": "side-action",
 	"without": ["tests/test_magic.gd", "tests/test_arts.gd", "tests/test_combos.gd", "tests/test_base.gd", "tests/test_armory.gd", "tests/test_signs.gd", "tests/test_smooth.gd"],

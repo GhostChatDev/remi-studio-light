@@ -1,0 +1,25 @@
+; The shelf: outside art and shaders with free licences, laid out like a game, so that every path here is true in a game too.
+config_version=5
+
+[application]
+
+config/name="Studio Shelf"
+run/main_scene="res://demo/hall.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[physics]
+
+common/physics_ticks_per_second=60
+
+[rendering]
+
+textures/vram_compression/import_etc2_astc=true
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

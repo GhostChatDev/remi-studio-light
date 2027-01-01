@@ -1,0 +1,59 @@
+# The Lantern Meadow, from the edge of the landing to the ferry post. Four rooms live in it: field, willow_bank, broken_lamp, ditch.
+# Each has its own level.txt and shows only the layers it names. All words there are:   python3 tools/pictures/place.py words
+
+name: The Lantern Meadow
+says: Mown land, willows, reeds and a ditch, while the day goes.
+seed: 63
+hour: 18.4
+light: left
+sun: 0.27
+sky: towers@0.45 veil
+evening_sky field: towers@0.62 veil
+evening_sky willow_bank: bars veil bank
+evening_sky broken_lamp: heaps veil
+evening_sky ditch: sheep bank
+wind: 0.45
+weather: clear
+veil: 2.0
+hangs: yes
+
+layer hills: tone=rust leaf=blue
+layer shore: leaf=green trees=10 tall=0.95 things=house tower
+layer fields: tone=dry trees=6
+layer isles: count=5 things=hut boat
+layer reeds: reed=gold beds=8
+layer grove: trees=poplar oak pollard alder grass=dry
+layer near: kind=reeds reed=green
+
+ground: dry grass wood
+earth: brown
+grass: dry
+flowers: marigold daisy
+
+thing sheaf: kind=sheaf high=165
+thing scythe: kind=scythe high=250
+thing cart: kind=cart wide=430
+thing appletree: kind=apple high=500 wide=570 fruit=16
+thing old_apple: kind=apple high=640 wide=600 fruit=8 lean=0.05
+thing bough: kind=bough high=250 wide=620 fruit=10
+thing low_bough: kind=bough high=170 wide=460 fruit=0
+thing bridge: kind=bridge high=230 wide=560
+thing tall_hut: kind=reed_hut high=330 wide=310
+thing willow: kind=willow high=690 wide=630 leaf=willow
+thing pollard: kind=pollard high=470 wide=440
+thing thorn: kind=thorn high=400 wide=440
+thing broken: kind=broken_lamp high=490
+thing hut: kind=reed_hut high=200 wide=190
+thing birdbox: kind=bird_box high=330
+thing mushrooms: kind=mushrooms high=72 wide=140
+thing reeds: kind=reeds high=330 wide=270
+thing plumes: kind=reeds high=300 wide=230 tails=plume
+thing fence: kind=fence high=110 wide=320
+thing bush: kind=bush high=130 wide=240 bloom=f0e2c4
+thing marigolds: kind=flowers kind_of=marigold high=92 wide=200 grass=dry
+thing irises: kind=flowers kind_of=iris high=96 wide=170 count=7
+thing lily: kind=lily wide=300
+thing rock: kind=rock high=110 wide=190 stone=warm
+thing boat: kind=boat wide=440 wood=gray stripe=8f5a48
+thing sign: kind=sign high=220 wood=gray
+thing lamp: kind=lamp high=330 wood=gray

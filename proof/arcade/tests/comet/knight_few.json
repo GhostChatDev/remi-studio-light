@@ -1,0 +1,1 @@
+{"kind": "pixel", "name": "knight_hero", "cell": [166, 145], "pivot": [83, 142], "tile": false, "rows": [{"view": null, "clip": "idle", "y": 0, "frames": 12, "fps": 5}, {"view": null, "clip": "walk", "y": 145, "frames": 8, "fps": 10}, {"view": null, "clip": "strike", "y": 580, "frames": 12, "fps": 12}]}
