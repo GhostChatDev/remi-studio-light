@@ -36,7 +36,7 @@ jobs:
       - name: The connection of Light
         run: node --test --test-concurrency=1 tests/light.test.mjs
       - name: The tools
-        run: node --test tools/godot/tests/*.test.mjs tools/kit.test.mjs
+        run: node --test tools/connect.test.mjs tools/godot/tests/*.test.mjs tools/kit.test.mjs
       - name: The web engine's build tool
         run: python3 -m unittest discover tools/engine/tests
   godot:

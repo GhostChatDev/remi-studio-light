@@ -13,6 +13,12 @@ Remi 2D and 3D Studio with only what makes games. About 80 MB.
 **3D as the helper for 2D:** one command turns a 3D body with bones into flat pictures for a 2D game, as pixels or painted, from the side, from above or in all directions (tool `sprites`). Every picture has the same size, light and line, and a new move costs no drawing.
 
 ## How to use it
+- **One line, for every folder on your computer** (needs only Node 18 or newer). It says what it will do and asks first:
+  ```
+  curl -fsSL https://remi.ghostchat.tech/connect.js | node - claude-code        Mac, Linux
+  irm https://remi.ghostchat.tech/connect.js | node - claude-code               Windows, PowerShell
+  ```
+  Instead of `claude-code`: `claude-desktop`, `cursor`, `codex`, `gemini`, `vscode`, `windsurf`.
 - **Ghost Code:** pick this repository with the + menu, next to your game's repository. Then say what game you want.
 - **Claude Code, Cursor and other apps that speak MCP:** open this folder and say yes to the server `remi`. From another folder, its start file is `mcp.mjs`, run with `node`.
 - **A terminal:** `node studio.mjs` lists the tools.
@@ -26,6 +32,7 @@ The web page, the design pictures, the example games and the game templates made
 This is the source of the tools, kits, starters and handbook: change them here. All tests:
 ```
 node --test --test-concurrency=1 tests/light.test.mjs
+node --test tools/connect.test.mjs
 node --test tools/godot/tests/*.test.mjs tools/kit.test.mjs
 node --test design/source/*.test.js
 python3 -m unittest discover tools/engine/tests
