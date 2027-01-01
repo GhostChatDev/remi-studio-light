@@ -28,6 +28,7 @@ All of it is `BODY` in `game/hero_body.gd` and `game/foe_body.gd`: colours, bone
 | His own rules: edge | `game/hero.gd`; own moves of both: `game/moves.gd`, then bake |
 | Walls in front, goal | `game/room.gd` |
 | Title, health, menus | `game/hud.gd`, `game/main.gd` |
+| Free bodies, moves, shaders, add-ons | `godot --headless -s tools/studio.gd -- shelf`, then `-- add <name>`. Never change `addons/` |
 
 New blow: a line in `MOVES`, its name in `chain`, `air_chain` or `specials`; `clip`: from `kit/draw/drw_moves.gd` or `game/moves.gd`.
 New room: `ROOM`, `WAY_NEEDS`, `GOAL_SEEN`, bake; or `-- level foe gap`.

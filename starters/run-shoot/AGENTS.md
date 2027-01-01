@@ -29,6 +29,7 @@ A Godot 4.7 run and shoot: a hero with a gun runs over wet roofs, eight ways to 
 | Arena, light, who begins where again | `game/roof.gd` |
 | The town behind | `game/place.gd`; see and bake: its first lines |
 | Title, health, menus | `game/hud.gd`, `game/main.gd` |
+| Free bodies, moves, shaders, add-ons | `godot --headless -s tools/studio.gd -- shelf`, then `-- add <name>` |
 
 A new foe: a letter in `FOES`, that letter in `ROOM`, a body, a sheet. Then `check rules`: it says whether one can dodge it.
 

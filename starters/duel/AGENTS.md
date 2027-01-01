@@ -30,6 +30,7 @@ A Godot 4.7 duel from the side, two with blades: rows, repel, sway, posture, a f
 | Bars, camera, sparks, standstill | `game/ring.gd` |
 | The place behind: colours, light | `game/place.gd`; see and bake: its first lines |
 | Title, menus | `game/hud.gd`, `game/main.gd` |
+| Free bodies, shaders, add-ons | `godot --headless -s tools/studio.gd -- shelf`, `-- add <name>` |
 
 Numbers worth trying: `GUIDE.md`. After each `check rules` says what is unfair. Changed `ROOM` or `PICTURE`: bake the place.
 New blow: a line in `MOVES`; a picture of its own: `steps.gd`.
